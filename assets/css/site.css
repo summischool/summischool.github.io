@@ -703,6 +703,7 @@ html.scene-berg .hero-title {
 .divider-jungle svg path { fill: #17402A; }
 .divider-world svg path { fill: #EDF1FA; }
 .divider-trio svg path { fill: #E4F6F0; }
+.divider-school svg path { fill: #F2EEFB; }
 .divider-cinema svg path { fill: #22394A; }
 .divider-gallery svg path { fill: var(--paper-cream); }
 .divider-ocean svg path { fill: #0E3B5C; }
@@ -749,6 +750,10 @@ html.scene-berg .hero-title {
 .chip-pz { background: var(--seafoam); }
 .chip-speur { background: var(--berry); }
 .chip-music { background: var(--coral); }
+/* the school trio wears the game's own course accents */
+.chip-story { background: #6E4FC7; }
+.chip-social { background: #0F9E87; }
+.chip-body { background: #ED5963; }
 
 /* big pale glyphs drifting behind the write/math sections */
 .letter-drift, .digit-drift {
@@ -1004,6 +1009,10 @@ html.scene-berg .hero-title {
 .trio-pz h3 { color: var(--seafoam); }
 .trio-speur h3 { color: var(--berry); }
 .trio-music h3 { color: var(--coral); }
+.trio-school { background: #F2EEFB; }
+.trio-story h3 { color: #6E4FC7; }
+.trio-social h3 { color: #0F9E87; }
+.trio-body h3 { color: #ED5963; }
 .trio-card p {
   margin-top: 0.4rem;
   font-weight: 600;
