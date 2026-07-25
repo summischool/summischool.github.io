@@ -18,16 +18,17 @@
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/site.css">
 <script>
-/* pick tonight's opening scene before first paint: the meadow or the
-   adventure mountain — random per visit, pinnable for QA. */
+/* pick tonight's opening scene before first paint: the meadow, the
+   adventure mountain, the beach or the Faroe fjord — random per visit,
+   pinnable for QA via ?hero=wei|berg|strand|faroe (?capture pins wei). */
 (function () {
+  var scenes = ["wei", "berg", "strand", "faroe"];
   var p = new URLSearchParams(window.location.search);
   var h = p.get("hero");
-  var berg = h === "berg" ? true
-           : h === "wei" ? false
-           : p.has("capture") ? false
-           : Math.random() < 0.5;
-  if (berg) document.documentElement.classList.add("scene-berg");
+  var pick = scenes.indexOf(h) >= 0 ? h
+           : p.has("capture") ? "wei"
+           : scenes[Math.floor(Math.random() * scenes.length)];
+  document.documentElement.setAttribute("data-hero", pick);
 })();
 </script>
 </head>
@@ -46,17 +47,24 @@
   </nav>
 </header>
 
-<!-- ======================= hero — de eenhoornwei & de avonturenberg =======================
-     One stage, two scenes: the pink unicorn meadow and the dragon's mountain.
-     Scene props carry s-wei / s-berg; the sun, clouds, text stack and parade
-     are the stage itself and never move. html.scene-berg flips the scene. -->
+<!-- ======================= hero — vier decors op één toneel =======================
+     One stage, four scenes: the pink unicorn meadow, the dragon's mountain,
+     the beach and the Faroe fjord. Scene props carry s-wei / s-berg /
+     s-strand / s-faroe; the sun, clouds, text stack and parade are the
+     stage itself and never move. html[data-hero] names the visible scene. -->
 <section class="hero" id="top">
   <div class="hero-sky s-wei"></div>
   <div class="hero-sky hero-sky-berg s-berg"></div>
+  <div class="hero-sky hero-sky-strand s-strand"></div>
+  <div class="hero-sky hero-sky-faroe s-faroe"></div>
   <img class="hero-plate s-wei" src="assets/backdrops/unicorn.jpg" alt="" data-parallax="0.12">
   <img class="hero-plate hero-plate-berg s-berg" src="assets/backdrops/mountains.jpg" alt="" data-parallax="0.12">
+  <img class="hero-plate s-strand" src="assets/backdrops/beach.jpg" alt="" data-parallax="0.12">
+  <img class="hero-plate s-faroe" src="assets/backdrops/faroe.jpg" alt="" data-parallax="0.12">
   <div class="hero-wash hero-wash-wei s-wei" aria-hidden="true"></div>
   <div class="hero-wash hero-wash-berg s-berg" aria-hidden="true"></div>
+  <div class="hero-wash hero-wash-strand s-strand" aria-hidden="true"></div>
+  <div class="hero-wash hero-wash-faroe s-faroe" aria-hidden="true"></div>
 
   <!-- painted-on sky life -->
   <div class="sun" data-parallax="0.05" aria-hidden="true">
@@ -91,9 +99,39 @@
   <img class="hero-butterfly-b s-wei" src="assets/art/cut_vlinder.png" alt="" data-parallax="0.22">
   <img class="hero-bij s-wei" src="assets/art/cut_bij.png" alt="" aria-hidden="true">
 
+  <!-- beach sky & water life: the kite swoops, gulls flap across on real
+       two-frame wing beats, the dolphin arcs and the bath duck bobs at sea -->
+  <img class="hero-vlieger s-strand" src="assets/art/cut_vlieger.png" alt="" aria-hidden="true" data-parallax="0.24">
+  <div class="gull gull-a s-strand" aria-hidden="true">
+    <img class="flip-f1" src="assets/art/cut_meeuw_vlucht_a.png" alt="">
+    <img class="flip-f2" src="assets/art/cut_meeuw_vlucht_b.png" alt="">
+  </div>
+  <div class="gull gull-b s-strand" aria-hidden="true">
+    <img class="flip-f1" src="assets/art/cut_meeuw_vlucht_a.png" alt="">
+    <img class="flip-f2" src="assets/art/cut_meeuw_vlucht_b.png" alt="">
+  </div>
+  <img class="hero-dolfijn s-strand" src="assets/art/cut_dolfijn.png" alt="" aria-hidden="true">
+  <img class="hero-badeend s-strand" src="assets/art/cut_badeend.png" alt="" aria-hidden="true">
+
+  <!-- faroe sky & fjord life: one gull rides the sea wind, the puffin keeps
+       watch on the cliff and the seal bobs between the headlands -->
+  <div class="gull gull-c s-faroe" aria-hidden="true">
+    <img class="flip-f1" src="assets/art/cut_meeuw_vlucht_a.png" alt="">
+    <img class="flip-f2" src="assets/art/cut_meeuw_vlucht_b.png" alt="">
+  </div>
+  <img class="hero-papegaaiduiker s-faroe" src="assets/art/cut_papegaaiduiker.png" alt="" aria-hidden="true">
+  <img class="hero-zeehond s-faroe" src="assets/art/cut_zeehond.png" alt="" aria-hidden="true">
+
   <!-- adventure landmarks on the hills, behind the text plane -->
   <img class="hero-vulkaan s-berg" src="assets/art/cut_vulkaan.png" alt="" aria-hidden="true">
   <img class="hero-kasteel s-berg" src="assets/art/cut_kasteel.png" alt="" aria-hidden="true" data-parallax="0.08">
+
+  <!-- beach landmarks: the sandcastle with its parasol camp, and the
+       flamingo standing where the volcano smokes on the mountain -->
+  <img class="hero-zandkasteel s-strand" src="assets/art/cut_zandkasteel.png" alt="" aria-hidden="true" data-parallax="0.08">
+  <img class="hero-parasol s-strand" src="assets/art/cut_parasol.png" alt="" aria-hidden="true">
+  <img class="hero-strandstoel s-strand" src="assets/art/cut_strandstoel.png" alt="" aria-hidden="true">
+  <img class="hero-flamingo s-strand" src="assets/art/cut_flamingo.png" alt="" aria-hidden="true">
 
   <!-- the big paper stack: title on the sky, rainbow rising behind the grass -->
   <img class="hero-rainbow s-wei" src="assets/art/cut_regenboog.png" alt="" data-parallax="0.06">
@@ -115,8 +153,30 @@
   <img class="hero-bloem bloem-a s-wei" src="assets/art/cut_bloem.png" alt="" aria-hidden="true">
   <img class="hero-bloem bloem-b s-wei" src="assets/art/cut_tulp.png" alt="" aria-hidden="true">
   <img class="hero-draak s-berg" src="assets/art/cut_draak.png" alt="">
+  <img class="hero-babydraak s-berg" src="assets/art/cut_babydraak.png" alt="" aria-hidden="true">
+  <img class="hero-ridder s-berg" src="assets/art/cut_ridder.png" alt="" aria-hidden="true">
   <img class="hero-schatkist s-berg" src="assets/art/cut_schatkist.png" alt="" aria-hidden="true">
   <img class="hero-schatkaart s-berg" src="assets/art/cut_schatkaart.png" alt="" aria-hidden="true">
+
+  <!-- beach front row: the crab digs with its bucket and spade, the ball
+       bounces, and small treasures rest on the sand -->
+  <img class="hero-krab s-strand" src="assets/art/cut_krab.png" alt="">
+  <img class="hero-emmer s-strand" src="assets/art/cut_emmer.png" alt="" aria-hidden="true">
+  <img class="hero-zandschep s-strand" src="assets/art/cut_zandschep.png" alt="" aria-hidden="true">
+  <img class="hero-strandbal s-strand" src="assets/art/cut_bal.png" alt="" aria-hidden="true">
+  <img class="hero-zeester s-strand" src="assets/art/cut_zeester.png" alt="" aria-hidden="true">
+  <img class="hero-schelp s-strand" src="assets/art/cut_schelp.png" alt="" aria-hidden="true">
+  <img class="hero-schildpad s-strand" src="assets/art/cut_schildpad.png" alt="" aria-hidden="true">
+
+  <!-- faroe front row: the moose greets, the reindeer and sheep graze by
+       the grass-roof houses, and a deer sprints across on real run frames -->
+  <img class="hero-eland s-faroe" src="assets/art/cut_eland.png" alt="">
+  <img class="hero-rendier s-faroe" src="assets/art/cut_rendier.png" alt="" aria-hidden="true" data-parallax="0.08">
+  <img class="hero-faroe-schaap s-faroe" src="assets/art/cut_schaap.png" alt="" aria-hidden="true">
+  <div class="hert-runner s-faroe" aria-hidden="true">
+    <img class="flip-f1" src="assets/art/cut_hert_ren_a.png" alt="">
+    <img class="flip-f2" src="assets/art/cut_hert_ren_b.png" alt="">
+  </div>
 
   <!-- de optocht: the game's own sticker parade -->
   <div class="parade" aria-hidden="true">

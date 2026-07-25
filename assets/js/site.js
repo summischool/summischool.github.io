@@ -467,19 +467,23 @@
   }, { passive: true });
   applyParallax();
 
-  /* ================= the two heroes — de wei en de avonturenberg =================
+  /* ================= the four heroes — wei, berg, strand, Faeröer =================
      The opening scene was chosen by the inline <head> snippet before first
-     paint (random, or pinned via ?hero=wei|berg / ?capture). Here we only
-     arm the transitions after that first paint and swap the stage every
-     20 seconds. Calm mode and capture mode hold the opening scene. */
+     paint (random, or pinned via ?hero=wei|berg|strand|faroe / ?capture).
+     Here we only arm the transitions after that first paint and walk the
+     stage through its cycle every 20 seconds — a full tour takes 80.
+     Calm mode and capture mode hold the opening scene. */
   window.requestAnimationFrame(function () {
     window.requestAnimationFrame(function () {
       document.documentElement.classList.add("hero-anim");
     });
   });
   if (!captureMode && !reduceMotion) {
+    var heroOrder = ["wei", "berg", "strand", "faroe"];
     window.setInterval(function () {
-      document.documentElement.classList.toggle("scene-berg");
+      var html = document.documentElement;
+      var cur = heroOrder.indexOf(html.getAttribute("data-hero"));
+      html.setAttribute("data-hero", heroOrder[(cur + 1) % heroOrder.length]);
     }, 20000);
   }
 

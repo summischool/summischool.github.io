@@ -183,6 +183,53 @@ section, footer { position: relative; }
   0%, 100% { transform: translateY(var(--scene-y, 0px)) rotate(calc(var(--tilt, 0deg) - 2.4deg)); }
   50% { transform: translateY(var(--scene-y, 0px)) rotate(calc(var(--tilt, 0deg) + 2.6deg)); }
 }
+@keyframes glide-across {
+  /* the flipbook lane: right to left, the way the frames face — one-way
+     loop like the game's FlipbookGlider, --scene-y riding along so a
+     scene swap still travels a mid-flight crosser */
+  from { transform: translate(108vw, var(--scene-y, 0px)); }
+  35% { transform: translate(64vw, calc(var(--scene-y, 0px) - 16px)); }
+  70% { transform: translate(26vw, calc(var(--scene-y, 0px) + 8px)); }
+  to { transform: translate(-18vw, var(--scene-y, 0px)); }
+}
+@keyframes glide-ground {
+  /* the runner's lane: flat along the ground band, feet on the grass */
+  from { transform: translate(108vw, var(--scene-y, 0px)); }
+  to { transform: translate(-24vw, var(--scene-y, 0px)); }
+}
+@keyframes flip-frames {
+  /* two-frame flipbook: frame b blinks on for the second half-beat */
+  0%, 49.9% { opacity: 0; }
+  50%, 100% { opacity: 1; }
+}
+@keyframes joy-hop {
+  /* the game's joy recipe: rest, wind up, one springy hop, settle */
+  0%, 52%, 100% { transform: translateY(var(--scene-y, 0px)) scale(1, 1); }
+  60% { transform: translateY(calc(var(--scene-y, 0px) + 4px)) scale(1.07, 0.9); }
+  70% { transform: translateY(calc(var(--scene-y, 0px) - 17px)) scale(0.95, 1.07); }
+  80% { transform: translateY(var(--scene-y, 0px)) scale(1.04, 0.94); }
+  88% { transform: translateY(var(--scene-y, 0px)) scale(1, 1); }
+}
+@keyframes ball-bounce {
+  /* a light beach ball: quick at the top of the arc, soft on the sand */
+  0%, 100% { transform: translateY(var(--scene-y, 0px)) scale(1, 1); }
+  18% { transform: translateY(calc(var(--scene-y, 0px) - 22px)) scale(0.98, 1.04); }
+  36% { transform: translateY(var(--scene-y, 0px)) scale(1.05, 0.93); }
+  44%, 92% { transform: translateY(var(--scene-y, 0px)) scale(1, 1); }
+}
+@keyframes dolfijn-arc {
+  /* a slow porpoise arc over the waves */
+  0%, 100% { transform: translateY(var(--scene-y, 0px)) rotate(-6deg); }
+  50% { transform: translateY(calc(var(--scene-y, 0px) - 20px)) rotate(7deg); }
+}
+@keyframes krab-scuttle {
+  /* two little sideways steps, a pause, and back again */
+  0%, 66%, 100% { transform: translate(0, var(--scene-y, 0px)); }
+  8% { transform: translate(-14px, calc(var(--scene-y, 0px) - 6px)); }
+  16% { transform: translate(-28px, var(--scene-y, 0px)); }
+  44% { transform: translate(-28px, var(--scene-y, 0px)); }
+  52% { transform: translate(-14px, calc(var(--scene-y, 0px) - 6px)); }
+}
 @keyframes swing-vine {
   0%, 100% { transform: rotate(-7deg); }
   50% { transform: rotate(7deg); }
@@ -297,6 +344,14 @@ section, footer { position: relative; }
   /* matched to the mountains plate's own sky so the mask seam vanishes */
   background: linear-gradient(180deg, #BEE3FA 0%, #A9D4F1 38%, #DFF1FC 74%, #F2FAFF 100%);
 }
+.hero-sky-strand {
+  /* the beach plate's warm cyan */
+  background: linear-gradient(180deg, #A3E4F4 0%, #8EDCF1 38%, #D9F4FB 74%, #F2FCFF 100%);
+}
+.hero-sky-faroe {
+  /* the fjord plate's cool sea-washed blue */
+  background: linear-gradient(180deg, #B6E0F7 0%, #A4D6F3 38%, #E0F2FC 74%, #F4FAFF 100%);
+}
 .hero-plate {
   position: absolute;
   left: 0; right: 0; bottom: 0;
@@ -321,6 +376,12 @@ section, footer { position: relative; }
 .hero-wash-berg {
   background: linear-gradient(180deg, rgba(169, 212, 241, 0.30), rgba(240, 250, 255, 0.12));
 }
+.hero-wash-strand {
+  background: linear-gradient(180deg, rgba(142, 220, 241, 0.28), rgba(242, 252, 255, 0.12));
+}
+.hero-wash-faroe {
+  background: linear-gradient(180deg, rgba(164, 214, 243, 0.30), rgba(244, 250, 255, 0.12));
+}
 
 /* ---------- the scene swap — a paper-theater change of set ----------
    State-driven only: one class on <html> flips every pose; JS never
@@ -328,30 +389,34 @@ section, footer { position: relative; }
    from it (--hide-y down), sky props float up and away (--hide-y up).
    Base rule = entrance beat, hidden rule = exit beat, so the old set
    clears the stage before the new one comes up through the floor. */
-.s-wei, .s-berg {
+.s-wei, .s-berg, .s-strand, .s-faroe {
   transition: opacity 1.3s ease, --scene-y 1.6s var(--spring);
   transition-delay: var(--enter, 0.9s);
 }
-html.scene-berg .s-wei,
-html:not(.scene-berg) .s-berg {
+/* a scene is hidden whenever <html data-hero> names another one; the wei
+   alone also shows when no attribute is set at all (the no-JS page) */
+html[data-hero]:not([data-hero="wei"]) .s-wei,
+html:not([data-hero="berg"]) .s-berg,
+html:not([data-hero="strand"]) .s-strand,
+html:not([data-hero="faroe"]) .s-faroe {
   opacity: 0;
   --scene-y: var(--hide-y, 52px);
   transition-delay: var(--exit, 0.15s);
   pointer-events: none;
 }
 /* skies, plates and washes never travel — one long crossfade */
-.hero-sky.s-wei, .hero-sky.s-berg,
-.hero-plate.s-wei, .hero-plate.s-berg,
-.hero-wash.s-wei, .hero-wash.s-berg {
+.hero-sky, .hero-plate, .hero-wash {
   transition: opacity 2.6s ease;
   --enter: 0s;
   --exit: 0s;
 }
-html.scene-berg .hero-plate.s-wei,
-html:not(.scene-berg) .hero-plate.s-berg { opacity: 0; }
+html[data-hero]:not([data-hero="wei"]) .hero-plate.s-wei,
+html:not([data-hero="berg"]) .hero-plate.s-berg,
+html:not([data-hero="strand"]) .hero-plate.s-strand,
+html:not([data-hero="faroe"]) .hero-plate.s-faroe { opacity: 0; }
 /* first paint: the randomly chosen scene simply is there */
-html:not(.hero-anim) .s-wei,
-html:not(.hero-anim) .s-berg { transition: none !important; }
+html:not(.hero-anim) .s-wei, html:not(.hero-anim) .s-berg,
+html:not(.hero-anim) .s-strand, html:not(.hero-anim) .s-faroe { transition: none !important; }
 
 .sun {
   position: absolute;
@@ -465,11 +530,20 @@ html:not(.hero-anim) .s-berg { transition: none !important; }
      0    14px 30px var(--title-glow);
   transition: color 2.6s ease, text-shadow 2.6s ease;
 }
-/* on the adventure mountain the title wears the dragon's green;
-   position, size and outline never change */
-html.scene-berg .hero-title {
+/* each scene lends the title its own color — the dragon's green, the
+   beach's coral, the fjord's deep teal; position, size and outline
+   never change */
+html[data-hero="berg"] .hero-title {
   color: var(--grass);
   --title-glow: rgba(74, 150, 52, 0.35);
+}
+html[data-hero="strand"] .hero-title {
+  color: var(--coral);
+  --title-glow: rgba(214, 96, 62, 0.35);
+}
+html[data-hero="faroe"] .hero-title {
+  color: #1F8375;
+  --title-glow: rgba(31, 131, 117, 0.35);
 }
 .hero-tagline {
   margin-top: 0.9rem;
@@ -586,6 +660,286 @@ html.scene-berg .hero-title {
   transform-origin: bottom center;
   animation: breeze 6s ease-in-out infinite 0.6s;
   filter: drop-shadow(0 5px 8px rgba(46, 71, 89, 0.18));
+}
+.hero-babydraak {
+  /* the dragon's little one, hopping for joy at its parent's side */
+  position: absolute;
+  bottom: clamp(64px, 8.7vh, 90px);
+  left: clamp(8.6rem, 22vw, 27rem);
+  width: clamp(64px, 7.6vw, 110px);
+  z-index: 6;
+  --exit: 0.3s; --enter: 1.3s;
+  transform-origin: bottom center;
+  animation: joy-hop 4.6s ease-in-out infinite 0.8s;
+  filter: drop-shadow(0 8px 14px rgba(46, 71, 89, 0.18));
+}
+.hero-ridder {
+  /* the brave knight marching in place at the castle gate */
+  position: absolute;
+  bottom: clamp(60px, 8.3vh, 86px);
+  right: clamp(10.5rem, 25vw, 30rem);
+  width: clamp(56px, 6.6vw, 96px);
+  z-index: 6;
+  --exit: 0.35s; --enter: 1.4s;
+  transform-origin: bottom center;
+  animation: breeze 3.4s ease-in-out infinite 0.4s;
+  filter: drop-shadow(0 8px 14px rgba(46, 71, 89, 0.18));
+}
+
+/* ---------- the flipbook lane — two real frames, like the game ----------
+   A wrapper glides across the stage while its two frames blink in turn:
+   the gull flaps, the deer runs. The wrapper owns the travel (and the
+   scene swap's --scene-y), the frames own only their opacity beat. */
+.gull, .hert-runner {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 10px rgba(46, 71, 89, 0.14));
+}
+.gull img, .hert-runner img { width: 100%; }
+.flip-f2 { position: absolute; inset: 0; }
+.flip-f1 { animation: flip-frames var(--beat, 0.52s) linear infinite reverse; }
+.flip-f2 { animation: flip-frames var(--beat, 0.52s) linear infinite; }
+.gull-a {
+  top: 15%; left: 0;
+  width: clamp(48px, 5.5vw, 84px);
+  --hide-y: -30px; --exit: 0.15s; --enter: 1.1s;
+  transform: translateX(30vw);
+  animation: glide-across 30s linear infinite;
+  animation-delay: -8s;
+}
+.gull-b {
+  top: 25%; left: 0;
+  width: clamp(38px, 4.4vw, 66px);
+  --beat: 0.46s;
+  --hide-y: -30px; --exit: 0.3s; --enter: 1.3s;
+  transform: translateX(62vw);
+  animation: glide-across 38s linear infinite;
+  animation-delay: -27s;
+}
+.gull-c {
+  top: 17%; left: 0;
+  width: clamp(42px, 4.8vw, 72px);
+  --beat: 0.5s;
+  --hide-y: -30px; --exit: 0.2s; --enter: 1.15s;
+  transform: translateX(48vw);
+  animation: glide-across 34s linear infinite;
+  animation-delay: -12s;
+}
+.hert-runner {
+  /* sprints the ground lane on real run frames, every sixteen seconds */
+  bottom: clamp(70px, 9.6vh, 100px);
+  left: 0;
+  width: clamp(76px, 8.6vw, 126px);
+  z-index: 6;
+  --beat: 0.3s;
+  --hide-y: 52px; --exit: 0.25s; --enter: 1.25s;
+  transform: translateX(58vw);
+  animation: glide-ground 16s linear infinite;
+  animation-delay: -3s;
+  filter: drop-shadow(0 8px 12px rgba(46, 71, 89, 0.18));
+}
+
+/* ---------- het strand — the beach, packed with little lives ---------- */
+.hero-krab {
+  /* the beach's own host: scuttles a few paper steps and back */
+  position: absolute;
+  bottom: clamp(66px, 9vh, 92px);
+  left: clamp(0.6rem, 9vw, 12rem);
+  width: clamp(110px, 14vw, 200px);
+  z-index: 6;
+  --exit: 0.1s; --enter: 1.05s;
+  animation: krab-scuttle 7s ease-in-out infinite 0.5s;
+  filter: drop-shadow(0 10px 18px rgba(46, 71, 89, 0.20));
+}
+.hero-emmer {
+  position: absolute;
+  bottom: clamp(62px, 8.5vh, 86px);
+  left: clamp(8.6rem, 21vw, 26rem);
+  width: clamp(44px, 5.2vw, 74px);
+  z-index: 6;
+  --exit: 0.4s; --enter: 1.5s;
+  transform-origin: bottom center;
+  animation: breeze 6s ease-in-out infinite;
+  filter: drop-shadow(0 5px 8px rgba(46, 71, 89, 0.18));
+}
+.hero-zandschep {
+  position: absolute;
+  bottom: clamp(60px, 8.3vh, 84px);
+  left: clamp(11rem, 25vw, 30rem);
+  width: clamp(38px, 4.4vw, 62px);
+  z-index: 6;
+  --tilt: -10deg;
+  --exit: 0.5s; --enter: 1.6s;
+  transform-origin: bottom center;
+  animation: breeze 5s ease-in-out infinite 0.7s;
+  filter: drop-shadow(0 5px 8px rgba(46, 71, 89, 0.18));
+}
+.hero-strandbal {
+  position: absolute;
+  bottom: clamp(64px, 8.7vh, 90px);
+  right: 30%;
+  width: clamp(40px, 4.6vw, 66px);
+  z-index: 6;
+  --exit: 0.25s; --enter: 1.25s;
+  transform-origin: bottom center;
+  animation: ball-bounce 3.8s ease-in-out infinite 1.2s;
+  filter: drop-shadow(0 6px 10px rgba(46, 71, 89, 0.18));
+}
+.hero-zeester {
+  position: absolute;
+  bottom: clamp(56px, 7.8vh, 78px);
+  left: 44%;
+  width: clamp(36px, 4vw, 56px);
+  z-index: 3;
+  --exit: 0.45s; --enter: 1.55s;
+  transform-origin: bottom center;
+  animation: breeze 7s ease-in-out infinite 0.5s;
+  filter: drop-shadow(0 4px 7px rgba(46, 71, 89, 0.16));
+}
+.hero-schelp {
+  position: absolute;
+  bottom: clamp(56px, 7.8vh, 78px);
+  right: 42%;
+  width: clamp(32px, 3.6vw, 50px);
+  z-index: 3;
+  --exit: 0.55s; --enter: 1.65s;
+  transform-origin: bottom center;
+  animation: breeze 7.5s ease-in-out infinite 1.4s;
+  filter: drop-shadow(0 4px 7px rgba(46, 71, 89, 0.16));
+}
+.hero-schildpad {
+  position: absolute;
+  bottom: clamp(58px, 8vh, 82px);
+  left: 33%;
+  width: clamp(48px, 5.4vw, 78px);
+  z-index: 6;
+  --exit: 0.3s; --enter: 1.35s;
+  transform-origin: bottom center;
+  animation: breeze 4.6s ease-in-out infinite;
+  filter: drop-shadow(0 5px 8px rgba(46, 71, 89, 0.18));
+}
+.hero-zandkasteel {
+  /* the landmark: exactly the castle's spot on the hills */
+  position: absolute;
+  bottom: clamp(58px, 8vh, 84px);
+  right: clamp(1rem, 10vw, 13rem);
+  width: clamp(115px, 14.5vw, 205px);
+  z-index: 4;
+  --exit: 0.2s; --enter: 0.85s;
+  animation: bob 10s ease-in-out infinite 1.6s;
+  filter: drop-shadow(0 10px 20px rgba(46, 71, 89, 0.16));
+}
+.hero-parasol {
+  position: absolute;
+  bottom: clamp(74px, 10vh, 108px);
+  right: clamp(8rem, 20vw, 24.5rem);
+  width: clamp(64px, 7.8vw, 118px);
+  z-index: 4;
+  --tilt: -6deg;
+  --exit: 0.35s; --enter: 1.45s;
+  transform-origin: bottom center;
+  animation: breeze 6.5s ease-in-out infinite;
+  filter: drop-shadow(0 8px 14px rgba(46, 71, 89, 0.16));
+}
+.hero-strandstoel {
+  position: absolute;
+  bottom: clamp(60px, 8.2vh, 84px);
+  right: clamp(5.2rem, 15.5vw, 19rem);
+  width: clamp(56px, 6.6vw, 96px);
+  z-index: 6;
+  --exit: 0.45s; --enter: 1.5s;
+  animation: bob 8s ease-in-out infinite 0.9s;
+  filter: drop-shadow(0 6px 10px rgba(46, 71, 89, 0.18));
+}
+.hero-flamingo {
+  position: absolute;
+  bottom: clamp(70px, 9.4vh, 98px);
+  left: 28%;
+  width: clamp(52px, 6vw, 88px);
+  z-index: 3;
+  --exit: 0.3s; --enter: 1.2s;
+  animation: bob 7s ease-in-out infinite 0.4s;
+  filter: drop-shadow(0 8px 14px rgba(46, 71, 89, 0.16));
+}
+.hero-vlieger {
+  position: absolute;
+  top: 24%; left: 17%;
+  width: clamp(60px, 7vw, 108px);
+  z-index: 2;
+  --hide-y: -34px; --exit: 0.15s; --enter: 1.15s;
+  animation: flutter-loop 10s ease-in-out infinite;
+  filter: drop-shadow(0 8px 14px rgba(46, 71, 89, 0.16));
+}
+.hero-dolfijn {
+  position: absolute;
+  bottom: 27%; left: 11%;
+  width: clamp(60px, 7vw, 104px);
+  z-index: 2;
+  --hide-y: 44px; --exit: 0.2s; --enter: 1.2s;
+  animation: dolfijn-arc 7s ease-in-out infinite;
+  filter: drop-shadow(0 6px 10px rgba(46, 71, 89, 0.14));
+}
+.hero-badeend {
+  position: absolute;
+  bottom: 27%; right: 37%;
+  width: clamp(38px, 4.4vw, 60px);
+  z-index: 2;
+  --hide-y: 40px; --exit: 0.3s; --enter: 1.4s;
+  animation: bob 5.5s ease-in-out infinite 0.7s;
+  filter: drop-shadow(0 5px 8px rgba(46, 71, 89, 0.14));
+}
+
+/* ---------- de Faeröer — green cliffs over a quiet fjord ---------- */
+.hero-eland {
+  /* the gentle moose: exactly the unicorn's spot on the stage */
+  position: absolute;
+  bottom: clamp(66px, 9vh, 92px);
+  left: clamp(0.6rem, 9vw, 12rem);
+  width: clamp(120px, 15.5vw, 215px);
+  z-index: 6;
+  --exit: 0.1s; --enter: 1.05s;
+  animation: bob 5.5s ease-in-out infinite 0.2s;
+  filter: drop-shadow(0 10px 18px rgba(46, 71, 89, 0.20));
+}
+.hero-rendier {
+  position: absolute;
+  bottom: clamp(62px, 8.6vh, 88px);
+  right: clamp(1.6rem, 11vw, 14rem);
+  width: clamp(88px, 11vw, 158px);
+  z-index: 4;
+  --exit: 0.2s; --enter: 0.9s;
+  animation: bob 9s ease-in-out infinite 1.1s;
+  filter: drop-shadow(0 8px 16px rgba(46, 71, 89, 0.18));
+}
+.hero-faroe-schaap {
+  position: absolute;
+  bottom: clamp(64px, 8.8vh, 92px);
+  right: clamp(7.6rem, 20vw, 24.5rem);
+  width: clamp(46px, 5.4vw, 78px);
+  z-index: 4;
+  --exit: 0.4s; --enter: 1.5s;
+  animation: bob 7.5s ease-in-out infinite 2s;
+  filter: drop-shadow(0 5px 9px rgba(46, 71, 89, 0.16));
+}
+.hero-papegaaiduiker {
+  /* keeps watch from the cliff shoulder above the waterfall */
+  position: absolute;
+  bottom: 37%; left: 20%;
+  width: clamp(38px, 4.2vw, 60px);
+  z-index: 2;
+  --hide-y: -28px; --exit: 0.25s; --enter: 1.3s;
+  animation: bob 6s ease-in-out infinite 0.9s;
+  filter: drop-shadow(0 4px 8px rgba(46, 71, 89, 0.16));
+}
+.hero-zeehond {
+  position: absolute;
+  bottom: 24%; right: 31%;
+  width: clamp(44px, 5vw, 72px);
+  z-index: 2;
+  --hide-y: 42px; --exit: 0.3s; --enter: 1.35s;
+  animation: bob 6.5s ease-in-out infinite 0.4s;
+  filter: drop-shadow(0 5px 8px rgba(46, 71, 89, 0.14));
 }
 
 /* de optocht — the game's sticker parade on a grass strip */
@@ -1578,8 +1932,9 @@ html.scene-berg .hero-title {
   .course-text { margin-left: auto; margin-right: auto; }
   .course-points { display: inline-block; text-align: left; }
   .trio-row { grid-template-columns: 1fr; max-width: 460px; margin-left: auto; margin-right: auto; }
-  .hero-unicorn, .hero-draak { left: 4%; }
-  .hero-kasteel { right: 5%; }
+  .hero-unicorn, .hero-draak, .hero-krab, .hero-eland { left: 4%; }
+  .hero-kasteel, .hero-zandkasteel { right: 5%; }
+  .hero-rendier { right: 4%; }
   .float-aardbei, .float-aardbol, .float-gum, .float-kikker { right: 2px; }
   .float-schelp, .float-boek { left: 2px; }
   .yarn-pair { right: 50%; transform: translateX(50%); }
@@ -1594,7 +1949,10 @@ html.scene-berg .hero-title {
   .hero-rainbow { width: 94vw; }
   .swim-dolfijn { top: 12%; }
   .extras-row { grid-template-columns: 1fr; max-width: 460px; }
-  .hero-bloem, .hero-vulkaan, .hero-schatkist, .hero-schatkaart,
+  .hero-bloem, .hero-vulkaan, .hero-schatkist, .hero-schatkaart, .hero-ridder,
+  .hero-emmer, .hero-zandschep, .hero-strandbal, .hero-zeester, .hero-schelp,
+  .hero-schildpad, .hero-flamingo, .hero-parasol, .hero-strandstoel,
+  .hero-badeend, .hero-papegaaiduiker, .hero-faroe-schaap, .hero-zeehond,
   .space-satelliet, .gallery-schaar, .gallery-lijm { display: none; }
 }
 
