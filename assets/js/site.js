@@ -443,6 +443,22 @@
   }, { passive: true });
   applyParallax();
 
+  /* ================= the two heroes — de wei en de avonturenberg =================
+     The opening scene was chosen by the inline <head> snippet before first
+     paint (random, or pinned via ?hero=wei|berg / ?capture). Here we only
+     arm the transitions after that first paint and swap the stage every
+     20 seconds. Calm mode and capture mode hold the opening scene. */
+  window.requestAnimationFrame(function () {
+    window.requestAnimationFrame(function () {
+      document.documentElement.classList.add("hero-anim");
+    });
+  });
+  if (!captureMode && !reduceMotion) {
+    window.setInterval(function () {
+      document.documentElement.classList.toggle("scene-berg");
+    }, 20000);
+  }
+
   /* ================= gameplay video: play only in view ================= */
   var video = document.getElementById("gameplay");
   if (video) {

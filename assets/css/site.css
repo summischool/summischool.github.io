@@ -31,6 +31,16 @@
   --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
+/* the hero-scene travel offset: registered so it tweens, and readable
+   inside the idle keyframes (bob/flutter/breeze) without fighting them —
+   the same trick --par plays for parallax. Browsers without @property
+   simply swap scenes with a plain crossfade. */
+@property --scene-y {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body {
@@ -94,8 +104,8 @@ section, footer { position: relative; }
 
 /* ---------- idle life ---------- */
 @keyframes bob {
-  0%, 100% { transform: translateY(var(--par, 0px)) rotate(var(--tilt, 0deg)); }
-  50% { transform: translateY(calc(var(--par, 0px) - 11px)) rotate(var(--tilt, 0deg)); }
+  0%, 100% { transform: translateY(calc(var(--par, 0px) + var(--scene-y, 0px))) rotate(var(--tilt, 0deg)); }
+  50% { transform: translateY(calc(var(--par, 0px) + var(--scene-y, 0px) - 11px)) rotate(var(--tilt, 0deg)); }
 }
 @keyframes swing {
   0%, 100% { transform: rotate(-1.6deg); }
@@ -163,15 +173,15 @@ section, footer { position: relative; }
   to { transform: translateX(114vw) translateY(-12px); }
 }
 @keyframes flutter-loop {
-  0%, 100% { transform: translate(0, 0) rotate(-4deg); }
-  25% { transform: translate(26px, -30px) rotate(5deg); }
-  50% { transform: translate(58px, -6px) rotate(-3deg); }
-  75% { transform: translate(24px, 22px) rotate(6deg); }
+  0%, 100% { transform: translate(0, var(--scene-y, 0px)) rotate(-4deg); }
+  25% { transform: translate(26px, calc(-30px + var(--scene-y, 0px))) rotate(5deg); }
+  50% { transform: translate(58px, calc(-6px + var(--scene-y, 0px))) rotate(-3deg); }
+  75% { transform: translate(24px, calc(22px + var(--scene-y, 0px))) rotate(6deg); }
 }
 @keyframes breeze {
   /* bottom-anchored plant sway, like gentleBreeze */
-  0%, 100% { transform: rotate(-2.4deg); }
-  50% { transform: rotate(2.6deg); }
+  0%, 100% { transform: translateY(var(--scene-y, 0px)) rotate(calc(var(--tilt, 0deg) - 2.4deg)); }
+  50% { transform: translateY(var(--scene-y, 0px)) rotate(calc(var(--tilt, 0deg) + 2.6deg)); }
 }
 @keyframes swing-vine {
   0%, 100% { transform: rotate(-7deg); }
@@ -269,7 +279,8 @@ section, footer { position: relative; }
 .lang-pill.active { background: var(--bubblegum); color: #fff; }
 
 /* ============================================================
-   hero — de eenhoornwei (unicorn pink)
+   hero — de eenhoornwei (unicorn pink) & de avonturenberg (dragon blue)
+   Two scenes share one stage; html.scene-berg swaps them.
    ============================================================ */
 .hero {
   min-height: 100svh;
@@ -281,6 +292,10 @@ section, footer { position: relative; }
 .hero-sky {
   position: absolute; inset: 0;
   background: linear-gradient(180deg, #FFDDEB 0%, #FFD1E4 38%, #FCE8F1 74%, #FFF3F8 100%);
+}
+.hero-sky-berg {
+  /* matched to the mountains plate's own sky so the mask seam vanishes */
+  background: linear-gradient(180deg, #BEE3FA 0%, #A9D4F1 38%, #DFF1FC 74%, #F2FAFF 100%);
 }
 .hero-plate {
   position: absolute;
@@ -295,13 +310,48 @@ section, footer { position: relative; }
   transform: translateY(var(--par, 0px)) scale(1.05);
 }
 .jungle-plate, .ocean-plate { transform: translateY(var(--par, 0px)) scale(1.07); }
-.hero::after {
-  /* the pink wash: sky-colored veil over the plate only */
-  content: "";
+.hero-wash {
+  /* the sky-colored veil over the plate only (was .hero::after) */
   position: absolute; inset: 0;
-  background: linear-gradient(180deg, rgba(255, 209, 228, 0.30), rgba(255, 240, 247, 0.12));
   pointer-events: none;
 }
+.hero-wash-wei {
+  background: linear-gradient(180deg, rgba(255, 209, 228, 0.30), rgba(255, 240, 247, 0.12));
+}
+.hero-wash-berg {
+  background: linear-gradient(180deg, rgba(169, 212, 241, 0.30), rgba(240, 250, 255, 0.12));
+}
+
+/* ---------- the scene swap — a paper-theater change of set ----------
+   State-driven only: one class on <html> flips every pose; JS never
+   animates. Grounded props sink behind the grass strip and rise back
+   from it (--hide-y down), sky props float up and away (--hide-y up).
+   Base rule = entrance beat, hidden rule = exit beat, so the old set
+   clears the stage before the new one comes up through the floor. */
+.s-wei, .s-berg {
+  transition: opacity 1.3s ease, --scene-y 1.6s var(--spring);
+  transition-delay: var(--enter, 0.9s);
+}
+html.scene-berg .s-wei,
+html:not(.scene-berg) .s-berg {
+  opacity: 0;
+  --scene-y: var(--hide-y, 52px);
+  transition-delay: var(--exit, 0.15s);
+  pointer-events: none;
+}
+/* skies, plates and washes never travel — one long crossfade */
+.hero-sky.s-wei, .hero-sky.s-berg,
+.hero-plate.s-wei, .hero-plate.s-berg,
+.hero-wash.s-wei, .hero-wash.s-berg {
+  transition: opacity 2.6s ease;
+  --enter: 0s;
+  --exit: 0s;
+}
+html.scene-berg .hero-plate.s-wei,
+html:not(.scene-berg) .hero-plate.s-berg { opacity: 0; }
+/* first paint: the randomly chosen scene simply is there */
+html:not(.hero-anim) .s-wei,
+html:not(.hero-anim) .s-berg { transition: none !important; }
 
 .sun {
   position: absolute;
@@ -325,6 +375,7 @@ section, footer { position: relative; }
   top: 38%; right: 14%;
   width: clamp(64px, 8vw, 120px);
   z-index: 2;
+  --hide-y: -34px; --exit: 0.1s; --enter: 1.0s;
   animation: bob 5.5s ease-in-out infinite 0.4s;
   filter: drop-shadow(0 8px 14px rgba(46, 71, 89, 0.16));
 }
@@ -333,6 +384,7 @@ section, footer { position: relative; }
   top: 55%; left: 7%;
   width: clamp(44px, 5vw, 72px);
   z-index: 2;
+  --hide-y: -30px; --exit: 0.25s; --enter: 1.2s;
   animation: bob 4.4s ease-in-out infinite 0.9s;
 }
 .hero-butterfly-b {
@@ -340,6 +392,7 @@ section, footer { position: relative; }
   top: 30%; left: 22%;
   width: clamp(34px, 4vw, 56px);
   z-index: 2;
+  --hide-y: -30px; --exit: 0.35s; --enter: 1.35s;
   animation: flutter-loop 9s ease-in-out infinite;
   filter: drop-shadow(0 4px 8px rgba(46, 71, 89, 0.12));
 }
@@ -364,6 +417,7 @@ section, footer { position: relative; }
   top: 62%; right: 8%;
   width: clamp(34px, 3.8vw, 52px);
   z-index: 2;
+  --hide-y: -26px; --exit: 0.2s; --enter: 1.45s;
   animation: flutter-loop 7s ease-in-out infinite 1.4s;
   pointer-events: none;
 }
@@ -374,8 +428,8 @@ section, footer { position: relative; }
   animation: breeze 5.5s ease-in-out infinite;
   filter: drop-shadow(0 5px 8px rgba(46, 71, 89, 0.18));
 }
-.bloem-a { bottom: clamp(64px, 8.6vh, 88px); right: clamp(1rem, 12vw, 15rem); width: clamp(50px, 6vw, 86px); }
-.bloem-b { bottom: clamp(62px, 8.4vh, 86px); right: clamp(4.4rem, 18vw, 22rem); width: clamp(40px, 4.8vw, 68px); animation-delay: 1.2s; }
+.bloem-a { bottom: clamp(64px, 8.6vh, 88px); right: clamp(1rem, 12vw, 15rem); width: clamp(50px, 6vw, 86px); --exit: 0.4s; --enter: 1.5s; }
+.bloem-b { bottom: clamp(62px, 8.4vh, 86px); right: clamp(4.4rem, 18vw, 22rem); width: clamp(40px, 4.8vw, 68px); animation-delay: 1.2s; --exit: 0.5s; --enter: 1.6s; }
 
 .hero-stack {
   position: relative;
@@ -393,6 +447,7 @@ section, footer { position: relative; }
   width: min(500px, 76vw);
   z-index: 3;
   opacity: 0.96;
+  --exit: 0.3s; --enter: 0.85s;
   animation: bob 9s ease-in-out infinite;
   filter: drop-shadow(0 10px 20px rgba(46, 71, 89, 0.14));
 }
@@ -401,12 +456,20 @@ section, footer { position: relative; }
   line-height: 1.02;
   color: var(--bubblegum);
   --outline: #fff;
+  --title-glow: rgba(210, 74, 125, 0.35);
   text-shadow:
     -5px -5px 0 var(--outline), 5px -5px 0 var(--outline),
     -5px  5px 0 var(--outline), 5px  5px 0 var(--outline),
     -6px  0   0 var(--outline), 6px  0   0 var(--outline),
      0   -6px 0 var(--outline), 0    6px 0 var(--outline),
-     0    14px 30px rgba(210, 74, 125, 0.35);
+     0    14px 30px var(--title-glow);
+  transition: color 2.6s ease, text-shadow 2.6s ease;
+}
+/* on the adventure mountain the title wears the dragon's green;
+   position, size and outline never change */
+html.scene-berg .hero-title {
+  color: var(--grass);
+  --title-glow: rgba(74, 150, 52, 0.35);
 }
 .hero-tagline {
   margin-top: 0.9rem;
@@ -463,8 +526,66 @@ section, footer { position: relative; }
   left: clamp(0.6rem, 9vw, 12rem);
   width: clamp(130px, 17vw, 235px);
   z-index: 6;
+  --exit: 0.1s; --enter: 1.05s;
   animation: bob 5s ease-in-out infinite;
   filter: drop-shadow(0 10px 18px rgba(46, 71, 89, 0.20));
+}
+
+/* ---------- de avonturenberg — the dragon's scene ---------- */
+.hero-draak {
+  /* the hero character: exactly the unicorn's spot on the stage */
+  position: absolute;
+  bottom: clamp(66px, 9vh, 92px);
+  left: clamp(0.6rem, 9vw, 12rem);
+  width: clamp(130px, 17vw, 235px);
+  z-index: 6;
+  --exit: 0.1s; --enter: 1.05s;
+  animation: bob 5s ease-in-out infinite 0.3s;
+  filter: drop-shadow(0 10px 18px rgba(46, 71, 89, 0.20));
+}
+.hero-kasteel {
+  /* the landmark on the hills, mid-plane behind the text like the rainbow */
+  position: absolute;
+  bottom: clamp(58px, 8vh, 84px);
+  right: clamp(1rem, 10vw, 13rem);
+  width: clamp(120px, 15vw, 215px);
+  z-index: 4;
+  --exit: 0.2s; --enter: 0.85s;
+  animation: bob 10s ease-in-out infinite 1.6s;
+  filter: drop-shadow(0 10px 20px rgba(46, 71, 89, 0.16));
+}
+.hero-vulkaan {
+  position: absolute;
+  bottom: clamp(70px, 9.4vh, 98px);
+  left: 29%;
+  width: clamp(64px, 7.4vw, 110px);
+  z-index: 3;
+  --exit: 0.3s; --enter: 1.2s;
+  animation: bob 8.5s ease-in-out infinite 0.7s;
+  filter: drop-shadow(0 8px 14px rgba(46, 71, 89, 0.16));
+}
+.hero-schatkist {
+  position: absolute;
+  bottom: clamp(62px, 8.4vh, 86px);
+  right: clamp(2.2rem, 13vw, 16rem);
+  width: clamp(52px, 6.2vw, 90px);
+  z-index: 6;
+  --exit: 0.4s; --enter: 1.5s;
+  animation: bob 7s ease-in-out infinite 1s;
+  filter: drop-shadow(0 5px 8px rgba(46, 71, 89, 0.18));
+}
+.hero-schatkaart {
+  /* leans against the chest, swaying like the flowers it replaces */
+  position: absolute;
+  bottom: clamp(60px, 8.2vh, 84px);
+  right: clamp(5.4rem, 19vw, 23rem);
+  width: clamp(44px, 5.2vw, 74px);
+  z-index: 6;
+  --tilt: -8deg;
+  --exit: 0.5s; --enter: 1.6s;
+  transform-origin: bottom center;
+  animation: breeze 6s ease-in-out infinite 0.6s;
+  filter: drop-shadow(0 5px 8px rgba(46, 71, 89, 0.18));
 }
 
 /* de optocht — the game's sticker parade on a grass strip */
@@ -1448,7 +1569,8 @@ section, footer { position: relative; }
   .course-text { margin-left: auto; margin-right: auto; }
   .course-points { display: inline-block; text-align: left; }
   .trio-row { grid-template-columns: 1fr; max-width: 460px; margin-left: auto; margin-right: auto; }
-  .hero-unicorn { left: 4%; }
+  .hero-unicorn, .hero-draak { left: 4%; }
+  .hero-kasteel { right: 5%; }
   .float-aardbei, .float-aardbol, .float-gum, .float-kikker { right: 2px; }
   .float-schelp, .float-boek { left: 2px; }
   .yarn-pair { right: 50%; transform: translateX(50%); }
@@ -1463,7 +1585,8 @@ section, footer { position: relative; }
   .hero-rainbow { width: 94vw; }
   .swim-dolfijn { top: 12%; }
   .extras-row { grid-template-columns: 1fr; max-width: 460px; }
-  .hero-bloem, .space-satelliet, .gallery-schaar, .gallery-lijm { display: none; }
+  .hero-bloem, .hero-vulkaan, .hero-schatkist, .hero-schatkaart,
+  .space-satelliet, .gallery-schaar, .gallery-lijm { display: none; }
 }
 
 /* ---------- capture mode (?capture — headless QA stills) ---------- */
