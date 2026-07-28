@@ -2040,9 +2040,11 @@ html[data-hero="faroe"] .hero-title {
   color: var(--ink);
   opacity: 0.85;
 }
+/* The cutout's nose points left, so the plane crosses right-to-left —
+   a sprite travels the way its art faces, never tail-first. */
 @keyframes off-plane-cross {
-  from { transform: translateX(-70vw); }
-  to { transform: translateX(95vw); }
+  from { transform: translateX(95vw); }
+  to { transform: translateX(-70vw); }
 }
 @keyframes off-cloud-drift { from { transform: translateX(0); } to { transform: translateX(40px); } }
 @keyframes off-balloon-bob { from { transform: translateY(0); } to { transform: translateY(-16px); } }

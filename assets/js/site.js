@@ -373,6 +373,15 @@
   }
 
   function initialLanguage() {
+    /* A shareable deep link wins over everything: ?lang=en / ?lang=es
+       (or ?lang=nl) opens the site in that language, so the owner can
+       hand out an English or Spanish link. Without the parameter the
+       usual order holds: the visitor's own last choice, then their
+       browser language. */
+    try {
+      var asked = new URLSearchParams(window.location.search).get("lang");
+      if (asked && I18N[asked]) return asked;
+    } catch (e) {}
     try {
       var saved = localStorage.getItem("summi_lang");
       if (saved && I18N[saved]) return saved;
@@ -393,7 +402,9 @@
   });
 
   /* ================= the parade — same cast as in the game ================= */
-  var CAST = ["vos", "konijn", "schaap", "eend", "uil", "poes", "hond", "egel",
+  /* kat, not poes: the white kitten's die-cut rim vanishes into a ghost
+     on the parade's green band — the orange tabby actually reads there. */
+  var CAST = ["vos", "konijn", "schaap", "eend", "uil", "kat", "hond", "egel",
               "pinguin", "leeuw", "aap", "schildpad", "flamingo", "eekhoorn",
               "kikker", "toekan", "papegaai", "draak", "zwaan", "dolfijn"];
   var paradeTrack = document.getElementById("parade");
