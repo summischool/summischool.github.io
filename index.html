@@ -19,10 +19,11 @@
 <link rel="stylesheet" href="assets/css/site.css">
 <script>
 /* pick tonight's opening scene before first paint: the meadow, the
-   adventure mountain, the beach or the Faroe fjord — random per visit,
-   pinnable for QA via ?hero=wei|berg|strand|faroe (?capture pins wei). */
+   adventure mountain, the beach, the Faroe fjord, the aurora night, the
+   jungle river or the deep sea — random per visit, pinnable for QA via
+   ?hero=wei|berg|strand|faroe|pool|jungle|zee (?capture pins wei). */
 (function () {
-  var scenes = ["wei", "berg", "strand", "faroe"];
+  var scenes = ["wei", "berg", "strand", "faroe", "pool", "jungle", "zee"];
   var p = new URLSearchParams(window.location.search);
   var h = p.get("hero");
   var pick = scenes.indexOf(h) >= 0 ? h
@@ -57,14 +58,23 @@
   <div class="hero-sky hero-sky-berg s-berg"></div>
   <div class="hero-sky hero-sky-strand s-strand"></div>
   <div class="hero-sky hero-sky-faroe s-faroe"></div>
+  <div class="hero-sky hero-sky-pool s-pool"></div>
+  <div class="hero-sky hero-sky-jungle s-jungle"></div>
+  <div class="hero-sky hero-sky-zee s-zee"></div>
   <img class="hero-plate s-wei" src="assets/backdrops/unicorn.jpg" alt="" data-parallax="0.12">
   <img class="hero-plate hero-plate-berg s-berg" src="assets/backdrops/mountains.jpg" alt="" data-parallax="0.12">
   <img class="hero-plate s-strand" src="assets/backdrops/beach.jpg" alt="" data-parallax="0.12">
   <img class="hero-plate s-faroe" src="assets/backdrops/faroe.jpg" alt="" data-parallax="0.12">
+  <img class="hero-plate hero-plate-pool s-pool" src="assets/backdrops/aurora.jpg" alt="" data-parallax="0.12">
+  <img class="hero-plate s-jungle" src="assets/backdrops/jungle.jpg" alt="" data-parallax="0.12">
+  <img class="hero-plate hero-plate-zee s-zee" src="assets/backdrops/deepsea.jpg" alt="" data-parallax="0.12">
   <div class="hero-wash hero-wash-wei s-wei" aria-hidden="true"></div>
   <div class="hero-wash hero-wash-berg s-berg" aria-hidden="true"></div>
   <div class="hero-wash hero-wash-strand s-strand" aria-hidden="true"></div>
   <div class="hero-wash hero-wash-faroe s-faroe" aria-hidden="true"></div>
+  <div class="hero-wash hero-wash-pool s-pool" aria-hidden="true"></div>
+  <div class="hero-wash hero-wash-jungle s-jungle" aria-hidden="true"></div>
+  <div class="hero-wash hero-wash-zee s-zee" aria-hidden="true"></div>
 
   <!-- painted-on sky life -->
   <div class="sun" data-parallax="0.05" aria-hidden="true">
@@ -94,7 +104,12 @@
   <img class="hero-cloud cloud-c" src="assets/art/cut_wolk.png" alt="" data-parallax="0.16">
   <img class="hero-balloon s-wei" src="assets/art/cut_feestballon.png" alt="" data-parallax="0.24">
   <img class="hero-luchtballon" src="assets/art/cut_luchtballon.png" alt="" data-parallax="0.18">
-  <img class="hero-vogel" src="assets/art/cut_vogel.png" alt="" aria-hidden="true">
+  <!-- the songbird crosses on real wingbeats — the game's own
+       vogel_vlucht flipbook frames, beak first, never a parked perch -->
+  <div class="gull vogel-flyer" aria-hidden="true">
+    <img class="flip-f1" src="assets/art/cut_vogel_vlucht_a.png" alt="">
+    <img class="flip-f2" src="assets/art/cut_vogel_vlucht_b.png" alt="">
+  </div>
   <img class="hero-butterfly s-wei" src="assets/art/cut_vlinder.png" alt="" data-parallax="0.28">
   <img class="hero-butterfly-b s-wei" src="assets/art/cut_vlinder.png" alt="" data-parallax="0.22">
   <img class="hero-bij s-wei" src="assets/art/cut_bij.png" alt="" aria-hidden="true">
@@ -121,6 +136,41 @@
   </div>
   <img class="hero-papegaaiduiker s-faroe" src="assets/art/cut_papegaaiduiker.png" alt="" aria-hidden="true">
   <img class="hero-zeehond s-faroe" src="assets/art/cut_zeehond.png" alt="" aria-hidden="true">
+
+  <!-- polar night sky: the maan takes the sun's watch, snow drifts down,
+       the snowy owl and the arctic fox keep an eye on the dunes -->
+  <img class="hero-maan s-pool" src="assets/art/cut_maan.png" alt="" aria-hidden="true" data-parallax="0.05">
+  <div class="snowfall s-pool" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+  <img class="hero-sneeuwuil s-pool" src="assets/art/cut_sneeuwuil.png" alt="" aria-hidden="true">
+  <img class="hero-poolvos s-pool" src="assets/art/cut_poolvos.png" alt="" aria-hidden="true" data-parallax="0.08">
+
+  <!-- jungle canopy life: the toucan crosses on real wing beats, the
+       sloth hangs from its branch, the hummingbird stands in the air -->
+  <div class="gull toekan-flyer s-jungle" aria-hidden="true">
+    <img class="flip-f1" src="assets/art/cut_toekan_vlucht_a.png" alt="">
+    <img class="flip-f2" src="assets/art/cut_toekan_vlucht_b.png" alt="">
+  </div>
+  <img class="hero-luiaard s-jungle" src="assets/art/cut_luiaard.png" alt="" aria-hidden="true">
+  <img class="hero-kolibrie s-jungle" src="assets/art/cut_kolibrie.png" alt="" aria-hidden="true">
+
+  <!-- deep-sea water column: the great whale glides through the glowing
+       canyon, a little fish hurries the other lane, bubbles rise past
+       the jellyfish and the sea turtle -->
+  <div class="gull walvis-glider s-zee" aria-hidden="true">
+    <img class="flip-f1" src="assets/art/cut_walvis_zwem_a.png" alt="">
+    <img class="flip-f2" src="assets/art/cut_walvis_zwem_b.png" alt="">
+  </div>
+  <div class="gull vis-glider s-zee" aria-hidden="true">
+    <img class="flip-f1" src="assets/art/cut_vis_zwem_a.png" alt="">
+    <img class="flip-f2" src="assets/art/cut_vis_zwem_b.png" alt="">
+  </div>
+  <div class="bubbles s-zee" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+  <img class="hero-kwal s-zee" src="assets/art/cut_kwal.png" alt="" aria-hidden="true">
+  <img class="hero-zeeschildpad s-zee" src="assets/art/cut_zeeschildpad.png" alt="" aria-hidden="true" data-parallax="0.10">
 
   <!-- adventure landmarks on the hills, behind the text plane -->
   <img class="hero-vulkaan s-berg" src="assets/art/cut_vulkaan.png" alt="" aria-hidden="true">
@@ -177,6 +227,27 @@
     <img class="flip-f1" src="assets/art/cut_hert_ren_a.png" alt="">
     <img class="flip-f2" src="assets/art/cut_hert_ren_b.png" alt="">
   </div>
+
+  <!-- polar front row: the ijsbeer greets with her hopping cub, the
+       walrus naps on the near dune -->
+  <img class="hero-ijsbeer s-pool" src="assets/art/cut_ijsbeer.png" alt="">
+  <img class="hero-ijsbeerwelp s-pool" src="assets/art/cut_ijsbeerwelp.png" alt="" aria-hidden="true">
+  <img class="hero-walrus s-pool" src="assets/art/cut_walrus.png" alt="" aria-hidden="true">
+
+  <!-- jungle front row: the monkey hops by the river, the jaguar cub
+       sits in the leaves, the crocodile strolls the bank on real steps -->
+  <img class="hero-jungle-aap s-jungle" src="assets/art/cut_aap.png" alt="">
+  <img class="hero-jaguar s-jungle" src="assets/art/cut_jaguar.png" alt="" aria-hidden="true">
+  <div class="krokodil-runner s-jungle" aria-hidden="true">
+    <img class="flip-f1" src="assets/art/cut_krokodil_loop_a.png" alt="">
+    <img class="flip-f2" src="assets/art/cut_krokodil_loop_b.png" alt="">
+  </div>
+
+  <!-- deep-sea front row: the octopus waves hello, the clownfish keeps
+       close, the lantern fish carries its own little light -->
+  <img class="hero-octopus s-zee" src="assets/art/cut_octopus.png" alt="">
+  <img class="hero-clownvis s-zee" src="assets/art/cut_clownvis.png" alt="" aria-hidden="true">
+  <img class="hero-lantaarnvis s-zee" src="assets/art/cut_lantaarnvis.png" alt="" aria-hidden="true">
 
   <!-- de optocht: the game's own sticker parade -->
   <div class="parade" aria-hidden="true">

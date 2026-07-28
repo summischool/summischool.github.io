@@ -586,19 +586,19 @@
   }, { passive: true });
   applyParallax();
 
-  /* ================= the four heroes — wei, berg, strand, Faeröer =================
+  /* ================= the seven heroes — van wei tot diepzee =================
      The opening scene was chosen by the inline <head> snippet before first
-     paint (random, or pinned via ?hero=wei|berg|strand|faroe / ?capture).
-     Here we only arm the transitions after that first paint and walk the
-     stage through its cycle every 20 seconds — a full tour takes 80.
-     Calm mode and capture mode hold the opening scene. */
+     paint (random, or pinned via ?hero=wei|berg|strand|faroe|pool|jungle|zee
+     / ?capture). Here we only arm the transitions after that first paint
+     and walk the stage through its cycle every 20 seconds — a full tour
+     takes 140. Calm mode and capture mode hold the opening scene. */
   window.requestAnimationFrame(function () {
     window.requestAnimationFrame(function () {
       document.documentElement.classList.add("hero-anim");
     });
   });
   if (!captureMode && !reduceMotion) {
-    var heroOrder = ["wei", "berg", "strand", "faroe"];
+    var heroOrder = ["wei", "berg", "strand", "faroe", "pool", "jungle", "zee"];
     window.setInterval(function () {
       var html = document.documentElement;
       var cur = heroOrder.indexOf(html.getAttribute("data-hero"));
