@@ -2,724 +2,147 @@
 <html lang="nl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Summi School · samen leren en spelen</title>
-<meta name="description" content="Summi School: gratis leren schrijven, rekenen en lezen voor kinderen van 3 tot 6 jaar, en nog acht leerreizen. In het Nederlands, Engels en Spaans. Geen account, geen reclame, geen tracking.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-t="title">Summi School · de gratis leerapp voor 3 tot 6 jaar</title>
+<meta name="description" content="Summi School is de gratis leerapp voor kinderen van 3 tot 6 jaar. Leren schrijven, lezen en rekenen, samen gemaakt met juffen en meesters. Geen reclame, geen aankopen, geen account.">
+<meta name="theme-color" content="#4aaee3">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<meta property="og:title" content="Summi School · samen leren en spelen">
-<meta property="og:description" content="Elf vrolijke leerreizen voor kinderen van 3 tot 6 jaar, samen gemaakt met juffen en meesters. In het Nederlands, Engels en Spaans. Gratis, zonder reclame, account of tracking.">
+<link rel="canonical" href="https://summischool.github.io/">
+<meta property="og:title" content="Summi School · van eerste letter tot eerste zin">
+<meta property="og:description" content="De gratis leerapp voor 3 tot 6 jaar, samen gemaakt met juffen en meesters. Schrijven, lezen, rekenen en nog acht leerreizen. Zonder reclame, account of aankopen.">
 <meta property="og:image" content="https://summischool.github.io/assets/og.jpg">
 <meta property="og:url" content="https://summischool.github.io/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/Baloo2.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/stage/jongen.webp" as="image">
 <link rel="stylesheet" href="assets/css/site.css">
 <script>
-/* pick tonight's opening scene before first paint: the meadow, the
-   adventure mountain, the beach, the Faroe fjord, the aurora night, the
-   jungle river or the deep sea — random per visit, pinnable for QA via
-   ?hero=wei|berg|strand|faroe|pool|jungle|zee (?capture pins wei). */
-(function () {
-  var scenes = ["wei", "berg", "strand", "faroe", "pool", "jungle", "zee"];
-  var p = new URLSearchParams(window.location.search);
-  var h = p.get("hero");
-  var pick = scenes.indexOf(h) >= 0 ? h
-           : p.has("capture") ? "wei"
-           : scenes[Math.floor(Math.random() * scenes.length)];
-  document.documentElement.setAttribute("data-hero", pick);
-})();
+/* the language and calm mode are settled before the first paint */
+(function(){var p=new URLSearchParams(location.search),q=p.get("lang"),s=null;try{s=localStorage.getItem("summi-lang")}catch(e){}
+var n=(navigator.languages||[navigator.language||"nl"]).map(function(x){return x.slice(0,2)}).filter(function(x){return /^(nl|en|es)$/.test(x)})[0];
+var l=/^(nl|en|es)$/.test(q)?q:(/^(nl|en|es)$/.test(s)?s:(n||"en"));document.documentElement.lang=l;if(l!=="nl")document.documentElement.classList.add("wait");
+document.documentElement.classList.add("js");setTimeout(function(){var h=document.querySelector(".hero");if(h)h.classList.add("ready")},3500);
+if(p.has("capture"))document.documentElement.classList.add("capture")})();
 </script>
 </head>
 <body>
-
-<!-- ======================= top bar (on the glass) ======================= -->
-<header class="topbar" id="topbar">
-  <a class="topbar-brand" href="#top" aria-label="Summi School">
-    <img class="topbar-logo" src="assets/logo.png" alt="" width="44" height="44">
-    <span class="topbar-name">Summi School</span>
-  </a>
-  <nav class="lang-switch" aria-label="Taal / Language / Idioma">
-    <button class="lang-pill" data-lang="nl" aria-label="Nederlands">🇳🇱<span>NL</span></button>
-    <button class="lang-pill" data-lang="en" aria-label="English">🇬🇧<span>EN</span></button>
-    <button class="lang-pill" data-lang="es" aria-label="Español">🇪🇸<span>ES</span></button>
-  </nav>
+<header class="top" id="top">
+  <a class="brand" href="#top"><img src="assets/logo.png" alt="" width="46" height="46"><span>Summi School</span></a>
+  <nav class="nav"><a href="#try" data-t="navTry">Probeer het</a><a href="#film" data-t="navTrailer">Trailer</a><a href="#learn" data-t="navLearn">Leerreizen</a><a href="#parents" data-t="navParents">Voor ouders</a></nav>
+  <div class="langs" role="group" aria-label="Taal · Language · Idioma"><button data-lang="nl" lang="nl" aria-label="Nederlands">NL</button><button data-lang="en" lang="en" aria-label="English">EN</button><button data-lang="es" lang="es" aria-label="Español">ES</button></div>
 </header>
 
-<!-- ======================= hero — vier decors op één toneel =======================
-     One stage, four scenes: the pink unicorn meadow, the dragon's mountain,
-     the beach and the Faroe fjord. Scene props carry s-wei / s-berg /
-     s-strand / s-faroe; the sun, clouds, text stack and parade are the
-     stage itself and never move. html[data-hero] names the visible scene. -->
-<section class="hero" id="top">
-  <div class="hero-sky s-wei"></div>
-  <div class="hero-sky hero-sky-berg s-berg"></div>
-  <div class="hero-sky hero-sky-strand s-strand"></div>
-  <div class="hero-sky hero-sky-faroe s-faroe"></div>
-  <div class="hero-sky hero-sky-pool s-pool"></div>
-  <div class="hero-sky hero-sky-jungle s-jungle"></div>
-  <div class="hero-sky hero-sky-zee s-zee"></div>
-  <img class="hero-plate s-wei" src="assets/backdrops/unicorn.jpg" alt="" data-parallax="0.12">
-  <img class="hero-plate hero-plate-berg s-berg" src="assets/backdrops/mountains.jpg" alt="" data-parallax="0.12">
-  <img class="hero-plate s-strand" src="assets/backdrops/beach.jpg" alt="" data-parallax="0.12">
-  <img class="hero-plate s-faroe" src="assets/backdrops/faroe.jpg" alt="" data-parallax="0.12">
-  <img class="hero-plate hero-plate-pool s-pool" src="assets/backdrops/aurora.jpg" alt="" data-parallax="0.12">
-  <img class="hero-plate s-jungle" src="assets/backdrops/jungle.jpg" alt="" data-parallax="0.12">
-  <img class="hero-plate hero-plate-zee s-zee" src="assets/backdrops/deepsea.jpg" alt="" data-parallax="0.12">
-  <div class="hero-wash hero-wash-wei s-wei" aria-hidden="true"></div>
-  <div class="hero-wash hero-wash-berg s-berg" aria-hidden="true"></div>
-  <div class="hero-wash hero-wash-strand s-strand" aria-hidden="true"></div>
-  <div class="hero-wash hero-wash-faroe s-faroe" aria-hidden="true"></div>
-  <div class="hero-wash hero-wash-pool s-pool" aria-hidden="true"></div>
-  <div class="hero-wash hero-wash-jungle s-jungle" aria-hidden="true"></div>
-  <div class="hero-wash hero-wash-zee s-zee" aria-hidden="true"></div>
-
-  <!-- painted-on sky life -->
-  <div class="sun" data-parallax="0.05" aria-hidden="true">
-    <svg viewBox="0 0 120 120">
-      <g class="sun-rays">
-        <g fill="#FFC93D">
-          <rect x="55" y="0"  width="10" height="26" rx="5"/>
-          <rect x="55" y="94" width="10" height="26" rx="5"/>
-          <rect x="0"  y="55" width="26" height="10" rx="5"/>
-          <rect x="94" y="55" width="26" height="10" rx="5"/>
-          <rect x="16" y="16" width="10" height="26" rx="5" transform="rotate(-45 21 29)"/>
-          <rect x="94" y="16" width="10" height="26" rx="5" transform="rotate(45 99 29)"/>
-          <rect x="16" y="78" width="10" height="26" rx="5" transform="rotate(-135 21 91)"/>
-          <rect x="94" y="78" width="10" height="26" rx="5" transform="rotate(135 99 91)"/>
-        </g>
-      </g>
-      <circle cx="60" cy="60" r="34" fill="#FFD75E" stroke="#fff" stroke-width="4"/>
-      <circle cx="49" cy="55" r="4" fill="#2E4759"/>
-      <circle cx="71" cy="55" r="4" fill="#2E4759"/>
-      <path d="M50 67 Q60 76 70 67" stroke="#2E4759" stroke-width="4" stroke-linecap="round" fill="none"/>
-      <circle cx="42" cy="64" r="4.5" fill="#F9A8C5" opacity="0.8"/>
-      <circle cx="78" cy="64" r="4.5" fill="#F9A8C5" opacity="0.8"/>
-    </svg>
-  </div>
-  <img class="hero-cloud cloud-a" src="assets/art/cut_wolk.png" alt="" data-parallax="0.20">
-  <img class="hero-cloud cloud-b" src="assets/art/cut_wolk.png" alt="" data-parallax="0.30">
-  <img class="hero-cloud cloud-c" src="assets/art/cut_wolk.png" alt="" data-parallax="0.16">
-  <img class="hero-balloon s-wei" src="assets/art/cut_feestballon.png" alt="" data-parallax="0.24">
-  <img class="hero-luchtballon" src="assets/art/cut_luchtballon.png" alt="" data-parallax="0.18">
-  <!-- the songbird crosses on real wingbeats — the game's own
-       vogel_vlucht flipbook frames, beak first, never a parked perch -->
-  <div class="gull vogel-flyer" aria-hidden="true">
-    <img class="flip-f1" src="assets/art/cut_vogel_vlucht_a.png" alt="">
-    <img class="flip-f2" src="assets/art/cut_vogel_vlucht_b.png" alt="">
-  </div>
-  <img class="hero-butterfly s-wei" src="assets/art/cut_vlinder.png" alt="" data-parallax="0.28">
-  <img class="hero-butterfly-b s-wei" src="assets/art/cut_vlinder.png" alt="" data-parallax="0.22">
-  <img class="hero-bij s-wei" src="assets/art/cut_bij.png" alt="" aria-hidden="true">
-
-  <!-- beach sky & water life: the kite swoops, gulls flap across on real
-       two-frame wing beats, the dolphin arcs and the bath duck bobs at sea -->
-  <img class="hero-vlieger s-strand" src="assets/art/cut_vlieger.png" alt="" aria-hidden="true" data-parallax="0.24">
-  <div class="gull gull-a s-strand" aria-hidden="true">
-    <img class="flip-f1" src="assets/art/cut_meeuw_vlucht_a.png" alt="">
-    <img class="flip-f2" src="assets/art/cut_meeuw_vlucht_b.png" alt="">
-  </div>
-  <div class="gull gull-b s-strand" aria-hidden="true">
-    <img class="flip-f1" src="assets/art/cut_meeuw_vlucht_a.png" alt="">
-    <img class="flip-f2" src="assets/art/cut_meeuw_vlucht_b.png" alt="">
-  </div>
-  <img class="hero-dolfijn s-strand" src="assets/art/cut_dolfijn.png" alt="" aria-hidden="true">
-  <img class="hero-badeend s-strand" src="assets/art/cut_badeend.png" alt="" aria-hidden="true">
-
-  <!-- faroe sky & fjord life: one gull rides the sea wind, the puffin keeps
-       watch on the cliff and the seal bobs between the headlands -->
-  <div class="gull gull-c s-faroe" aria-hidden="true">
-    <img class="flip-f1" src="assets/art/cut_meeuw_vlucht_a.png" alt="">
-    <img class="flip-f2" src="assets/art/cut_meeuw_vlucht_b.png" alt="">
-  </div>
-  <img class="hero-papegaaiduiker s-faroe" src="assets/art/cut_papegaaiduiker.png" alt="" aria-hidden="true">
-  <img class="hero-zeehond s-faroe" src="assets/art/cut_zeehond.png" alt="" aria-hidden="true">
-
-  <!-- polar night sky: the maan takes the sun's watch, snow drifts down,
-       the snowy owl and the arctic fox keep an eye on the dunes -->
-  <img class="hero-maan s-pool" src="assets/art/cut_maan.png" alt="" aria-hidden="true" data-parallax="0.05">
-  <div class="snowfall s-pool" aria-hidden="true">
-    <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-  </div>
-  <img class="hero-sneeuwuil s-pool" src="assets/art/cut_sneeuwuil.png" alt="" aria-hidden="true">
-  <img class="hero-poolvos s-pool" src="assets/art/cut_poolvos.png" alt="" aria-hidden="true" data-parallax="0.08">
-
-  <!-- jungle canopy life: the toucan crosses on real wing beats, the
-       sloth hangs from its branch, the hummingbird stands in the air -->
-  <div class="gull toekan-flyer s-jungle" aria-hidden="true">
-    <img class="flip-f1" src="assets/art/cut_toekan_vlucht_a.png" alt="">
-    <img class="flip-f2" src="assets/art/cut_toekan_vlucht_b.png" alt="">
-  </div>
-  <img class="hero-luiaard s-jungle" src="assets/art/cut_luiaard.png" alt="" aria-hidden="true">
-  <img class="hero-kolibrie s-jungle" src="assets/art/cut_kolibrie.png" alt="" aria-hidden="true">
-
-  <!-- deep-sea water column: the great whale glides through the glowing
-       canyon, a little fish hurries the other lane, bubbles rise past
-       the jellyfish and the sea turtle -->
-  <div class="gull walvis-glider s-zee" aria-hidden="true">
-    <img class="flip-f1" src="assets/art/cut_walvis_zwem_a.png" alt="">
-    <img class="flip-f2" src="assets/art/cut_walvis_zwem_b.png" alt="">
-  </div>
-  <div class="gull vis-glider s-zee" aria-hidden="true">
-    <img class="flip-f1" src="assets/art/cut_vis_zwem_a.png" alt="">
-    <img class="flip-f2" src="assets/art/cut_vis_zwem_b.png" alt="">
-  </div>
-  <div class="bubbles s-zee" aria-hidden="true">
-    <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-  </div>
-  <img class="hero-kwal s-zee" src="assets/art/cut_kwal.png" alt="" aria-hidden="true">
-  <img class="hero-zeeschildpad s-zee" src="assets/art/cut_zeeschildpad.png" alt="" aria-hidden="true" data-parallax="0.10">
-
-  <!-- adventure landmarks on the hills, behind the text plane -->
-  <img class="hero-vulkaan s-berg" src="assets/art/cut_vulkaan.png" alt="" aria-hidden="true">
-  <img class="hero-kasteel s-berg" src="assets/art/cut_kasteel.png" alt="" aria-hidden="true" data-parallax="0.08">
-
-  <!-- beach landmarks: the sandcastle with its parasol camp, and the
-       flamingo standing where the volcano smokes on the mountain -->
-  <img class="hero-zandkasteel s-strand" src="assets/art/cut_zandkasteel.png" alt="" aria-hidden="true" data-parallax="0.08">
-  <img class="hero-parasol s-strand" src="assets/art/cut_parasol.png" alt="" aria-hidden="true">
-  <img class="hero-strandstoel s-strand" src="assets/art/cut_strandstoel.png" alt="" aria-hidden="true">
-  <img class="hero-flamingo s-strand" src="assets/art/cut_flamingo.png" alt="" aria-hidden="true">
-
-  <!-- the big paper stack: title on the sky, rainbow rising behind the grass -->
-  <img class="hero-rainbow s-wei" src="assets/art/cut_regenboog.png" alt="" data-parallax="0.06">
-  <div class="hero-stack">
-    <h1 class="hero-title playful" data-i18n="heroTitle">Summi School</h1>
-    <p class="hero-tagline" data-i18n="heroTagline">samen leren en spelen</p>
-    <p class="hero-sub" data-i18n="heroSub">Elf vrolijke leerreizen voor kinderen van 3 tot 6 jaar. Van de eerste letter en de eerste som tot muziek, gevoelens en een ballonvlucht boven Canada. In het Nederlands, Engels en Spaans.</p>
-    <div class="hero-cta">
-      <a class="wood-sign" href="#journeys">
-        <span data-i18n="heroCta">Binnenkort in de App Store</span>
-      </a>
-      <p class="hero-cta-note" data-i18n="heroCtaNote">Gratis · geen account · geen reclame · geen tracking</p>
-    </div>
-  </div>
-  <img class="hero-unicorn s-wei" src="assets/art/cut_eenhoorn.png" alt="">
-  <img class="hero-bloem bloem-a s-wei" src="assets/art/cut_bloem.png" alt="" aria-hidden="true">
-  <img class="hero-bloem bloem-b s-wei" src="assets/art/cut_tulp.png" alt="" aria-hidden="true">
-  <img class="hero-draak s-berg" src="assets/art/cut_draak.png" alt="">
-  <img class="hero-babydraak s-berg" src="assets/art/cut_babydraak.png" alt="" aria-hidden="true">
-  <img class="hero-ridder s-berg" src="assets/art/cut_ridder.png" alt="" aria-hidden="true">
-  <img class="hero-schatkist s-berg" src="assets/art/cut_schatkist.png" alt="" aria-hidden="true">
-  <img class="hero-schatkaart s-berg" src="assets/art/cut_schatkaart.png" alt="" aria-hidden="true">
-
-  <!-- beach front row: the crab digs with its bucket and spade, the ball
-       bounces, and small treasures rest on the sand -->
-  <img class="hero-krab s-strand" src="assets/art/cut_krab.png" alt="">
-  <img class="hero-emmer s-strand" src="assets/art/cut_emmer.png" alt="" aria-hidden="true">
-  <img class="hero-zandschep s-strand" src="assets/art/cut_zandschep.png" alt="" aria-hidden="true">
-  <img class="hero-strandbal s-strand" src="assets/art/cut_bal.png" alt="" aria-hidden="true">
-  <img class="hero-zeester s-strand" src="assets/art/cut_zeester.png" alt="" aria-hidden="true">
-  <img class="hero-schelp s-strand" src="assets/art/cut_schelp.png" alt="" aria-hidden="true">
-  <img class="hero-schildpad s-strand" src="assets/art/cut_schildpad.png" alt="" aria-hidden="true">
-
-  <!-- faroe front row: the moose greets, the reindeer and sheep graze by
-       the grass-roof houses, and a deer sprints across on real run frames -->
-  <img class="hero-eland s-faroe" src="assets/art/cut_eland.png" alt="">
-  <img class="hero-rendier s-faroe" src="assets/art/cut_rendier.png" alt="" aria-hidden="true" data-parallax="0.08">
-  <img class="hero-faroe-schaap s-faroe" src="assets/art/cut_schaap.png" alt="" aria-hidden="true">
-  <div class="hert-runner s-faroe" aria-hidden="true">
-    <img class="flip-f1" src="assets/art/cut_hert_ren_a.png" alt="">
-    <img class="flip-f2" src="assets/art/cut_hert_ren_b.png" alt="">
-  </div>
-
-  <!-- polar front row: the ijsbeer greets with her hopping cub, the
-       walrus naps on the near dune -->
-  <img class="hero-ijsbeer s-pool" src="assets/art/cut_ijsbeer.png" alt="">
-  <img class="hero-ijsbeerwelp s-pool" src="assets/art/cut_ijsbeerwelp.png" alt="" aria-hidden="true">
-  <img class="hero-walrus s-pool" src="assets/art/cut_walrus.png" alt="" aria-hidden="true">
-
-  <!-- jungle front row: the monkey hops by the river, the jaguar cub
-       sits in the leaves, the crocodile strolls the bank on real steps -->
-  <img class="hero-jungle-aap s-jungle" src="assets/art/cut_aap.png" alt="">
-  <img class="hero-jaguar s-jungle" src="assets/art/cut_jaguar.png" alt="" aria-hidden="true">
-  <div class="krokodil-runner s-jungle" aria-hidden="true">
-    <img class="flip-f1" src="assets/art/cut_krokodil_loop_a.png" alt="">
-    <img class="flip-f2" src="assets/art/cut_krokodil_loop_b.png" alt="">
-  </div>
-
-  <!-- deep-sea front row: the octopus waves hello, the clownfish keeps
-       close, the lantern fish carries its own little light -->
-  <img class="hero-octopus s-zee" src="assets/art/cut_octopus.png" alt="">
-  <img class="hero-clownvis s-zee" src="assets/art/cut_clownvis.png" alt="" aria-hidden="true">
-  <img class="hero-lantaarnvis s-zee" src="assets/art/cut_lantaarnvis.png" alt="" aria-hidden="true">
-
-  <!-- de optocht: the game's own sticker parade -->
-  <div class="parade" aria-hidden="true">
-    <div class="parade-track" id="parade"></div>
+<main>
+<section class="hero">
+  <img class="heaven" src="assets/stage/sky.webp" alt="" data-d="2" style="--s:110">
+  <div class="scene"><div class="stage fit up"><img class="hang h1" src="assets/stage/zon.webp" alt="" data-d="3" style="left:87.153%;top:0%;width:11.215%;height:21.79%;--s:70;--in:0.5s"><img class="hang h2" src="assets/stage/wolk2.webp" alt="" data-d="3" style="left:48.021%;top:0%;width:9.688%;height:32.407%;--s:70;--in:0.62s"><img class="hang h4" src="assets/stage/wolk1.webp" alt="" data-d="3" style="left:74.306%;top:0%;width:11.771%;height:31.173%;--s:70;--in:0.7s"></div>
+    <div class="stage wide"><img class="far" src="assets/stage/ver.webp" alt="" data-d="4" style="left:0%;top:31.914%;width:100%;height:68.086%;--s:64;--in:0.05s"></div>
+    <div class="stage fit up"><img class="plane only-nl" src="assets/stage/vliegtuig_nl.webp" alt="" data-d="9" style="left:39.965%;top:3.519%;width:45.799%;height:14.691%;--s:34;--in:0.7s"><img class="plane only-en" src="assets/stage/vliegtuig_en.webp" alt="" data-d="9" style="left:39.965%;top:3.519%;width:39.896%;height:14.691%;--s:34;--in:0.7s"><img class="plane only-es" src="assets/stage/vliegtuig_es.webp" alt="" data-d="9" style="left:39.965%;top:3.519%;width:44.062%;height:14.691%;--s:34;--in:0.7s"></div>
+    <div class="stage wide"><img class="hang h3" src="assets/stage/ballon.webp" alt="" data-d="7" style="left:42.396%;top:0%;width:7.951%;height:45.988%;--s:40;--in:0.78s"><img class="ground" src="assets/stage/vloer.webp" alt="" data-d="8" style="left:0%;top:53.642%;width:100%;height:46.358%;--s:26;--in:0.12s"><button class="friend f-walvis" tabindex="-1" aria-hidden="true" data-d="8" style="left:18.333%;top:59.321%;width:5.625%;height:9.383%;--s:26;--in:0.72s"><img src="assets/stage/walvis.webp" alt=""></button><button class="friend f-schip" tabindex="-1" aria-hidden="true" data-d="9" style="left:3.472%;top:50.062%;width:11.84%;height:23.272%;--s:26;--in:0.52s"><img src="assets/stage/schip.webp" alt=""></button><img class="waves" src="assets/stage/golven.webp" alt="" data-d="10" style="left:0%;top:69.753%;width:17.951%;height:11.049%;--s:20;--in:0.3s"><button class="friend f-eenhoorn" tabindex="-1" aria-hidden="true" data-d="9" style="left:50.625%;top:63.086%;width:6.979%;height:15.247%;--s:26;--in:0.78s"><img src="assets/stage/eenhoorn.webp" alt=""></button><button class="friend f-trein" tabindex="-1" aria-hidden="true" data-d="9" style="left:28.75%;top:63.025%;width:9.444%;height:20.494%;--s:26;--in:0.6s"><img src="assets/stage/trein.webp" alt=""></button><button class="friend f-zonnebloem" tabindex="-1" aria-hidden="true" data-d="10" style="left:2.812%;top:74.198%;width:6.944%;height:14.691%;--s:26;--in:0.9s"><img src="assets/stage/zonnebloem.webp" alt=""></button><button class="friend f-robot" tabindex="-1" aria-hidden="true" data-d="10" style="left:41.354%;top:70.37%;width:5.451%;height:16.111%;--s:26;--in:0.84s"><img src="assets/stage/robot.webp" alt=""></button><button class="friend f-vos" tabindex="-1" aria-hidden="true" data-d="11" style="left:10.972%;top:74.506%;width:9.618%;height:18.642%;--s:26;--in:0.96s"><img src="assets/stage/vos.webp" alt=""></button><button class="friend f-kikker" tabindex="-1" aria-hidden="true" data-d="11" style="left:48.229%;top:82.778%;width:6.181%;height:13.519%;--s:26;--in:1.04s"><img src="assets/stage/kikker.webp" alt=""></button><img class="front" src="assets/stage/voorgrond.webp" alt="" data-d="24" style="left:0%;top:91.728%;width:9.34%;height:8.272%;--s:-30;--in:0.5s"></div>
+    <div class="stage fit"><div class="boy" data-d="17" style="--s:0;--in:.34s"><img class="him" src="assets/stage/jongen.webp" alt="" style="left:54.965%;top:19.321%;width:45.035%;height:80.679%"><img class="blink" src="assets/stage/knipoog.webp" alt="" style="left:70.347%;top:54.074%;width:18.264%;height:12.84%"></div></div></div>
+  <div class="hero-text">
+    <h1 data-h="heroTitle">Van eerste letter tot eerste <em>zin</em></h1>
+    <p data-t="heroSub">Summi School is de gratis leerapp voor kinderen van 3 tot 6 jaar. Samen gemaakt met juffen en meesters.</p>
+    <div class="cta"><a class="btn red" href="#film" data-film><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6v14.8c0 .9 1 1.5 1.8 1l12-7.4c.8-.5.8-1.5 0-2l-12-7.4C8 3.1 7 3.700 7 4.600z"/></svg><span data-t="heroPlay">Bekijk de trailer</span></a><span class="soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.500 12.700c0-2.300 1.900-3.400 2-3.500-1.100-1.600-2.800-1.800-3.400-1.800-1.400-.1-2.800.9-3.500.9s-1.800-.8-3-.8C7 7.500 5.600 8.400 4.800 9.700c-1.700 2.900-.4 7.200 1.200 9.500.8 1.100 1.800 2.400 3 2.400 1.200 0 1.700-.8 3.100-.8s1.900.8 3.100.8c1.300 0 2.100-1.200 2.900-2.300.9-1.300 1.300-2.600 1.300-2.700-.1 0-2.900-1.100-2.900-3.900zM14.200 5.700c.6-.8 1.100-1.900 1-3-1 0-2.200.7-2.800 1.500-.6.700-1.200 1.800-1 2.900 1 .1 2.100-.6 2.800-1.400z"/></svg><span data-t="soon">Binnenkort in de App Store</span></span></div>
   </div>
 </section>
 
-<!-- ======================= stats stickers ======================= -->
-<section class="stats" id="journeys" data-confetti>
-  <div class="stats-row">
-    <div class="stat-sticker reveal" style="--tilt:-2.4deg">
-      <span class="stat-number" data-count="11">11</span>
-      <span class="stat-label" data-i18n="statJourneys">leerreizen</span>
-    </div>
-    <div class="stat-sticker reveal" style="--tilt:1.8deg">
-      <span class="stat-number" data-count="1500" data-suffix="+">1500+</span>
-      <span class="stat-label" data-i18n="statLevels">levels</span>
-    </div>
-    <div class="stat-sticker reveal" style="--tilt:-1.6deg">
-      <span class="stat-number" data-count="3">3</span>
-      <span class="stat-label" data-i18n="statLanguages">talen</span>
-    </div>
-    <div class="stat-sticker reveal" style="--tilt:2.2deg">
-      <span class="stat-number" data-count="0">0</span>
-      <span class="stat-label" data-i18n="statTracking">tracking</span>
+<section class="facts-row"><ul class="facts"><li data-t="fact1">Geen reclame</li><li data-t="fact2">Geen aankopen</li><li data-t="fact3">Geen account</li><li data-t="fact4">Werkt zonder wifi</li></ul></section>
+
+<section class="try" id="try">
+  <div class="wrap">
+    <h2 data-t="tryTitle">Maak jij het woord af?</h2><p class="lead" data-t="tryText">Sleep de ster over de letter. Precies zo doet je kind het in de app.</p>
+    <div class="board"><i class="clip"></i><i class="clip r"></i>
+      <div class="pad-box"><svg id="pad" viewBox="0 0 1000 420" role="application" aria-label="Summi School"></svg><img id="prize" alt="" hidden></div>
+      <div class="board-foot"><p id="try-say" aria-live="polite"></p><div><button class="btn small blue" id="try-show" data-t="tryShow">Doe het voor</button><button class="btn small green" id="try-next" hidden></button></div></div>
     </div>
   </div>
 </section>
 
-<!-- ======================= leeftijden — wat past bij wie ======================= -->
-<section class="grow" id="leeftijden">
-  <div class="grow-inner">
-    <img class="grow-plank" src="assets/art/cut_leeftijd_3_6.png" alt="3-6">
-    <h2 class="section-title playful reveal" data-i18n="growTitle">Gemaakt voor kleuters</h2>
-    <p class="section-sub reveal" data-i18n="growSub">Je kind begint waar het aan toe is, en gaat verder in zijn eigen tempo.</p>
-    <div class="grow-row">
-      <div class="grow-card reveal" style="--tilt:-1.6deg">
-        <img class="grow-sticker" src="assets/art/cut_blokken.png" alt="">
-        <h3 data-i18n="growAge1Title">3 jaar</h3>
-        <p data-i18n="growAge1Text">De eerste lijntjes, tellen tot drie, puzzelen, kleuren en een prentenboek vol dieren.</p>
-      </div>
-      <div class="grow-card reveal" style="--tilt:1.4deg">
-        <img class="grow-sticker" src="assets/art/cut_krijtje.png" alt="">
-        <h3 data-i18n="growAge2Title">4 jaar</h3>
-        <p data-i18n="growAge2Text">Letters schrijven, erbij en eraf, gevoelens herkennen en de eerste Engelse woordjes.</p>
-      </div>
-      <div class="grow-card reveal" style="--tilt:-1.2deg">
-        <img class="grow-sticker" src="assets/art/cut_raket.png" alt="">
-        <h3 data-i18n="growAge3Title">5 en 6 jaar</h3>
-        <p data-i18n="growAge3Text">Hele woorden schrijven, sommen tot twintig, zelf lezen en een robot de weg wijzen.</p>
-      </div>
-    </div>
+<section class="film" id="film">
+  <svg class="edge" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="k11" width="9" height="20" patternUnits="userSpaceOnUse"><rect width="9" height="20" fill="#c99a62"/><rect x="4.500" width="3" height="20" fill="#a97a48"/></pattern></defs><path d="M0 34.0 C80.0 34.0 80.0 51.9 160.0 51.9 C240.0 51.9 240.0 46.5 320.0 46.5 C400.0 46.5 400.0 35.8 480.0 35.8 C560.0 35.8 560.0 68.4 640.0 68.4 C720.0 68.4 720.0 50.3 800.0 50.3 C880.0 50.3 880.0 54.7 960.0 54.7 C1040.0 54.7 1040.0 52.7 1120.0 52.7 C1200.0 52.7 1200.0 52.9 1280.0 52.9 C1360.0 52.9 1360.0 45.3 1440.0 45.3 V101 H0Z" transform="translate(0 -11)" fill="url(#k11)"/><path d="M0 34.0 C80.0 34.0 80.0 51.9 160.0 51.9 C240.0 51.9 240.0 46.5 320.0 46.5 C400.0 46.5 400.0 35.8 480.0 35.8 C560.0 35.8 560.0 68.4 640.0 68.4 C720.0 68.4 720.0 50.3 800.0 50.3 C880.0 50.3 880.0 54.7 960.0 54.7 C1040.0 54.7 1040.0 52.7 1120.0 52.7 C1200.0 52.7 1200.0 52.9 1280.0 52.9 C1360.0 52.9 1360.0 45.3 1440.0 45.3 V101 H0Z" fill="#25357f"/></svg>
+  <div class="wrap">
+    <h2 data-t="filmTitle">Een cirkel. En ineens ben je in de ruimte.</h2><p class="lead" data-t="filmText">De trailer duurt 71 seconden. Zet je geluid aan.</p>
+    <div class="screen"><i class="tp a"></i><i class="tp b"></i><button id="film-play"><img id="film-cover" src="assets/film/still.webp" alt="" width="1600" height="900" loading="lazy"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6v14.8c0 .9 1 1.5 1.8 1l12-7.4c.8-.5.8-1.5 0-2l-12-7.4C8 3.100 7 3.700 7 4.600z"/></svg></span></button></div>
   </div>
 </section>
 
-<!-- ======================= schrijven — the whiteboard ======================= -->
-<section class="course course-write" id="schrijven">
-  <div class="divider divider-write" aria-hidden="true"><svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0,60 C240,20 480,90 720,55 C960,20 1200,80 1440,45 L1440,90 L0,90 Z"/></svg></div>
-  <div class="letter-drift" aria-hidden="true">
-    <span style="--tilt:-6deg">a</span><span style="--tilt:5deg">b</span><span style="--tilt:-4deg">c</span>
-  </div>
-  <div class="course-inner">
-    <div class="course-copy reveal">
-      <span class="course-chip chip-green" data-i18n="writeChip">leerreis 1</span>
-      <h2 class="course-title playful" data-i18n="writeTitle">Schrijven</h2>
-      <p class="course-sub" data-i18n="writeSub">Van een wiebelig lijntje tot een heel woord</p>
-      <p class="course-text" data-i18n="writeText">Een vrolijk krijtje doet elke lijn voor, en dan is je kind aan de beurt. Een lijntje wordt een letter, en een paar letters worden het eerste woord. Is het woord af? Dan komt het tot leven.</p>
-      <ul class="course-points">
-        <li data-i18n="writeP1">300 levels, van de eerste lijn tot <b>raket</b></li>
-        <li data-i18n="writeP2">Voor wie verder is: hele zinnen</li>
-        <li data-i18n="writeP3">Een foutje is niet erg, je probeert het gewoon nog een keer</li>
-      </ul>
-    </div>
-    <div class="course-art">
-      <figure class="device ipad reveal" style="--tilt:-2deg">
-        <img src="assets/shots/write_alive_nl.jpg" data-shot="write_alive" data-alt="writeTitle" alt="Summi School: Schrijven" loading="lazy" decoding="async">
-      </figure>
-      <img class="float-sticker float-krijtje" src="assets/art/cut_krijtje.png" alt="" aria-hidden="true">
-      <img class="float-sticker float-potlood" src="assets/art/cut_potlood.png" alt="" aria-hidden="true">
-      <img class="float-sticker float-gum" src="assets/art/cut_gum.png" alt="" aria-hidden="true">
-      <img class="float-sticker float-boek" src="assets/art/cut_boek.png" alt="" aria-hidden="true">
-    </div>
+<section class="grow" id="learn">
+  <svg class="edge" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="k23" width="9" height="20" patternUnits="userSpaceOnUse"><rect width="9" height="20" fill="#c99a62"/><rect x="4.500" width="3" height="20" fill="#a97a48"/></pattern></defs><path d="M0 34.0 C80.0 34.0 80.0 35.0 160.0 35.0 C240.0 35.0 240.0 49.2 320.0 49.2 C400.0 49.2 400.0 56.0 480.0 56.0 C560.0 56.0 560.0 44.1 640.0 44.1 C720.0 44.1 720.0 35.4 800.0 35.4 C880.0 35.4 880.0 37.3 960.0 37.3 C1040.0 37.3 1040.0 58.6 1120.0 58.6 C1200.0 58.6 1200.0 59.0 1280.0 59.0 C1360.0 59.0 1360.0 53.9 1440.0 53.9 V101 H0Z" transform="translate(0 -11)" fill="url(#k23)"/><path d="M0 34.0 C80.0 34.0 80.0 35.0 160.0 35.0 C240.0 35.0 240.0 49.2 320.0 49.2 C400.0 49.2 400.0 56.0 480.0 56.0 C560.0 56.0 560.0 44.1 640.0 44.1 C720.0 44.1 720.0 35.4 800.0 35.4 C880.0 35.4 880.0 37.3 960.0 37.3 C1040.0 37.3 1040.0 58.6 1120.0 58.6 C1200.0 58.6 1200.0 59.0 1280.0 59.0 C1360.0 59.0 1360.0 53.9 1440.0 53.9 V101 H0Z" fill="#fff6e6"/></svg>
+  <div class="wrap">
+    <h2 data-t="growTitle">Zo groeit een lijntje uit tot een zin</h2><p class="lead" data-t="growText">Schrijven begint bij Summi School met een golfje. Daarna wordt elke stap een beetje moeilijker, en de hulp een beetje minder.</p>
+    <div class="road" id="road"><svg class="road-line" aria-hidden="true"><path class="p"/><path class="r"/></svg><article class="step "><div class="card-film big"><i class="tp a"></i><i class="tp b"></i><video data-grow="0" muted loop playsinline preload="none"></video></div><div class="step-text"><span class="ink" aria-hidden="true"><svg viewBox="0 0 128 32"><path d="M8 22C20 2 32 2 42 16S64 30 74 16S96 2 120 22" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round"/></svg></span><h3 data-t="grow.0.h">Eerst een lijntje</h3><p data-t="grow.0.p">Een golf, een boog, een lus. De kikker springt mee over wat je kind tekent.</p></div></article>
+<article class="step flip"><div class="card-film big"><i class="tp a"></i><i class="tp b"></i><video data-grow="1" muted loop playsinline preload="none"></video></div><div class="step-text"><span class="ink" data-t="grow.1.ink" aria-hidden="true">m</span><h3 data-t="grow.1.h">Dan een letter</h3><p data-t="grow.1.p">Zoals ze op school geschreven worden. Een gouden ster wijst aan waar je begint.</p></div></article>
+<article class="step "><div class="card-film big"><i class="tp a"></i><i class="tp b"></i><video data-grow="2" muted loop playsinline preload="none"></video></div><div class="step-text"><span class="ink" data-t="grow.2.ink" aria-hidden="true">kat</span><h3 data-t="grow.2.h">Dan een woord</h3><p data-t="grow.2.p">Drie letters, en daar staat kat. Als het woord af is, springt de kat eruit.</p></div></article>
+<article class="step flip"><div class="card-film big"><i class="tp a"></i><i class="tp b"></i><video data-grow="3" muted loop playsinline preload="none"></video></div><div class="step-text"><span class="ink" data-t="grow.3.ink" aria-hidden="true">raket</span><h3 data-t="grow.3.h">Dan een langer woord</h3><p data-t="grow.3.p">Het grijze voorbeeld is nu een spoor van stippen. Je kind kan het al bijna zelf.</p></div></article>
+<article class="step "><div class="card-film big"><i class="tp a"></i><i class="tp b"></i><video data-grow="4" muted loop playsinline preload="none"></video></div><div class="step-text"><span class="ink" data-t="grow.4.ink" aria-hidden="true">De raket vliegt</span><h3 data-t="grow.4.h">En dan een hele zin</h3><p data-t="grow.4.p">Voor wie alle 300 levels heeft gehaald, gaat er een gouden rijk open. Daar schrijf je zinnen.</p></div></article></div>
   </div>
 </section>
 
-<!-- ======================= rekenen — the beach ======================= -->
-<section class="course course-math" id="rekenen">
-  <div class="divider divider-math" aria-hidden="true"><svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0,45 C260,85 520,15 780,55 C1040,90 1240,25 1440,60 L1440,90 L0,90 Z"/></svg></div>
-  <div class="digit-drift" aria-hidden="true">
-    <span style="--tilt:-5deg">1</span><span style="--tilt:6deg">2</span><span style="--tilt:-3deg">3</span>
-  </div>
-  <div class="course-inner course-flip">
-    <div class="course-copy reveal">
-      <span class="course-chip chip-sky" data-i18n="mathChip">leerreis 2</span>
-      <h2 class="course-title playful" data-i18n="mathTitle">Rekenen</h2>
-      <p class="course-sub" data-i18n="mathSub">Tellen met appels en sterren</p>
-      <p class="course-text" data-i18n="mathText">Je kind telt eerst met dingen die het kan pakken en verslepen: appels, kuikens, sterren. Halverwege komen de echte cijfers erbij, en aan het eind maakt het sommen tot twintig.</p>
-      <ul class="course-points">
-        <li data-i18n="mathP1">Tellen, vergelijken, erbij en eraf</li>
-        <li data-i18n="mathP2">Eerst met spulletjes, dan met cijfers</li>
-        <li data-i18n="mathP3">Hulp komt vanzelf en verdwijnt weer als het lukt</li>
-      </ul>
-    </div>
-    <div class="course-art">
-      <figure class="device ipad reveal" style="--tilt:2deg">
-        <img src="assets/shots/math_sum_nl.jpg" data-shot="math_sum" data-alt="mathTitle" alt="Summi School: Rekenen" loading="lazy" decoding="async">
-      </figure>
-      <img class="float-sticker float-appel" src="assets/art/cut_appel.png" alt="" aria-hidden="true">
-      <img class="float-sticker float-ei" src="assets/art/cut_ei.png" alt="" aria-hidden="true">
-      <img class="float-sticker float-aardbei" src="assets/art/cut_aardbei.png" alt="" aria-hidden="true">
-      <img class="float-sticker float-zandkasteel" src="assets/art/cut_zandkasteel.png" alt="" aria-hidden="true">
-      <img class="float-sticker float-schelp" src="assets/art/cut_schelp.png" alt="" aria-hidden="true">
-    </div>
+<section class="two">
+  <svg class="edge" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="k37" width="9" height="20" patternUnits="userSpaceOnUse"><rect width="9" height="20" fill="#c99a62"/><rect x="4.500" width="3" height="20" fill="#a97a48"/></pattern></defs><path d="M0 34.0 C80.0 34.0 80.0 68.7 160.0 68.7 C240.0 68.7 240.0 72.3 320.0 72.3 C400.0 72.3 400.0 72.8 480.0 72.8 C560.0 72.8 560.0 62.5 640.0 62.5 C720.0 62.5 720.0 38.1 800.0 38.1 C880.0 38.1 880.0 63.6 960.0 63.6 C1040.0 63.6 1040.0 38.7 1120.0 38.7 C1200.0 38.7 1200.0 39.4 1280.0 39.4 C1360.0 39.4 1360.0 57.3 1440.0 57.3 V101 H0Z" transform="translate(0 -11)" fill="url(#k37)"/><path d="M0 34.0 C80.0 34.0 80.0 68.7 160.0 68.7 C240.0 68.7 240.0 72.3 320.0 72.3 C400.0 72.3 400.0 72.8 480.0 72.8 C560.0 72.8 560.0 62.5 640.0 62.5 C720.0 62.5 720.0 38.1 800.0 38.1 C880.0 38.1 880.0 63.6 960.0 63.6 C1040.0 63.6 1040.0 38.7 1120.0 38.7 C1200.0 38.7 1200.0 39.4 1280.0 39.4 C1360.0 39.4 1360.0 57.3 1440.0 57.3 V101 H0Z" fill="#ffd873"/></svg>
+  <div class="wrap">
+    <article class="panel read"><header><h2 data-t="readTitle">Lezen</h2><p data-t="readText">Van één klank naar een heel verhaaltje.</p></header><div class="trio"><figure><div class="card-film "><video data-loop="read1" muted loop playsinline preload="none"></video></div><figcaption data-t="read.0.1">De k van kat</figcaption></figure><figure><div class="card-film "><video data-loop="read2" muted loop playsinline preload="none"></video></div><figcaption data-t="read.1.1">kro + ko + dil</figcaption></figure><figure><div class="card-film "><video data-loop="read3" muted loop playsinline preload="none"></video></div><figcaption data-t="read.2.1">Een verhaaltje</figcaption></figure></div></article>
+    <article class="panel math"><header><h2 data-t="mathTitle">Rekenen</h2><p data-t="mathText">Eerst tellen met kuikens, dan sommen tot twintig.</p></header><div class="trio"><figure><div class="card-film "><video data-loop="math1" muted loop playsinline preload="none"></video></div><figcaption data-t="math.0.1">Tel tot drie</figcaption></figure><figure><div class="card-film "><video data-loop="math2" muted loop playsinline preload="none"></video></div><figcaption data-t="math.1.1">3 + 4</figcaption></figure><figure><div class="card-film "><video data-loop="math3" muted loop playsinline preload="none"></video></div><figcaption data-t="math.2.1">12 + 4</figcaption></figure></div></article>
   </div>
 </section>
 
-<!-- ======================= woordjes — the jungle ======================= -->
-<section class="course course-jungle" id="woordjes">
-  <div class="divider divider-jungle" aria-hidden="true"><svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0,55 C200,15 420,85 700,50 C980,15 1220,80 1440,40 L1440,90 L0,90 Z"/></svg></div>
-  <img class="jungle-plate" src="assets/backdrops/forest.jpg" alt="" loading="lazy" data-parallax="0.10">
-  <div class="jungle-beams" aria-hidden="true"><i></i><i></i><i></i></div>
-  <div class="fireflies" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-  <div class="vine vine-a" aria-hidden="true"><img class="vine-monkey" src="assets/art/cut_aap.png" alt=""></div>
-  <img class="jungle-papegaai" src="assets/art/cut_papegaai.png" alt="" aria-hidden="true">
-  <img class="jungle-toekan" src="assets/art/cut_toekan.png" alt="" aria-hidden="true">
-  <div class="course-inner">
-    <div class="course-copy reveal on-dark">
-      <span class="course-chip chip-jungle" data-i18n="wordsChip">leerreis 3</span>
-      <h2 class="course-title playful" data-i18n="wordsTitle">Woordjes</h2>
-      <p class="course-sub" data-i18n="wordsSub">Van klank naar verhaaltje</p>
-      <p class="course-text" data-i18n="wordsText">Elke letter krijgt een plaatje dat je onthoudt, zoals de <b>k</b> van <b>kat</b>. Daarna bouwt en leest je kind woordjes als <b>kroon</b> en <b>prins</b>. En aan het eind leest het zelf een eerste verhaaltje.</p>
-      <ul class="course-points">
-        <li data-i18n="wordsP1">Alle 26 letters, met hun klank</li>
-        <li data-i18n="wordsP2">Woorden bouwen, letter voor letter</li>
-        <li data-i18n="wordsP3">Daarna korte zinnen en een verhaaltje</li>
-      </ul>
-    </div>
-    <div class="course-art">
-      <figure class="device ipad reveal" style="--tilt:-1.6deg">
-        <img src="assets/shots/read_word_nl.jpg" data-shot="read_word" data-alt="wordsTitle" alt="Summi School: Woordjes" loading="lazy" decoding="async">
-      </figure>
-      <img class="float-sticker float-vos" src="assets/art/cut_vos.png" alt="" aria-hidden="true">
-      <img class="float-sticker float-uil" src="assets/art/cut_uil.png" alt="" aria-hidden="true">
-      <img class="float-sticker float-paddenstoel" src="assets/art/cut_paddenstoel.png" alt="" aria-hidden="true">
-      <img class="float-sticker float-kikker" src="assets/art/cut_kikker.png" alt="" aria-hidden="true">
-    </div>
+<section class="more" id="more">
+  <svg class="edge" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="k41" width="9" height="20" patternUnits="userSpaceOnUse"><rect width="9" height="20" fill="#c99a62"/><rect x="4.500" width="3" height="20" fill="#a97a48"/></pattern></defs><path d="M0 34.0 C80.0 34.0 80.0 49.7 160.0 49.7 C240.0 49.7 240.0 73.2 320.0 73.2 C400.0 73.2 400.0 66.2 480.0 66.2 C560.0 66.2 560.0 67.7 640.0 67.7 C720.0 67.7 720.0 73.1 800.0 73.1 C880.0 73.1 880.0 71.2 960.0 71.2 C1040.0 71.2 1040.0 67.3 1120.0 67.3 C1200.0 67.3 1200.0 68.0 1280.0 68.0 C1360.0 68.0 1360.0 46.9 1440.0 46.9 V101 H0Z" transform="translate(0 -11)" fill="url(#k41)"/><path d="M0 34.0 C80.0 34.0 80.0 49.7 160.0 49.7 C240.0 49.7 240.0 73.2 320.0 73.2 C400.0 73.2 400.0 66.2 480.0 66.2 C560.0 66.2 560.0 67.7 640.0 67.7 C720.0 67.7 720.0 73.1 800.0 73.1 C880.0 73.1 880.0 71.2 960.0 71.2 C1040.0 71.2 1040.0 67.3 1120.0 67.3 C1200.0 67.3 1200.0 68.0 1280.0 68.0 C1360.0 68.0 1360.0 46.9 1440.0 46.9 V101 H0Z" fill="#cfeaf7"/></svg>
+  <div class="wrap">
+    <h2 data-t="moreTitle">En dan zijn er nog acht reizen</h2><p class="lead" data-t="moreText">Samen elf leerreizen, met meer dan 1.500 levels. Je kind kiest zelf waar het vandaag heen gaat.</p>
+    <div class="grid"><article class="tile big"><div class="card-film "><video data-loop="discover" muted loop playsinline preload="none"></video></div><h3 data-t="discoverT">Ontdekken</h3><p data-t="discoverP">Met een luchtballon boven Canada, door Nederland, langs de planeten. En overal is iets te doen.</p></article>
+<article class="tile "><div class="card-film "><video data-loop="piano" muted loop playsinline preload="none"></video></div><h3 data-t="pianoT">Muziek</h3><p data-t="pianoP">Ritme, instrumenten en een piano met echt opgenomen tonen.</p></article>
+<article class="tile "><div class="card-film "><video data-loop="puzzles" muted loop playsinline preload="none"></video></div><h3 data-t="puzzlesT">Breinbrekers</h3><p data-t="puzzlesP">Van twee dezelfde vinden tot slimme puzzels.</p></article>
+<article class="tile side"><div class="card-film "><video data-loop="detective" muted loop playsinline preload="none"></video></div><h3 data-t="detectiveT">Speurneuzen</h3><p data-t="detectiveP">Een detectivefilm in zwart-wit. Alleen de sporen hebben kleur.</p></article>
+<article class="tile "><div class="card-film "><video data-loop="together" muted loop playsinline preload="none"></video></div><h3 data-t="togetherT">Samen</h3><p data-t="togetherP">De toren valt om. Wat voelt ze, en wat helpt?</p></article>
+<article class="tile "><div class="card-film "><video data-loop="body" muted loop playsinline preload="none"></video></div><h3 data-t="bodyT">Mijn Lijf</h3><p data-t="bodyP">Tanden poetsen, handen wassen, en kijken wat er in je buik gebeurt.</p></article>
+<article class="tile "><div class="card-film "><video data-loop="lamp" muted loop playsinline preload="none"></video></div><h3 data-t="lampT">Techniek en programmeren</h3><p data-t="lampP">Maak de draad vast, en de lamp gaat aan. Vanaf 5 jaar.</p></article>
+<article class="tile "><div class="card-film "><video data-loop="languages" muted loop playsinline preload="none"></video></div><h3 data-t="languagesT">Talen</h3><p data-t="languagesP">De eerste woordjes Engels, met luisteren en aanwijzen. Vanaf 4 jaar.</p></article></div>
+    <h3 class="sub" data-t="playTitle">En vaak wordt er gewoon gespeeld</h3><p class="lead" data-t="playText">Zonder klok, zonder punten. Fout doen kan niet.</p>
+  </div>
+  <div class="strip" tabindex="0"><figure><div class="card-film "><video data-loop="bakery" muted loop playsinline preload="none"></video></div><figcaption data-t="bakeryT">Bak een taart</figcaption></figure><figure><div class="card-film "><video data-loop="vet" muted loop playsinline preload="none"></video></div><figcaption data-t="vetT">Help de dierendokter</figcaption></figure><figure><div class="card-film "><video data-loop="cafe" muted loop playsinline preload="none"></video></div><figcaption data-t="cafeT">Maak een smoothie</figcaption></figure><figure><div class="card-film "><video data-loop="dentist" muted loop playsinline preload="none"></video></div><figcaption data-t="dentistT">Poets alle tanden</figcaption></figure><figure><div class="card-film "><video data-loop="color" muted loop playsinline preload="none"></video></div><figcaption data-t="colorT">Kleur een draak</figcaption></figure><figure><div class="card-film "><video data-loop="rainbow" muted loop playsinline preload="none"></video></div><figcaption data-t="rainbowT">Maak een regenboog</figcaption></figure></div>
+</section>
+
+<section class="calm-sec" id="calm">
+  <svg class="edge" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="k53" width="9" height="20" patternUnits="userSpaceOnUse"><rect width="9" height="20" fill="#c99a62"/><rect x="4.500" width="3" height="20" fill="#a97a48"/></pattern></defs><path d="M0 34.0 C80.0 34.0 80.0 72.9 160.0 72.9 C240.0 72.9 240.0 35.9 320.0 35.9 C400.0 35.9 400.0 46.3 480.0 46.3 C560.0 46.3 560.0 43.5 640.0 43.5 C720.0 43.5 720.0 58.2 800.0 58.2 C880.0 58.2 880.0 53.7 960.0 53.7 C1040.0 53.7 1040.0 73.2 1120.0 73.2 C1200.0 73.2 1200.0 34.1 1280.0 34.1 C1360.0 34.1 1360.0 55.5 1440.0 55.5 V101 H0Z" transform="translate(0 -11)" fill="url(#k53)"/><path d="M0 34.0 C80.0 34.0 80.0 72.9 160.0 72.9 C240.0 72.9 240.0 35.9 320.0 35.9 C400.0 35.9 400.0 46.3 480.0 46.3 C560.0 46.3 560.0 43.5 640.0 43.5 C720.0 43.5 720.0 58.2 800.0 58.2 C880.0 58.2 880.0 53.7 960.0 53.7 C1040.0 53.7 1040.0 73.2 1120.0 73.2 C1200.0 73.2 1200.0 34.1 1280.0 34.1 C1360.0 34.1 1360.0 55.5 1440.0 55.5 V101 H0Z" fill="#dfe3f6"/></svg>
+  <div class="wrap calm-grid">
+    <div><h2 data-t="calmTitle">Even wat rustiger?</h2><p class="lead" data-t="calmText">Heeft je kind snel te veel prikkels? Zet de Rustige modus aan. Geen confetti, zachter geluid, stille schermen. De lessen blijven hetzelfde.</p>
+      <button class="switch" id="calm-switch" role="switch" aria-checked="false"><i></i><span data-t="calmSwitch">Rustige modus</span></button><p class="hint" data-t="calmTry">Probeer de schakelaar. Deze pagina doet mee.</p></div>
+    <div class="screen duo"><i class="tp a"></i><i class="tp b"></i><video data-loop="party" muted loop playsinline preload="none"></video><video data-loop="calm" muted loop playsinline preload="none"></video></div>
   </div>
 </section>
 
-<!-- ======================= wereld — the mountains ======================= -->
-<section class="course course-world" id="wereld">
-  <div class="divider divider-world" aria-hidden="true"><svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0,40 C240,80 460,20 720,60 C980,90 1200,20 1440,55 L1440,90 L0,90 Z"/></svg></div>
-  <div class="course-inner course-flip">
-    <div class="course-copy reveal">
-      <span class="course-chip chip-world" data-i18n="wkChip">leerreis 4</span>
-      <h2 class="course-title playful" data-i18n="wkTitle">Ontdekken</h2>
-      <p class="course-sub" data-i18n="wkSub">Van je eigen voordeur tot aan de sterren</p>
-      <p class="course-text" data-i18n="wkText">Stijg op met een luchtballon boven Canada. Bezoek Nederland, Amerika en Australië, of vlieg langs de planeten. En doe zelf proefjes met magneten, schaduwen en echo's.</p>
-      <ul class="course-points">
-        <li data-i18n="wkP1">Zeven ontdekreizen om uit te kiezen</li>
-        <li data-i18n="wkP2">Aanraken, uitproberen en zien wat er gebeurt</li>
-        <li data-i18n="wkP3">Met korte filmpjes: wist je dat?</li>
-      </ul>
-    </div>
-    <div class="course-art">
-      <figure class="device ipad reveal" style="--tilt:1.8deg">
-        <img src="assets/shots/discover_canada_nl.jpg" data-shot="discover_canada" data-alt="wkTitle" alt="Summi School: Ontdekken" loading="lazy" decoding="async">
-      </figure>
-      <img class="float-sticker float-koe" src="assets/art/cut_koe.png" alt="" aria-hidden="true">
-      <img class="float-sticker float-vulkaan" src="assets/art/cut_vulkaan.png" alt="" aria-hidden="true">
-      <img class="float-sticker float-aardbol" src="assets/art/cut_planeet.png" alt="" aria-hidden="true">
-      <div class="yarn-pair" aria-hidden="true">
-        <img class="yarn-kuiken" src="assets/art/cut_kuiken.png" alt="">
-        <svg class="yarn-line" viewBox="0 0 160 46" preserveAspectRatio="none"><path d="M6 10 Q80 46 154 12"/></svg>
-        <img class="yarn-kip" src="assets/art/cut_kip.png" alt="">
-      </div>
-    </div>
+<section class="teach">
+  <svg class="edge" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="k67" width="9" height="20" patternUnits="userSpaceOnUse"><rect width="9" height="20" fill="#c99a62"/><rect x="4.500" width="3" height="20" fill="#a97a48"/></pattern></defs><path d="M0 34.0 C80.0 34.0 80.0 66.5 160.0 66.5 C240.0 66.5 240.0 59.0 320.0 59.0 C400.0 59.0 400.0 63.2 480.0 63.2 C560.0 63.2 560.0 61.8 640.0 61.8 C720.0 61.8 720.0 60.8 800.0 60.8 C880.0 60.8 880.0 40.1 960.0 40.1 C1040.0 40.1 1040.0 53.4 1120.0 53.4 C1200.0 53.4 1200.0 54.5 1280.0 54.5 C1360.0 54.5 1360.0 59.0 1440.0 59.0 V101 H0Z" transform="translate(0 -11)" fill="url(#k67)"/><path d="M0 34.0 C80.0 34.0 80.0 66.5 160.0 66.5 C240.0 66.5 240.0 59.0 320.0 59.0 C400.0 59.0 400.0 63.2 480.0 63.2 C560.0 63.2 560.0 61.8 640.0 61.8 C720.0 61.8 720.0 60.8 800.0 60.8 C880.0 60.8 880.0 40.1 960.0 40.1 C1040.0 40.1 1040.0 53.4 1120.0 53.4 C1200.0 53.4 1200.0 54.5 1280.0 54.5 C1360.0 54.5 1360.0 59.0 1440.0 59.0 V101 H0Z" fill="#fff6e6"/></svg>
+  <div class="wrap">
+    <div class="teach-head"><img src="assets/people/rhode.webp" alt="" loading="lazy"><div><h2 data-t="teachTitle">Samen gemaakt met juffen en meesters</h2><p class="lead" data-t="teachText">We hebben de lessen niet alleen bedacht. Mensen die elke dag met jonge kinderen werken, keken mee en zeiden eerlijk wat beter kon.</p></div><img src="assets/people/chris.webp" alt="" loading="lazy"></div>
+    <div class="cards3"><article class="note n0"><h3 data-t="teach.0.0">Juffen en meesters</h3><p data-t="teach.0.1">Leerkrachten uit het basisonderwijs lazen de lessen na: klopt de lesstof, klopt de volgorde, past dit bij een kleuter?</p></article><article class="note n1"><h3 data-t="teach.1.0">De kinderopvang</h3><p data-t="teach.1.1">Pedagogisch medewerkers van de dagopvang keken met de ogen van de allerjongsten: is het rustig genoeg, en kan een hand van drie dit al?</p></article><article class="note n2"><h3 data-t="teach.2.0">Thuis getest</h3><p data-t="teach.2.1">De vier vriendjes in het spel zijn echte kinderen uit één gezin. Zij spelen alles het eerst.</p></article></div>
   </div>
 </section>
 
-<!-- ======================= breinbrekers, speurneuzen, muziek ======================= -->
-<section class="trio" id="nieuw">
-  <div class="divider divider-trio" aria-hidden="true"><svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0,50 C230,88 470,18 720,58 C980,88 1220,22 1440,52 L1440,90 L0,90 Z"/></svg></div>
-  <div class="trio-inner">
-    <h2 class="section-title playful reveal" data-i18n="trioTitle">Denken, speuren en muziek maken</h2>
-    <p class="section-sub reveal" data-i18n="trioSub">Voor kinderen die graag puzzelen, zoeken en lawaai maken.</p>
-    <div class="trio-row">
-      <div class="trio-card trio-pz reveal" style="--tilt:-1.6deg">
-        <img class="trio-shot" src="assets/shots/puzzle_sort_nl.jpg" data-shot="puzzle_sort" data-alt="pzCardTitle" alt="Summi School: Breinbrekers" loading="lazy" decoding="async">
-        <span class="course-chip chip-pz" data-i18n="pzChip">leerreis 5</span>
-        <h3 data-i18n="pzCardTitle">Breinbrekers</h3>
-        <p data-i18n="pzCardText">Wie stapt waar in? Welk stukje mist er? Van twee dezelfde vinden tot patronen, spiegelen, onthouden en slim bedenken.</p>
-        <img class="trio-sticker trio-sticker-a" src="assets/art/cut_blokken.png" alt="" aria-hidden="true">
-        <img class="trio-sticker trio-sticker-b" src="assets/art/cut_tol.png" alt="" aria-hidden="true">
-      </div>
-      <div class="trio-card trio-speur reveal" style="--tilt:1.4deg">
-        <img class="trio-shot" src="assets/shots/detective_torch_nl.jpg" data-shot="detective_torch" data-alt="speurCardTitle" alt="Summi School: Speurneuzen" loading="lazy" decoding="async">
-        <span class="course-chip chip-speur" data-i18n="speurChip">leerreis 6</span>
-        <h3 data-i18n="speurCardTitle">Speurneuzen</h3>
-        <p data-i18n="speurCardText">Een detectivefilm in zwart-wit, waarin alleen de sporen kleur hebben. Is de zaak opgelost? Dan komt alle kleur terug.</p>
-        <img class="trio-sticker trio-sticker-a" src="assets/art/cut_verrekijker.png" alt="" aria-hidden="true">
-        <img class="trio-sticker trio-sticker-b" src="assets/art/cut_schatkaart.png" alt="" aria-hidden="true">
-      </div>
-      <div class="trio-card trio-music reveal" style="--tilt:-1.2deg">
-        <img class="trio-shot" src="assets/shots/music_piano_nl.jpg" data-shot="music_piano" data-alt="musicCardTitle" alt="Summi School: Muziek" loading="lazy" decoding="async">
-        <span class="course-chip chip-music" data-i18n="musicChip">leerreis 7</span>
-        <h3 data-i18n="musicCardTitle">Muziek</h3>
-        <p data-i18n="musicCardText">Instrumenten leren kennen, ritmes trommelen en spelen op een echte piano. Aan het eind kent je kind een heel liedje uit het hoofd.</p>
-        <img class="trio-sticker trio-sticker-a" src="assets/art/cut_trommel.png" alt="" aria-hidden="true">
-        <img class="trio-sticker trio-sticker-b" src="assets/art/cut_xylofoon.png" alt="" aria-hidden="true">
-      </div>
-    </div>
-  </div>
+<section class="free">
+  <svg class="edge" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="k71" width="9" height="20" patternUnits="userSpaceOnUse"><rect width="9" height="20" fill="#c99a62"/><rect x="4.500" width="3" height="20" fill="#a97a48"/></pattern></defs><path d="M0 34.0 C80.0 34.0 80.0 47.6 160.0 47.6 C240.0 47.6 240.0 59.9 320.0 59.9 C400.0 59.9 400.0 56.6 480.0 56.6 C560.0 56.6 560.0 67.1 640.0 67.1 C720.0 67.1 720.0 55.8 800.0 55.8 C880.0 55.8 880.0 47.6 960.0 47.6 C1040.0 47.6 1040.0 42.0 1120.0 42.0 C1200.0 42.0 1200.0 43.2 1280.0 43.2 C1360.0 43.2 1360.0 48.5 1440.0 48.5 V101 H0Z" transform="translate(0 -11)" fill="url(#k71)"/><path d="M0 34.0 C80.0 34.0 80.0 47.6 160.0 47.6 C240.0 47.6 240.0 59.9 320.0 59.9 C400.0 59.9 400.0 56.6 480.0 56.6 C560.0 56.6 560.0 67.1 640.0 67.1 C720.0 67.1 720.0 55.8 800.0 55.8 C880.0 55.8 880.0 47.6 960.0 47.6 C1040.0 47.6 1040.0 42.0 1120.0 42.0 C1200.0 42.0 1200.0 43.2 1280.0 43.2 C1360.0 43.2 1360.0 48.5 1440.0 48.5 V101 H0Z" fill="#e8443a"/></svg>
+  <div class="wrap"><h2 class="huge" data-t="freeTitle">Leren hoort gratis te zijn. Dus dat is het.</h2><p class="lead" data-t="freeText">Alle elf leerreizen en alle levels, voor ieder kind.</p><ul class="zeros"><li><b>0</b><span data-t="zeros.0">reclames</span></li><li><b>0</b><span data-t="zeros.1">aankopen</span></li><li><b>0</b><span data-t="zeros.2">accounts</span></li><li><b>0</b><span data-t="zeros.3">gegevens verzameld</span></li></ul></div>
 </section>
 
-<!-- ======================= groter worden — samen, lijf, techniek, talen ======================= -->
-<section class="trio trio-school" id="school">
-  <div class="divider divider-school" aria-hidden="true"><svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0,55 C250,20 480,85 720,50 C960,18 1210,80 1440,42 L1440,90 L0,90 Z"/></svg></div>
-  <div class="trio-inner">
-    <h2 class="section-title playful reveal" data-i18n="schoolTitle">Een beetje groter worden</h2>
-    <p class="section-sub reveal" data-i18n="schoolSub">Gevoelens begrijpen, goed voor jezelf zorgen, iets laten werken en je eerste woordjes in een andere taal.</p>
-    <div class="trio-row trio-row-four">
-      <div class="trio-card trio-social reveal" style="--tilt:-1.4deg">
-        <img class="trio-shot" src="assets/shots/together_feel_nl.jpg" data-shot="together_feel" data-alt="socialCardTitle" alt="Summi School: Samen" loading="lazy" decoding="async">
-        <span class="course-chip chip-social" data-i18n="socialChip">leerreis 8</span>
-        <h3 data-i18n="socialCardTitle">Samen</h3>
-        <p data-i18n="socialCardText">Het ene vriendje is bang, het andere juicht. Hoe voelt dat, en wat helpt? In een huis vol vriendjes leert je kind troosten, helpen en meedoen.</p>
-        <img class="trio-sticker trio-sticker-a" src="assets/art/cut_cadeau.png" alt="" aria-hidden="true">
-        <img class="trio-sticker trio-sticker-b" src="assets/art/cut_bloem.png" alt="" aria-hidden="true">
-      </div>
-      <div class="trio-card trio-body reveal" style="--tilt:1.2deg">
-        <img class="trio-shot" src="assets/shots/body_house_nl.jpg" data-shot="body_house" data-alt="bodyCardTitle" alt="Summi School: Mijn Lijf" loading="lazy" decoding="async">
-        <span class="course-chip chip-body" data-i18n="bodyChip">leerreis 9</span>
-        <h3 data-i18n="bodyCardTitle">Mijn Lijf</h3>
-        <p data-i18n="bodyCardText">In een groot poppenhuis poetst je kind tanden, wast het handen en zorgt het voor een zere knie. Korte filmpjes laten zien wat er in je buik gebeurt.</p>
-        <img class="trio-sticker trio-sticker-a" src="assets/art/cut_badeend.png" alt="" aria-hidden="true">
-        <img class="trio-sticker trio-sticker-b" src="assets/art/cut_appel.png" alt="" aria-hidden="true">
-      </div>
-      <div class="trio-card trio-code reveal" style="--tilt:1.4deg">
-        <img class="trio-shot" src="assets/shots/coding_light_nl.jpg" data-shot="coding_light" data-alt="codeCardTitle" alt="Summi School: Techniek en programmeren" loading="lazy" decoding="async">
-        <span class="course-chip chip-code" data-i18n="codeChip">leerreis 10</span>
-        <h3 data-i18n="codeCardTitle">Techniek en programmeren</h3>
-        <p data-i18n="codeCardText">Maak de draad vast, en het lampje gaat aan. Wijs een robot de weg en laat tandwielen draaien. Vanaf 5 jaar.</p>
-        <img class="trio-sticker trio-sticker-a" src="assets/art/cut_satelliet.png" alt="" aria-hidden="true">
-        <img class="trio-sticker trio-sticker-b" src="assets/art/cut_raket.png" alt="" aria-hidden="true">
-      </div>
-      <div class="trio-card trio-lang reveal" style="--tilt:-1.2deg">
-        <img class="trio-shot" src="assets/shots/languages_game_nl.jpg" data-shot="languages_game" data-alt="langCardTitle" alt="Summi School: Talen" loading="lazy" decoding="async">
-        <span class="course-chip chip-lang" data-i18n="langChip">leerreis 11</span>
-        <h3 data-i18n="langCardTitle">Talen</h3>
-        <p data-i18n="langCardText">Een eerste stap in het Engels, met luisteren, kijken en aanwijzen. Lezen hoeft niet. Vanaf 4 jaar.</p>
-        <img class="trio-sticker trio-sticker-a" src="assets/art/cut_luchtballon.png" alt="" aria-hidden="true">
-        <img class="trio-sticker trio-sticker-b" src="assets/art/cut_planeet.png" alt="" aria-hidden="true">
-      </div>
-    </div>
-  </div>
+<section class="parents" id="parents">
+  <svg class="edge" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="k83" width="9" height="20" patternUnits="userSpaceOnUse"><rect width="9" height="20" fill="#c99a62"/><rect x="4.500" width="3" height="20" fill="#a97a48"/></pattern></defs><path d="M0 34.0 C80.0 34.0 80.0 70.7 160.0 70.7 C240.0 70.7 240.0 62.6 320.0 62.6 C400.0 62.6 400.0 36.7 480.0 36.7 C560.0 36.7 560.0 42.8 640.0 42.8 C720.0 42.8 720.0 40.9 800.0 40.9 C880.0 40.9 880.0 70.2 960.0 70.2 C1040.0 70.2 1040.0 47.8 1120.0 47.8 C1200.0 47.8 1200.0 49.3 1280.0 49.3 C1360.0 49.3 1360.0 57.2 1440.0 57.2 V101 H0Z" transform="translate(0 -11)" fill="url(#k83)"/><path d="M0 34.0 C80.0 34.0 80.0 70.7 160.0 70.7 C240.0 70.7 240.0 62.6 320.0 62.6 C400.0 62.6 400.0 36.7 480.0 36.7 C560.0 36.7 560.0 42.8 640.0 42.8 C720.0 42.8 720.0 40.9 800.0 40.9 C880.0 40.9 880.0 70.2 960.0 70.2 C1040.0 70.2 1040.0 47.8 1120.0 47.8 C1200.0 47.8 1200.0 49.3 1280.0 49.3 C1360.0 49.3 1360.0 57.2 1440.0 57.2 V101 H0Z" fill="#e4f3d3"/></svg>
+  <div class="wrap"><h2 data-t="parentsTitle">Fijn voor kinderen. En voor jou.</h2><div class="cards4"><article class="note"><img src="assets/stickers/klok.webp" alt="" loading="lazy"><h3 data-t="parents.0.1">Een speelwekker</h3><p data-t="parents.0.2">Kies 15, 30 of 45 minuten. De stem waarschuwt op tijd, en je kind mag het level altijd afmaken.</p></article><article class="note"><img src="assets/stickers/vliegtuig.webp" alt="" loading="lazy"><h3 data-t="parents.1.1">Ook zonder wifi</h3><p data-t="parents.1.2">Eén keer downloaden, en alles staat op jullie apparaat. In het vliegtuig, op de camping, op de achterbank.</p></article><article class="note"><img src="assets/stickers/boek.webp" alt="" loading="lazy"><h3 data-t="parents.2.1">Drie talen</h3><p data-t="parents.2.2">Nederlands, Engels en Spaans. Je wisselt in het ouderpaneel, en de stem wisselt mee.</p></article><article class="note"><img src="assets/stickers/kist.webp" alt="" loading="lazy"><h3 data-t="parents.3.1">Alles blijft bij jullie</h3><p data-t="parents.3.2">Tekeningen, sterren en namen blijven op jullie eigen apparaat. Wij zien er niets van.</p></article></div>
+    <a class="link" href="privacy.html" data-t="parentsLink">Lees het privacybeleid</a>
+    <h3 class="sub" data-t="faqTitle">Vragen van ouders</h3><div class="faq"><details open><summary data-t="faq.0.0">Voor welke leeftijd is Summi School?</summary><p data-t="faq.0.1">Voor kinderen van 3 tot 6 jaar. Een driejarige begint met lijntjes, tellen tot drie, de puzzels en het kleuren. Een zesjarige schrijft woorden, maakt sommen tot twintig en leest een eerste verhaaltje. Een stem legt alles uit, dus zelf lezen hoeft nog niet.</p></details><details><summary data-t="faq.1.0">Wat leert mijn kind ervan?</summary><p data-t="faq.1.1">Letters schrijven met de goede beweging, tellen en sommen tot twintig, en de eerste woordjes lezen, klank voor klank. En ook logisch denken, ritme en muziek, gevoelens herkennen, goed voor je lijf zorgen, techniek en de wereld om je heen. De lessen zijn nagekeken door mensen uit het onderwijs zelf.</p></details><details><summary data-t="faq.2.0">Wat kost het?</summary><p data-t="faq.2.1">Niets. We willen dat ieder kind ermee kan leren, dus Summi School is gratis: alle elf leerreizen en alle levels. Er is geen reclame, er valt niets te kopen en er is geen abonnement.</p></details><details><summary data-t="faq.3.0">Kan ik de speeltijd begrenzen?</summary><p data-t="faq.3.1">Ja. In het ouderpaneel zet je de speelwekker op 15, 30 of 45 minuten. Twee minuten voor het eind zegt de stem het alvast zachtjes, en de wekker breekt nooit middenin een les in. Papa of mama kan er altijd een kwartier bij doen.</p></details><details><summary data-t="faq.4.0">Werkt het zonder internet?</summary><p data-t="faq.4.1">Ja. Na het downloaden staat alles op het apparaat zelf, ook de filmpjes. Vliegtuig, camping, achterbank: het werkt overal.</p></details><details><summary data-t="faq.5.0">Op welke apparaten werkt het?</summary><p data-t="faq.5.1">Op de iPad en de iPhone, met iOS 17 of nieuwer. Op een iPad heeft je kind de meeste ruimte om te schrijven.</p></details></div></div>
 </section>
 
-<!-- ======================= gameplay video ======================= -->
-<section class="cinema" id="video">
-  <div class="divider divider-cinema" aria-hidden="true"><svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0,50 C280,15 560,85 840,45 C1100,15 1300,75 1440,50 L1440,90 L0,90 Z"/></svg></div>
-  <div class="cinema-inner">
-    <h2 class="section-title playful on-dark reveal" data-i18n="videoTitle">Kijk eens mee</h2>
-    <p class="section-sub on-dark reveal" data-i18n="videoSub">Echte beelden uit de app.</p>
-    <div class="tv reveal">
-      <div class="tv-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      <img class="tv-peek" src="assets/art/mascot_kaazie_idle.png" alt="" aria-hidden="true">
-      <video id="gameplay" playsinline muted loop preload="metadata" width="1280" height="720"
-             poster="assets/shots/film_nl.jpg"></video>
-    </div>
-    <img class="cinema-popcorn" src="assets/art/cut_popcorn.png" alt="" aria-hidden="true">
-  </div>
+<section class="end">
+  <img class="end-bg" src="assets/stage/avond.webp" alt="" loading="lazy"><div class="flyer-box"><img class="flyer" src="assets/stage/vlieger.webp" alt="" loading="lazy"></div>
+  <div class="end-text"><h2 class="huge" data-t="endTitle">Klaar voor de eerste letter?</h2><p data-t="endText">Summi School komt binnenkort in de App Store, voor iPad en iPhone.</p></div>
 </section>
+</main>
 
-<!-- ======================= gallery — sticker album ======================= -->
-<section class="gallery" id="gallery" data-confetti>
-  <div class="divider divider-gallery" aria-hidden="true"><svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0,45 C220,85 480,15 740,55 C1000,88 1240,25 1440,60 L1440,90 L0,90 Z"/></svg></div>
-  <div class="gallery-head">
-    <h2 class="section-title playful reveal" data-i18n="galleryTitle">Uit het prentenboek</h2>
-    <p class="section-sub reveal" data-i18n="gallerySub">Elke wereld ziet eruit als geknipt en geplakt papier. Blader maar door.</p>
-    <img class="gallery-schaar" src="assets/art/cut_schaar.png" alt="" aria-hidden="true">
-    <img class="gallery-lijm" src="assets/art/cut_lijm.png" alt="" aria-hidden="true">
-  </div>
-  <div class="shelf" data-drift="left"><div class="shelf-track" id="shelf1"></div></div>
-  <div class="shelf" data-drift="right"><div class="shelf-track" id="shelf2"></div></div>
-  <div class="shelf shelf-phones" data-drift="left"><div class="shelf-track" id="shelf3"></div></div>
-</section>
-
-<!-- ======================= extra's ======================= -->
-<section class="extras" id="extras">
-  <div class="extras-inner">
-    <h2 class="section-title playful reveal" data-i18n="extrasTitle">En er is nog meer</h2>
-    <div class="extras-row">
-      <div class="extra-card reveal" style="--tilt:-1.8deg">
-        <img src="assets/shots/coloring_page_nl.jpg" data-shot="coloring_page" data-alt="extraColorTitle" alt="Summi School" loading="lazy" decoding="async">
-        <h3 data-i18n="extraColorTitle">Kleuren</h3>
-        <p data-i18n="extraColorText">Ruim vijftig kleurplaten, stickers, glitterverf en toverfilters. Elke tekening krijgt een plekje op de koelkast.</p>
-      </div>
-      <div class="extra-card reveal" style="--tilt:1.4deg">
-        <img src="assets/shots/play_bakery.jpg" data-alt="extraPlayTitle" alt="Summi School" loading="lazy" decoding="async">
-        <h3 data-i18n="extraPlayTitle">Vrij spelen</h3>
-        <p data-i18n="extraPlayText">Bak een taart, help de dierendokter of maak limonade in het cafeetje. Zonder klok en zonder punten.</p>
-      </div>
-      <div class="extra-card reveal" style="--tilt:-1.2deg">
-        <img src="assets/shots/calm_nl.jpg" data-shot="calm" data-alt="extraCalmTitle" alt="Summi School" loading="lazy" decoding="async">
-        <h3 data-i18n="extraCalmTitle">Rustige modus</h3>
-        <p data-i18n="extraCalmText">Heeft je kind snel te veel prikkels? Met één schakelaar maak je alles stiller en rustiger. De lessen blijven hetzelfde.</p>
-      </div>
-      <div class="extra-card reveal" style="--tilt:1.6deg">
-        <img src="assets/shots/letters.jpg" data-alt="extraAbcTitle" alt="Summi School" loading="lazy" decoding="async">
-        <h3 data-i18n="extraAbcTitle">Echte schoolletters</h3>
-        <p data-i18n="extraAbcText">Zo leert je kind ze op school ook schrijven, met een ronde <b>a</b> en zonder krullen.</p>
-      </div>
-      <div class="extra-card reveal" style="--tilt:-1.4deg">
-        <img src="assets/shots/menu_nl.jpg" data-shot="menu" data-alt="extraLangTitle" alt="Summi School" loading="lazy" decoding="async">
-        <h3 data-i18n="extraLangTitle">Drie talen</h3>
-        <p data-i18n="extraLangText">Nederlands, Engels of Spaans: je kiest het in het ouderpaneel, en het spel wisselt mee, stem en al.</p>
-      </div>
-      <div class="extra-card reveal" style="--tilt:1.8deg">
-        <img src="assets/shots/star_tree_nl.jpg" data-shot="star_tree" data-alt="extraStarTitle" alt="Summi School" loading="lazy" decoding="async">
-        <h3 data-i18n="extraStarTitle">De Sterrenboom</h3>
-        <p data-i18n="extraStarText">Met elk level spaart je kind sterren. Af en toe ligt er een cadeautje in de brievenbus, om zelf uit te pakken.</p>
-        <img class="extra-cadeau" src="assets/art/cut_cadeau.png" alt="" aria-hidden="true">
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ======================= de vriendjes ======================= -->
-<section class="friends" id="friends">
-  <div class="hearts" aria-hidden="true"><i>♥</i><i>♥</i><i>♥</i><i>♥</i><i>♥</i><i>♥</i></div>
-  <div class="friends-inner">
-    <h2 class="section-title playful reveal" data-i18n="friendsTitle">De vriendjes doen mee</h2>
-    <p class="section-sub reveal" data-i18n="friendsSub">Charlie, Dilbi, Kaazie en Summi kijken mee. Drie sterren? Applaus!</p>
-    <div class="friends-row">
-      <figure class="friend reveal"><img src="assets/art/mascot_charlie_joy.png" alt="Charlie"><figcaption>Charlie</figcaption></figure>
-      <figure class="friend reveal"><img src="assets/art/mascot_dilbi_joy.png" alt="Dilbi"><figcaption>Dilbi</figcaption></figure>
-      <figure class="friend reveal"><img src="assets/art/mascot_kaazie_joy.png" alt="Kaazie"><figcaption>Kaazie</figcaption></figure>
-      <figure class="friend reveal"><img src="assets/art/mascot_summi_idle.png" alt="Summi"><figcaption>Summi</figcaption></figure>
-    </div>
-  </div>
-</section>
-
-<!-- ======================= juffen & meesters — samen gemaakt ======================= -->
-<section class="teachers" id="juffen">
-  <div class="teachers-inner">
-    <h2 class="section-title playful reveal" data-i18n="teachTitle">Samen gemaakt met juffen en meesters</h2>
-    <p class="section-sub reveal" data-i18n="teachSub">We hebben de lessen niet alleen bedacht. Mensen die elke dag met jonge kinderen werken, keken mee en zeiden eerlijk wat beter kon. Dat zit er nu in.</p>
-    <div class="teachers-row">
-      <div class="teach-card reveal" style="--tilt:-1.8deg">
-        <img class="teach-sticker" src="assets/art/cut_boek.png" alt="">
-        <h3 data-i18n="teachCard1Title">Juffen en meesters</h3>
-        <p data-i18n="teachCard1Text">Leerkrachten uit het basisonderwijs lazen de lessen na: klopt de lesstof, klopt de volgorde, past dit bij een kleuter?</p>
-      </div>
-      <div class="teach-card reveal" style="--tilt:1.5deg">
-        <img class="teach-sticker" src="assets/art/cut_krijtje.png" alt="">
-        <h3 data-i18n="teachCard2Title">De kinderopvang</h3>
-        <p data-i18n="teachCard2Text">Pedagogisch medewerkers van de dagopvang keken met de ogen van de allerjongsten: is het rustig genoeg, en kan een hand van drie dit al?</p>
-      </div>
-      <div class="teach-card reveal" style="--tilt:-1.3deg">
-        <img class="teach-sticker" src="assets/art/cut_appel.png" alt="">
-        <h3 data-i18n="teachCard3Title">Thuis getest</h3>
-        <p data-i18n="teachCard3Text">De vier vriendjes in het spel zijn echte kinderen uit één gezin. Zij spelen alles het eerst.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ======================= onderweg — zonder wifi ======================= -->
-<section class="offline" id="onderweg">
-  <div class="offline-sky" aria-hidden="true">
-    <img class="offline-wolk wolk-a" src="assets/art/cut_wolk.png" alt="">
-    <img class="offline-wolk wolk-b" src="assets/art/cut_wolk.png" alt="">
-    <img class="offline-vliegtuig" src="assets/art/cut_vliegtuig.png" alt="">
-    <img class="offline-ballon" src="assets/art/cut_luchtballon.png" alt="">
-  </div>
-  <div class="offline-inner">
-    <h2 class="section-title playful reveal" data-i18n="offTitle">Ook zonder wifi</h2>
-    <p class="section-sub reveal" data-i18n="offSub">Eén keer downloaden en alles staat op jullie eigen apparaat. De app gaat zelf nooit online, dus hij werkt overal.</p>
-    <div class="promise-row">
-      <div class="promise reveal" style="--tilt:-2deg"><img class="promise-sticker" src="assets/art/cut_vliegtuig.png" alt=""><span data-i18n="offPlane">In het vliegtuig</span></div>
-      <div class="promise reveal" style="--tilt:1.5deg"><img class="promise-sticker" src="assets/art/cut_auto.png" alt=""><span data-i18n="offCar">Op de achterbank</span></div>
-      <div class="promise reveal" style="--tilt:-1.6deg"><img class="promise-sticker" src="assets/art/cut_tent.png" alt=""><span data-i18n="offCamp">Op de camping</span></div>
-      <div class="promise reveal" style="--tilt:1.8deg"><img class="promise-sticker" src="assets/art/cut_koffer.png" alt=""><span data-i18n="offGrandma">Bij oma zonder wifi</span></div>
-    </div>
-    <p class="offline-note reveal" data-i18n="offNote">Vliegtuigstand aan? Prima. Het spel merkt het niet eens.</p>
-  </div>
-</section>
-
-<!-- ======================= ocean — veilig & privé ======================= -->
-<section class="ocean" id="privacy">
-  <div class="divider divider-ocean" aria-hidden="true"><svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0,55 C180,20 400,85 640,50 C900,15 1180,80 1440,45 L1440,90 L0,90 Z"/></svg></div>
-  <img class="ocean-plate" src="assets/backdrops/ocean.jpg" alt="" loading="lazy" data-parallax="0.08">
-  <div class="ocean-shafts" aria-hidden="true"><i></i><i></i><i></i></div>
-  <div class="bubbles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-  <img class="swimmer swim-dolfijn" src="assets/art/cut_dolfijn.png" alt="" aria-hidden="true">
-  <img class="swimmer swim-vis" src="assets/art/cut_vis.png" alt="" aria-hidden="true">
-  <img class="swimmer swim-schildpad" src="assets/art/cut_schildpad.png" alt="" aria-hidden="true">
-  <img class="swimmer swim-zeepaard" src="assets/art/cut_zeepaard.png" alt="" aria-hidden="true">
-  <img class="ocean-octopus" src="assets/art/cut_octopus.png" alt="" aria-hidden="true">
-  <img class="ocean-schatkist" src="assets/art/cut_schatkist.png" alt="" aria-hidden="true">
-  <div class="zeewier" aria-hidden="true">
-    <img src="assets/art/cut_zeewier.png" alt="">
-    <img src="assets/art/cut_zeewier.png" alt="">
-  </div>
-  <div class="ocean-inner">
-    <h2 class="section-title playful on-dark reveal" data-i18n="oceanTitle">Veilig als de diepe zee</h2>
-    <p class="section-sub on-dark reveal" data-i18n="oceanSub">Summi School verzamelt niets. Alles wat je kind doet, blijft op jullie eigen apparaat.</p>
-    <div class="promise-row">
-      <div class="promise reveal" style="--tilt:-2deg"><img class="promise-sticker" src="assets/art/cut_feestballon.png" alt=""><span data-i18n="promiseAds">Geen reclame</span></div>
-      <div class="promise reveal" style="--tilt:1.2deg"><img class="promise-sticker" src="assets/art/cut_cadeau.png" alt=""><span data-i18n="promisePurchases">Geen aankopen</span></div>
-      <div class="promise reveal" style="--tilt:1.6deg"><img class="promise-sticker" src="assets/art/cut_aap.png" alt=""><span data-i18n="promiseTracking">Geen tracking</span></div>
-      <div class="promise reveal" style="--tilt:-1.8deg"><img class="promise-sticker" src="assets/art/cut_schatkist.png" alt=""><span data-i18n="promiseAccount">Geen account</span></div>
-    </div>
-    <a class="privacy-link reveal" href="privacy.html" data-i18n="oceanCta">Lees het hele privacybeleid</a>
-  </div>
-</section>
-
-<!-- ======================= vragen van ouders ======================= -->
-<section class="faq" id="vragen">
-  <div class="faq-inner">
-    <h2 class="section-title playful reveal" data-i18n="faqTitle">Vragen van ouders</h2>
-    <details class="faq-card reveal">
-      <summary data-i18n="faqAgeQ">Voor welke leeftijd is Summi School?</summary>
-      <p data-i18n="faqAgeA">Voor kinderen van 3 tot 6 jaar. Een driejarige begint met lijntjes, tellen tot drie, de puzzels en het kleuren. Een zesjarige schrijft woorden, maakt sommen tot twintig en leest een eerste verhaaltje. Een stem legt alles uit, dus zelf lezen hoeft nog niet.</p>
-    </details>
-    <details class="faq-card reveal">
-      <summary data-i18n="faqLearnQ">Wat leert mijn kind ervan?</summary>
-      <p data-i18n="faqLearnA">Elke reis oefent iets echts uit de kleutertijd: letters schrijven met de goede beweging, tellen en sommen tot twintig, de eerste woordjes lezen, klank voor klank. En ook logisch denken, ritme en muziek, gevoelens herkennen, goed voor je lijf zorgen, techniek en de wereld om je heen. De lessen zijn nagekeken door mensen uit het onderwijs zelf.</p>
-    </details>
-    <details class="faq-card reveal">
-      <summary data-i18n="faqTimeQ">Kan ik de speeltijd begrenzen?</summary>
-      <p data-i18n="faqTimeA">Ja. In het ouderpaneel zet je de speelwekker op 15, 30 of 45 minuten. Twee minuten voor het eind zegt de stem het alvast zachtjes, en de wekker breekt nooit middenin een les in: je kind rondt gewoon zijn level af. Papa of mama kan er altijd een kwartier bij doen.</p>
-    </details>
-    <details class="faq-card reveal">
-      <summary data-i18n="faqNetQ">Werkt het zonder internet?</summary>
-      <p data-i18n="faqNetA">Ja. Na het downloaden staat alles op het apparaat zelf, ook de filmpjes. Vliegtuig, camping, achterbank: het werkt overal.</p>
-    </details>
-    <details class="faq-card reveal">
-      <summary data-i18n="faqPriceQ">Wat kost het?</summary>
-      <p data-i18n="faqPriceA">Niets. We willen dat ieder kind ermee kan leren, dus Summi School is gratis: alle elf leerreizen en alle levels. Er is geen reclame, er valt niets te kopen en er is geen abonnement.</p>
-    </details>
-  </div>
-</section>
-
-<!-- ======================= footer — de ruimte ======================= -->
-<footer class="space" id="contact">
-  <div class="divider divider-space" aria-hidden="true"><svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0,45 C260,85 500,20 760,55 C1020,85 1240,25 1440,55 L1440,90 L0,90 Z"/></svg></div>
-  <img class="space-plate" src="assets/backdrops/space.jpg" alt="" loading="lazy">
-  <div class="stars" aria-hidden="true"></div>
-  <div class="shooting-stars" aria-hidden="true"><i></i><i></i></div>
-  <img class="space-raket" src="assets/art/cut_raket.png" alt="" aria-hidden="true">
-  <img class="space-maan" src="assets/art/cut_maan.png" alt="" aria-hidden="true">
-  <img class="space-alien" src="assets/art/cut_alien.png" alt="" aria-hidden="true">
-  <img class="space-ufo" src="assets/art/cut_ufo.png" alt="" aria-hidden="true">
-  <img class="space-satelliet" src="assets/art/cut_satelliet.png" alt="" aria-hidden="true">
-  <div class="space-inner">
-    <img class="space-logo" src="assets/logo.png" alt="Summi School logo">
-    <p class="space-name">Summi School</p>
-    <p class="space-line" data-i18n="footerLine">Gemaakt met liefde en heel veel gekleurd papier.</p>
-    <div class="footer-links">
-      <a href="privacy.html" data-i18n="footerPrivacy">Privacybeleid</a>
-      <span>·</span>
-      <a href="mailto:strikewingsgames@gmail.com" data-i18n="footerContact">Contact</a>
-    </div>
-    <p class="space-copyright">© 2026 Strike Wings Games</p>
-  </div>
-</footer>
-
-<!-- lightbox -->
-<div class="lightbox" id="lightbox" hidden>
-  <button class="lightbox-close" id="lightboxClose" aria-label="Sluiten">✕</button>
-  <img id="lightboxImg" src="" alt="">
-</div>
-
-<script src="assets/js/site.js"></script>
+<footer class="foot"><img src="assets/logo.png" alt="" width="40" height="40" loading="lazy"><p data-t="footerLine">Gemaakt met liefde en heel veel gekleurd papier.</p><nav><a href="privacy.html" data-t="footerPrivacy">Privacybeleid</a><a href="mailto:strikewingsgames@gmail.com" data-t="footerContact">Contact</a></nav></footer>
+<button class="calm-pill" id="calm-pill" hidden><span data-t="calmPill">Rustige modus staat aan</span><b data-t="calmOff">Zet uit</b></button>
+<script src="assets/js/texts.js"></script><script src="assets/js/letters.js"></script><script src="assets/js/site.js"></script>
 </body>
 </html>
