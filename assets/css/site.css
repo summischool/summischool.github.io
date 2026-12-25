@@ -1162,9 +1162,10 @@ html[data-hero="pool"] .hero-cta-note, html[data-hero="zee"] .hero-cta-note {
 .chip-speur { background: var(--berry); }
 .chip-music { background: var(--coral); }
 /* the school trio wears the game's own course accents */
-.chip-story { background: #6E4FC7; }
+.chip-lang { background: #6E4FC7; }
 .chip-social { background: #0F9E87; }
 .chip-body { background: #ED5963; }
+.chip-code { background: #2F7FC1; }
 
 /* big pale glyphs drifting behind the write/math sections */
 .letter-drift, .digit-drift {
@@ -1421,9 +1422,11 @@ html[data-hero="pool"] .hero-cta-note, html[data-hero="zee"] .hero-cta-note {
 .trio-speur h3 { color: var(--berry); }
 .trio-music h3 { color: var(--coral); }
 .trio-school { background: #F2EEFB; }
-.trio-story h3 { color: #6E4FC7; }
+.trio-lang h3 { color: #6E4FC7; }
 .trio-social h3 { color: #0F9E87; }
 .trio-body h3 { color: #ED5963; }
+.trio-code h3 { color: #2F7FC1; }
+.trio-row-four { grid-template-columns: repeat(2, 1fr); max-width: 940px; margin-left: auto; margin-right: auto; }
 .trio-card p {
   margin-top: 0.4rem;
   font-weight: 600;
@@ -1459,6 +1462,8 @@ html[data-hero="pool"] .hero-cta-note, html[data-hero="zee"] .hero-cta-note {
 }
 .tv video {
   width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
   display: block;
   border-radius: 20px;
   background: #10202E;
@@ -1562,7 +1567,7 @@ html[data-hero="pool"] .hero-cta-note, html[data-hero="zee"] .hero-cta-note {
 .extras-row {
   margin-top: 2.6rem;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: clamp(1rem, 2.4vw, 1.8rem);
 }
 .extra-card {
@@ -2007,30 +2012,8 @@ html[data-hero="pool"] .hero-cta-note, html[data-hero="zee"] .hero-cta-note {
   color: var(--ink);
 }
 .grow-card p { font-size: 0.98rem; }
-.grow-plank { height: 84px; width: auto; margin: 0 auto; }
-.grow-awake { background: #F1F8E8; border-color: var(--sunshine); }
-.grow-asleep { background: #DCE7F2; }
-.grow-asleep h3, .grow-asleep p { color: #5C7791; }
-.grow-asleep .grow-plank { filter: saturate(0.55); }
-.grow-moon {
-  position: absolute;
-  top: -20px; right: -12px;
-  height: 54px; width: auto;
-  transform: rotate(8deg);
-}
-.grow-badge {
-  display: inline-block;
-  margin-top: 0.9rem;
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 0.9rem;
-  background: #fff;
-  color: #5C7791;
-  border-radius: 999px;
-  padding: 0.25rem 0.9rem;
-  box-shadow: var(--paper-1);
-}
-.grow-badge-now { background: var(--grass); color: #fff; }
+.grow-plank { height: 84px; width: auto; margin: 0 auto 0.6rem; }
+.grow-sticker { height: 72px; width: auto; margin: 0 auto; }
 
 /* ============================================================
    teachers — samen gemaakt met juffen en meesters
@@ -2468,6 +2451,23 @@ html[data-hero="pool"] .hero-cta-note, html[data-hero="zee"] .hero-cta-note {
   .hero-walrus, .hero-sneeuwuil, .hero-poolvos, .hero-jaguar, .hero-luiaard,
   .hero-kolibrie, .hero-clownvis, .hero-lantaarnvis, .hero-zeeschildpad,
   .space-satelliet, .gallery-schaar, .gallery-lijm { display: none; }
+}
+
+/* Nothing may float across the words: on a narrow screen the sky's stickers
+   move above the title or below the button, and the small ones stay home. */
+@media (max-width: 880px) {
+  .cloud-a, .cloud-b, .cloud-c, .hero-butterfly, .hero-butterfly-b, .hero-balloon,
+  .hero-bij, .offline-vliegtuig, .wolk-a, .offline-ballon, .swim-dolfijn, .swim-vis,
+  .swim-zeepaard, .hero .vogel-flyer { display: none; }
+  .wolk-b { top: 2%; width: 84px; }
+  .hero-luchtballon { top: 74px; left: 7%; right: auto; width: 52px; }
+  .hero-vlieger { top: 64%; left: auto; right: 10%; }
+  .walvis-glider { top: 66%; }
+  .hero-kwal { top: 74%; }
+}
+/* a low window: the rainbow stays under the button */
+@media (max-height: 900px) and (min-width: 881px) {
+  .hero-rainbow { width: min(40vw, 36vh); }
 }
 
 /* ---------- capture mode (?capture — headless QA stills) ---------- */
