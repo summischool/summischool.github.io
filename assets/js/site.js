@@ -69,7 +69,15 @@
   var screen = $(".film .screen"), playHTML = $("#film-play").outerHTML;
   function startFilm() {
     var b = $("#film-play"); if (!b) { var o = $("video", screen); if (o) o.play(); return; }
-    var v = document.createElement("video"); v.controls = true; v.playsInline = true; v.autoplay = true; v.src = "assets/film/trailer_" + lang + ".mp4"; b.replaceWith(v); v.focus(); var p = v.play(); if (p) p.catch(function () {});
+    var file = "assets/film/trailer_" + lang, version = "?v=" + screen.dataset.filmVersion;
+    var v = document.createElement("video"), track = document.createElement("track");
+    v.controls = true; v.playsInline = true; v.autoplay = true;
+    v.setAttribute("aria-label", T[lang].navTrailer);
+    track.kind = "subtitles"; track.srclang = lang;
+    track.label = { nl: "Nederlands", en: "English", es: "Español" }[lang];
+    track.src = file + ".vtt" + version;
+    v.appendChild(track); v.src = file + ".mp4" + version;
+    b.replaceWith(v); v.focus(); var p = v.play(); if (p) p.catch(function () {});
   }
   function resetFilm() { var v = $("video", screen); if (!v) return; v.pause(); v.insertAdjacentHTML("afterend", playHTML); v.remove(); }
   screen.addEventListener("click", function (e) { if (e.target.closest("#film-play")) startFilm(); });

@@ -21,7 +21,7 @@ window.SUMMI_TEXTS = {
     tryStar: "Ster: sleep hem over de letter, of druk op Enter",
 
     filmTitle: "Een cirkel. En ineens ben je in de ruimte.",
-    filmText: "De trailer duurt 71 seconden. Zet je geluid aan.",
+    filmText: "De trailer duurt 76 seconden. Je kunt ondertiteling aanzetten.",
     filmPlay: "Speel de trailer af",
 
     growTitle: "Zo groeit een lijntje uit tot een zin",
@@ -38,8 +38,8 @@ window.SUMMI_TEXTS = {
     mathTitle: "Rekenen", mathText: "Eerst tellen met kuikens, dan sommen tot twintig.",
     math: [["math1", "Tel tot drie"], ["math2", "3 + 4"], ["math3", "12 + 4"]],
 
-    moreTitle: "En dan zijn er nog acht reizen",
-    moreText: "Samen elf leerreizen, met meer dan 1.500 levels. Je kind kiest zelf waar het vandaag heen gaat.",
+    moreTitle: "Nog meer leerreizen",
+    moreText: "Summi School heeft twaalf leerreizen met meer dan 1.500 levels. Je kind kiest zelf waar het vandaag heen gaat.",
     discoverT: "Ontdekken", discoverP: "Met een luchtballon boven Canada, door Nederland, langs de planeten. En overal is iets te doen.",
     detectiveT: "Speurneuzen", detectiveP: "Een detectivefilm in zwart-wit. Alleen de sporen hebben kleur.",
     pianoT: "Muziek", pianoP: "Ritme, instrumenten en een piano met echt opgenomen tonen.",
@@ -67,7 +67,7 @@ window.SUMMI_TEXTS = {
     ],
 
     freeTitle: "Leren hoort gratis te zijn. Dus dat is het.",
-    freeText: "Alle elf leerreizen en alle levels, voor ieder kind.",
+    freeText: "Alle twaalf leerreizen en alle levels, voor ieder kind.",
     zeros: ["reclames", "aankopen", "accounts", "gegevens verzameld"],
 
     parentsTitle: "Fijn voor kinderen. En voor jou.",
@@ -83,7 +83,7 @@ window.SUMMI_TEXTS = {
     faq: [
       ["Voor welke leeftijd is Summi School?", "Voor kinderen van 3 tot 6 jaar. Een driejarige begint met lijntjes, tellen tot drie, de puzzels en het kleuren. Een zesjarige schrijft woorden, maakt sommen tot twintig en leest een eerste verhaaltje. Een stem legt alles uit, dus zelf lezen hoeft nog niet."],
       ["Wat leert mijn kind ervan?", "Letters schrijven met de goede beweging, tellen en sommen tot twintig, en de eerste woordjes lezen, klank voor klank. En ook logisch denken, ritme en muziek, gevoelens herkennen, goed voor je lijf zorgen, techniek en de wereld om je heen. De lessen zijn nagekeken door mensen uit het onderwijs zelf."],
-      ["Wat kost het?", "Niets. We willen dat ieder kind ermee kan leren, dus Summi School is gratis: alle elf leerreizen en alle levels. Er is geen reclame, er valt niets te kopen en er is geen abonnement."],
+      ["Wat kost het?", "Niets. We willen dat ieder kind ermee kan leren, dus Summi School is gratis: alle twaalf leerreizen en alle levels. Er is geen reclame, er valt niets te kopen en er is geen abonnement."],
       ["Kan ik de speeltijd begrenzen?", "Ja. In het ouderpaneel zet je de speelwekker op 15, 30 of 45 minuten. Twee minuten voor het eind zegt de stem het alvast zachtjes, en de wekker breekt nooit middenin een les in. Papa of mama kan er altijd een kwartier bij doen."],
       ["Werkt het zonder internet?", "Ja. Na het downloaden staat alles op het apparaat zelf, ook de filmpjes. Vliegtuig, camping, achterbank: het werkt overal."],
       ["Op welke apparaten werkt het?", "Op de iPad en de iPhone, met iOS 17 of nieuwer. Op een iPad heeft je kind de meeste ruimte om te schrijven."]
@@ -115,7 +115,7 @@ window.SUMMI_TEXTS = {
     tryStar: "Star: drag it along the letter, or press Enter",
 
     filmTitle: "One circle. And somehow you're in space.",
-    filmText: "The trailer takes 71 seconds. Turn your sound on.",
+    filmText: "The trailer runs for 76 seconds. Subtitles are available.",
     filmPlay: "Play the trailer",
 
     growTitle: "How a wobbly line grows into a sentence",
@@ -132,8 +132,8 @@ window.SUMMI_TEXTS = {
     mathTitle: "Math", mathText: "First counting chicks, then sums up to twenty.",
     math: [["math1", "Count to three"], ["math2", "3 + 4"], ["math3", "12 + 4"]],
 
-    moreTitle: "And there are eight more journeys",
-    moreText: "Eleven learning journeys in all, with over 1,500 levels. Your child picks where to go today.",
+    moreTitle: "More learning journeys",
+    moreText: "Twelve learning journeys in all, with over 1,500 levels. Your child picks where to go today.",
     discoverT: "Discover", discoverP: "In a balloon over Canada, through the Netherlands, past the planets. And there's something to do everywhere.",
     detectiveT: "Detectives", detectiveP: "A detective film in black and white. Only the clues have color.",
     pianoT: "Music", pianoP: "Rhythm, instruments and a piano with real recorded notes.",
@@ -161,7 +161,7 @@ window.SUMMI_TEXTS = {
     ],
 
     freeTitle: "Learning should be free. So it is.",
-    freeText: "All eleven journeys and all levels, for every child.",
+    freeText: "All twelve journeys and all levels, for every child.",
     zeros: ["ads", "purchases", "accounts", "data collected"],
 
     parentsTitle: "Good for kids. And good for you.",
@@ -177,7 +177,7 @@ window.SUMMI_TEXTS = {
     faq: [
       ["What age is Summi School for?", "For children from 3 to 6. A three-year-old starts with lines, counting to three, the puzzles and the coloring. A six-year-old writes words, does sums up to twenty and reads a first little story. A voice explains everything, so your child doesn't need to read yet."],
       ["What does my child learn?", "Writing letters with the proper stroke, counting and sums up to twenty, and reading first words, sound by sound. Also logical thinking, rhythm and music, recognizing feelings, caring for your body, engineering and the world around you. The lessons were checked by people who teach for a living."],
-      ["What does it cost?", "Nothing. We want every child to be able to learn with it, so Summi School is free: all eleven journeys and all levels. There are no ads, nothing to buy and no subscription."],
+      ["What does it cost?", "Nothing. We want every child to be able to learn with it, so Summi School is free: all twelve journeys and all levels. There are no ads, nothing to buy and no subscription."],
       ["Can I limit play time?", "Yes. In the parents' panel you set the play timer to 15, 30 or 45 minutes. Two minutes before the end the voice gives a soft heads-up, and the timer never interrupts a lesson. Mom or dad can always add fifteen minutes."],
       ["Does it work without internet?", "Yes. After the download everything is on the device itself, the short films too. Plane, campsite, back seat: it works anywhere."],
       ["Which devices does it run on?", "On iPad and iPhone, with iOS 17 or later. An iPad gives your child the most room to write."]
@@ -209,7 +209,7 @@ window.SUMMI_TEXTS = {
     tryStar: "Estrella: arrástrala por la letra o pulsa Intro",
 
     filmTitle: "Un círculo. Y de repente, el espacio.",
-    filmText: "El tráiler dura 71 segundos. Sube el volumen.",
+    filmText: "El tráiler dura 76 segundos. Puedes activar los subtítulos.",
     filmPlay: "Reproducir el tráiler",
 
     growTitle: "Así una línea se convierte en palabra",
@@ -226,8 +226,8 @@ window.SUMMI_TEXTS = {
     mathTitle: "Matemáticas", mathText: "Primero contar pollitos, luego sumas hasta veinte.",
     math: [["math1", "Cuenta hasta tres"], ["math2", "3 + 4"], ["math3", "12 + 4"]],
 
-    moreTitle: "Y todavía quedan ocho viajes",
-    moreText: "En total son once viajes, con más de 1.500 niveles. Tu peque elige adónde va hoy.",
+    moreTitle: "Más viajes de aprendizaje",
+    moreText: "En total son doce viajes, con más de 1.500 niveles. Tu peque elige adónde va hoy.",
     discoverT: "Descubrir", discoverP: "En globo sobre Canadá, por los Países Bajos, entre los planetas. Y en todas partes hay algo que hacer.",
     detectiveT: "Detectives", detectiveP: "Una película de detectives en blanco y negro. Solo las pistas tienen color.",
     pianoT: "Música", pianoP: "Ritmo, instrumentos y un piano con notas grabadas de verdad.",
@@ -255,7 +255,7 @@ window.SUMMI_TEXTS = {
     ],
 
     freeTitle: "Aprender debería ser gratis. Por eso lo es.",
-    freeText: "Los once viajes y todos los niveles, para todos los niños.",
+    freeText: "Los doce viajes y todos los niveles, para todos los niños.",
     zeros: ["anuncios", "compras", "cuentas", "datos recogidos"],
 
     parentsTitle: "Bueno para ellos. Y para ti.",
@@ -271,7 +271,7 @@ window.SUMMI_TEXTS = {
     faq: [
       ["¿Para qué edad es Summi School?", "Para niños de 3 a 6 años. A los tres se empieza con líneas, contar hasta tres, los puzles y los dibujos. A los seis se escriben palabras, se hacen sumas hasta veinte y se lee un primer cuento. Una voz lo explica todo, así que no hace falta saber leer."],
       ["¿Qué aprende mi hijo o mi hija?", "Escribir letras con el trazo correcto, contar y sumar hasta veinte, y leer las primeras palabras, sonido a sonido. También pensar con lógica, ritmo y música, reconocer emociones, cuidar el cuerpo, la ingeniería y el mundo que nos rodea. Las lecciones las revisaron personas que enseñan cada día."],
-      ["¿Cuánto cuesta?", "Nada. Queremos que todos los niños puedan aprender con ella, así que Summi School es gratis: los once viajes y todos los niveles. No hay anuncios, no hay nada que comprar ni ninguna suscripción."],
+      ["¿Cuánto cuesta?", "Nada. Queremos que todos los niños puedan aprender con ella, así que Summi School es gratis: los doce viajes y todos los niveles. No hay anuncios, no hay nada que comprar ni ninguna suscripción."],
       ["¿Puedo limitar el tiempo de juego?", "Sí. En el panel de padres pones el reloj de juego en 15, 30 o 45 minutos. Dos minutos antes del final la voz lo avisa bajito, y el reloj nunca corta una lección. Papá o mamá siempre pueden añadir un cuarto de hora."],
       ["¿Funciona sin internet?", "Sí. Tras la descarga, todo queda en el propio dispositivo, también las películas cortas. Avión, camping, asiento de atrás: funciona en cualquier sitio."],
       ["¿En qué dispositivos funciona?", "En iPad y iPhone, con iOS 17 o posterior. En un iPad hay más sitio para escribir."]

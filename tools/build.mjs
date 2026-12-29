@@ -8,6 +8,13 @@ const stage = JSON.parse(read('assets/stage/stage.json'));
 const at = p => p.split('.').reduce((o, k) => o[k], T);
 let html = read('tools/template.html');
 
+// Keep the text tracks and their films on the same edit for returning visitors.
+const film = createHash('sha256');
+for (const lang of ['nl', 'en', 'es']) {
+  for (const ext of ['mp4', 'vtt']) film.update(fs.readFileSync(root + `assets/film/trailer_${lang}.${ext}`));
+}
+html = html.replace('{{FILM_VERSION}}', film.digest('hex').slice(0, 10));
+
 // the opening: layers from far to near; data-d = how far a layer moves with the pointer
 const box4 = n => { const [x, y, w, h] = stage[n]; return `left:${x}%;top:${y}%;width:${w}%;height:${h}%`; };
 const layer = (n, d, cls, s, t) => `<img class="${cls}" src="assets/stage/${n}.webp" alt="" data-d="${d}" style="${box4(n)};--s:${s};--in:${t}s">`;
