@@ -88,6 +88,8 @@ section.menu-preview:not(.hero):not(.end){
 .menu-layout h2{color:#ffdc76;text-align:left;align-self:end;font-size:clamp(40px,4.2vw,60px);padding:0;-webkit-text-stroke-color:#162052;text-shadow:0 .065em #0d1541,0 .14em .19em #0b113e}
 .menu-layout p{font-size:clamp(18px,1.52vw,22px);line-height:1.45;text-wrap:pretty}
 #menu-open{justify-self:start;align-self:start;margin-top:3px}
+/* Keep the lazy Dutch preview off the page until the visitor's image is selected. */
+html.wait #menu-shot{display:none}
 #menu-shot{grid-column:2;grid-row:1/4;width:100%;height:auto;cursor:zoom-in;background:var(--white);border:clamp(5px,.75vw,10px) solid var(--white);border-radius:16px;box-shadow:3px 6px 0 var(--kraft),0 25px 42px #05082c85}
 @media (max-width:860px){
   .menu-layout{grid-template-columns:1fr;grid-template-rows:auto;gap:18px;text-align:center;justify-items:center}
