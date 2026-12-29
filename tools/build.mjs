@@ -1,6 +1,7 @@
 // node tools/build.mjs : writes index.html from tools/template.html, with the Dutch texts filled in.
 // The page itself swaps every text for the visitor's language (assets/js/texts.js holds all three).
 import fs from 'node:fs'; import vm from 'node:vm';
+import { createHash } from 'node:crypto';
 const root = new URL('..', import.meta.url).pathname, read = f => fs.readFileSync(root + f, 'utf8');
 const box = { window: {} }; vm.runInNewContext(read('assets/js/texts.js'), box); const T = box.window.SUMMI_TEXTS.nl;
 const stage = JSON.parse(read('assets/stage/stage.json'));
@@ -25,7 +26,7 @@ html = html.replace('{{STAGE}}', [
 const rnd = s => () => (s = (s * 16807) % 2147483647) / 2147483647;
 const edge = (fill, seed) => { const r = rnd(seed), n = 9, P = Array.from({ length: n + 1 }, (_, i) => [i * 1440 / n, 34 + r() * 40]); let d = `M0 ${P[0][1].toFixed(1)}`; for (let i = 0; i < n; i++) { const [a, b] = P[i], [c, e] = P[i + 1], m = (a + c) / 2; d += ` C${m.toFixed(1)} ${b.toFixed(1)} ${m.toFixed(1)} ${e.toFixed(1)} ${c.toFixed(1)} ${e.toFixed(1)}`; } const id = 'k' + seed;
   return `<svg class="edge" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="${id}" width="9" height="20" patternUnits="userSpaceOnUse"><rect width="9" height="20" fill="#c99a62"/><rect x="4.500" width="3" height="20" fill="#a97a48"/></pattern></defs><path d="${d} V101 H0Z" transform="translate(0 -11)" fill="url(#${id})"/><path d="${d} V101 H0Z" fill="${fill}"/></svg>`; };
-const E = { FILM: ['#25357f', 11], GROW: ['#fff6e6', 23], TWO: ['#ffd873', 37], MORE: ['#cfeaf7', 41], CALM: ['#dfe3f6', 53], TEACH: ['#fff6e6', 67], FREE: ['#e8443a', 71], PARENTS: ['#e4f3d3', 83] };
+const E = { TRY: ['#3b9079', 7], FILM: ['#25357f', 11], GROW: ['#fff6e6', 23], TWO: ['#ffd873', 37], MORE: ['#cfeaf7', 41], CALM: ['#dfe3f6', 53], TEACH: ['#fff6e6', 67], FREE: ['#e8443a', 71], PARENTS: ['#e4f3d3', 83] };
 for (const [k, [c, s]] of Object.entries(E)) html = html.replace(`{{EDGE_${k}}}`, edge(c, s));
 
 const vid = (n, c = '') => `<div class="card-film ${c}"><video data-loop="${n}" muted loop playsinline preload="none"></video></div>`;
@@ -38,7 +39,11 @@ html = html.replace('{{TEACH}}', T.teach.map((_, i) => `<article class="note n${
 html = html.replace('{{ZEROS}}', T.zeros.map((_, i) => `<li><b>0</b><span data-t="zeros.${i}"></span></li>`).join(''));
 html = html.replace('{{PARENTS}}', T.parents.map((p, i) => `<article class="note"><img src="assets/stickers/${p[0]}.webp" alt="" loading="lazy"><h3 data-t="parents.${i}.1"></h3><p data-t="parents.${i}.2"></p></article>`).join(''));
 html = html.replace('{{FAQ}}', T.faq.map((_, i) => `<details${i ? '' : ' open'}><summary data-t="faq.${i}.0"></summary><p data-t="faq.${i}.1"></p></details>`).join(''));
+// A returning visitor needs the matching viewer styles, controls and translations.
+html = html.replace(/assets\/(?:js\/[\w-]+\.js|css\/[\w-]+\.css)(?=")/g,
+  file => file + '?v=' + createHash('sha256').update(read(file)).digest('hex').slice(0, 10));
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+html = html.replace('{{MENU_ALT}}', esc(T.menuAlt).replace(/"/g, '&quot;'));
 html = html.replace(/(<([a-z0-9]+)[^>]*data-t="([^"]+)"[^>]*>)(<\/\2>)/g, (_, a, t, k, z) => a + esc(at(k)) + z).replace(/(<h1[^>]*data-h="([^"]+)"[^>]*>)(<\/h1>)/g, (_, a, k, z) => a + at(k) + z);
 if (/\{\{|undefined/.test(html)) throw new Error('something is missing: ' + html.match(/.{30}(\{\{|undefined).{30}/)[0]);
 fs.writeFileSync(root + 'index.html', html); console.log('index.html', (html.length / 1024).toFixed(0) + ' KB');

@@ -14,9 +14,46 @@
   var seen = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.seen = e.isIntersecting; if (e.isIntersecting) play(e.target); else e.target.pause(); }); }, { threshold: .3 });
   $$("video").forEach(function (v) { v.muted = true; if (capture) { v.near = true; } else { near.observe(v); seen.observe(v); } });
 
+  /* ---- the home screen, in the same language as the page ---- */
+  var preview = $("#menu-shot"), link = $("#menu-open"), viewer = $("#menu-view");
+  var pan = $(".menu-pan"), large = $("img", pan), zoom = $("#menu-zoom");
+  function localizeMenu() {
+    var base = "assets/shots/solar-" + lang;
+    link.href = base + ".webp";
+    preview.alt = get("menuAlt");
+    preview.srcset = base + "-small.webp 1180w, " + link.href + " 2360w";
+    preview.src = base + "-small.webp";
+  }
+  function magnify(on, e) {
+    // Keep the planet or rocket a child taps in view. The buttons use the centre.
+    var img = e.currentTarget, tapped = img === preview || img === large;
+    var x = tapped ? e.offsetX / img.clientWidth : .5;
+    var y = tapped ? e.offsetY / img.clientHeight : .5;
+    pan.classList.toggle("zoomed", on);
+    zoom.textContent = get(on ? "menuFit" : "menuZoom");
+    pan.scrollLeft = x * pan.scrollWidth - pan.clientWidth / 2;
+    pan.scrollTop = y * pan.scrollHeight - pan.clientHeight / 2;
+  }
+  function showMenu(e) {
+    if (!viewer.showModal) { if (e.currentTarget === preview) link.click(); return; }
+    if (e.currentTarget === link && (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)) return;
+    e.preventDefault();
+    large.src = link.href;
+    large.alt = preview.alt;
+    viewer.showModal();
+    magnify(pan.clientWidth < 700, e);
+  }
+  function toggleZoom(e) { magnify(!pan.classList.contains("zoomed"), e); }
+  if (viewer.showModal) link.setAttribute("aria-haspopup", "dialog");
+  link.addEventListener("click", showMenu);
+  preview.addEventListener("click", showMenu);
+  large.addEventListener("click", toggleZoom);
+  zoom.addEventListener("click", toggleZoom);
+
   /* ---- language ---- */
   function speak(l, save) {
     lang = html.lang = l; document.title = T[l].title;
+    localizeMenu();
     $$("[data-t]").forEach(function (e) { if (e.tagName !== "TITLE") e.textContent = get(e.dataset.t); });
     $$("[data-h]").forEach(function (e) { var n = 0; e.innerHTML = get(e.dataset.h).replace(/(<[^>]+>)|([^\s<]+)/g, function (m, tag, w) { return tag || "<span class=\"w\" style=\"--i:" + n++ + "\">" + w + "</span>"; }); });
     $$(".langs button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.lang === l); });

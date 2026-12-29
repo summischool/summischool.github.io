@@ -2,11 +2,16 @@
 window.SUMMI_TEXTS = {
   nl: {
     title: "Summi School · de gratis leerapp voor 3 tot 6 jaar",
-    navTry: "Probeer het", navTrailer: "Trailer", navLearn: "Leerreizen", navParents: "Voor ouders",
+    navMenu: "Startscherm", navTry: "Probeer het", navTrailer: "Trailer", navLearn: "Leerreizen", navParents: "Voor ouders",
     heroTitle: "Van eerste letter tot eerste <em>zin</em>",
     heroSub: "Summi School is de gratis leerapp voor kinderen van 3 tot 6 jaar. Samen gemaakt met juffen en meesters.",
     heroPlay: "Bekijk de trailer", soon: "Binnenkort in de App Store",
     fact1: "Geen reclame", fact2: "Geen aankopen", fact3: "Geen account", fact4: "Werkt zonder wifi",
+
+    menuTitle: "Wat spelen we eerst?",
+    menuText: "Een verhaal, een puzzel of een liedje? Je kind kiest zelf op het startscherm. Zie je de kleine raket al?",
+    menuOpen: "Bekijk van dichtbij", menuZoom: "Inzoomen", menuFit: "Alles zien", menuClose: "Sluiten",
+    menuAlt: "Het startscherm van Summi School met de vakken en spelletjes tussen de zon en de acht planeten.",
 
     tryTitle: "Maak jij het woord af?",
     tryText: "Sleep de ster over de letter. Precies zo doet je kind het in de app.",
@@ -91,11 +96,16 @@ window.SUMMI_TEXTS = {
 
   en: {
     title: "Summi School · the free learning app for ages 3 to 6",
-    navTry: "Try it", navTrailer: "Trailer", navLearn: "Journeys", navParents: "For parents",
+    navMenu: "Home screen", navTry: "Try it", navTrailer: "Trailer", navLearn: "Journeys", navParents: "For parents",
     heroTitle: "From first letter to first <em>sentence</em>",
     heroSub: "Summi School is the free learning app for children aged 3 to 6. Made together with teachers.",
     heroPlay: "Watch the trailer", soon: "Coming soon to the App Store",
     fact1: "No ads", fact2: "No purchases", fact3: "No account", fact4: "Works offline",
+
+    menuTitle: "What shall we play first?",
+    menuText: "A story, a puzzle or a song? Your child picks from the home screen. Can you spot the little rocket?",
+    menuOpen: "Take a closer look", menuZoom: "Zoom in", menuFit: "Fit to screen", menuClose: "Close",
+    menuAlt: "The Summi School home screen with activities and games among the Sun and all eight planets.",
 
     tryTitle: "Can you finish the word?",
     tryText: "Drag the star along the letter. That's exactly how your child does it in the app.",
@@ -180,11 +190,16 @@ window.SUMMI_TEXTS = {
 
   es: {
     title: "Summi School · la app gratis para aprender de 3 a 6 años",
-    navTry: "Pruébalo", navTrailer: "Tráiler", navLearn: "Viajes", navParents: "Para familias",
+    navMenu: "Menú", navTry: "Pruébalo", navTrailer: "Tráiler", navLearn: "Viajes", navParents: "Para familias",
     heroTitle: "De la primera letra a la primera <em>palabra</em>",
     heroSub: "Summi School es la app gratis para aprender de 3 a 6 años. Hecha junto a maestras y maestros.",
     heroPlay: "Ver el tráiler", soon: "Muy pronto en el App Store",
     fact1: "Sin anuncios", fact2: "Sin compras", fact3: "Sin cuenta", fact4: "Funciona sin wifi",
+
+    menuTitle: "¿A qué jugamos primero?",
+    menuText: "¿Un cuento, un puzle o una canción? Tu peque elige en la pantalla de inicio. ¿Ves el pequeño cohete?",
+    menuOpen: "Ver de cerca", menuZoom: "Ampliar", menuFit: "Ver todo", menuClose: "Cerrar",
+    menuAlt: "La pantalla de inicio de Summi School con actividades y juegos entre el Sol y los ocho planetas.",
 
     tryTitle: "¿Terminas la palabra?",
     tryText: "Arrastra la estrella por la letra. Así lo hace tu peque en la app.",
