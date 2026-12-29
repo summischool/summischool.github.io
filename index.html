@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title data-t="title">Summi School · de gratis leerapp voor 3 tot 6 jaar</title>
-<meta name="description" content="Summi School is de gratis leerapp voor kinderen van 3 tot 6 jaar. Leren schrijven, lezen en rekenen, samen gemaakt met juffen en meesters. Geen reclame, geen aankopen, geen account.">
+<meta name="description" data-content="description" content="Summi School is een gratis leerapp voor kinderen van 3 tot 6 jaar. Ontdek twaalf leerreizen, het Schoolbord, de Lesplanner en het weekrapport per kind.">
 <meta name="theme-color" content="#4aaee3">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="canonical" href="https://summischool.github.io/">
-<meta property="og:title" content="Summi School · van eerste letter tot eerste zin">
-<meta property="og:description" content="De gratis leerapp voor 3 tot 6 jaar, samen gemaakt met juffen en meesters. Schrijven, lezen, rekenen en nog negen leerreizen. Zonder reclame, account of aankopen.">
+<meta property="og:title" data-content="title" content="Summi School · de gratis leerapp voor 3 tot 6 jaar">
+<meta property="og:description" data-content="description" content="Summi School is een gratis leerapp voor kinderen van 3 tot 6 jaar. Ontdek twaalf leerreizen, het Schoolbord, de Lesplanner en het weekrapport per kind.">
 <meta property="og:image" content="https://summischool.github.io/assets/og.jpg">
 <meta property="og:url" content="https://summischool.github.io/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/fonts/Baloo2.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/stage/jongen.webp" as="image">
-<link rel="stylesheet" href="assets/css/site.css?v=f2a139cf7d">
+<link rel="stylesheet" href="assets/css/site.css?v=bf838a8ab5">
 <script>
 /* the language and calm mode are settled before the first paint */
 (function(){var p=new URLSearchParams(location.search),q=p.get("lang"),s=null;try{s=localStorage.getItem("summi-lang")}catch(e){}
@@ -30,7 +30,11 @@ if(p.has("capture"))document.documentElement.classList.add("capture")})();
 <body>
 <header class="top" id="top">
   <a class="brand" href="#top"><img src="assets/logo.png" alt="" width="46" height="46"><span>Summi School</span></a>
-  <nav class="nav"><a href="#menu" data-t="navMenu">Startscherm</a><a href="#try" data-t="navTry">Probeer het</a><a href="#film" data-t="navTrailer">Trailer</a><a href="#learn" data-t="navLearn">Leerreizen</a><a href="#parents" data-t="navParents">Voor ouders</a></nav>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="sections">
+    <span data-t="navTitle">Navigatie</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/><path d="M5 5l14 14M19 5L5 19"/></svg>
+  </button>
+  <nav class="nav" id="sections"><a href="#menu" data-t="navMenu">Startmenu’s</a><a href="#parents" data-t="navParents">Ouders &amp; leerkrachten</a><a href="#family" data-t="navFamily">Profielen</a><a href="#try" data-t="navTry">Probeer het</a><a href="#film" data-t="navTrailer">Trailer</a><a href="#learn" data-t="navLearn">Leerreizen</a><a href="#faq" data-t="navFaq">Vragen</a></nav>
   <div class="langs" role="group" aria-label="Taal · Language · Idioma"><button data-lang="nl" lang="nl" aria-label="Nederlands">NL</button><button data-lang="en" lang="en" aria-label="English">EN</button><button data-lang="es" lang="es" aria-label="Español">ES</button></div>
 </header>
 
@@ -44,7 +48,7 @@ if(p.has("capture"))document.documentElement.classList.add("capture")})();
     <div class="stage fit"><div class="boy" data-d="17" style="--s:0;--in:.34s"><img class="him" src="assets/stage/jongen.webp" alt="" style="left:54.965%;top:19.321%;width:45.035%;height:80.679%"><img class="blink" src="assets/stage/knipoog.webp" alt="" style="left:70.347%;top:54.074%;width:18.264%;height:12.84%"></div></div></div>
   <div class="hero-text">
     <h1 data-h="heroTitle">Van eerste letter tot eerste <em>zin</em></h1>
-    <p data-t="heroSub">Summi School is de gratis leerapp voor kinderen van 3 tot 6 jaar. Samen gemaakt met juffen en meesters.</p>
+    <p data-t="heroSub">De gratis leerapp voor kinderen van 3 tot 6 jaar. Zet lessen klaar en volg de voortgang van ieder kind in het weekrapport.</p>
     <div class="cta"><a class="btn red" href="#film" data-film><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6v14.8c0 .9 1 1.5 1.8 1l12-7.4c.8-.5.8-1.5 0-2l-12-7.4C8 3.1 7 3.700 7 4.600z"/></svg><span data-t="heroPlay">Bekijk de trailer</span></a><span class="soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.500 12.700c0-2.300 1.900-3.400 2-3.500-1.100-1.600-2.800-1.800-3.400-1.800-1.400-.1-2.800.9-3.500.9s-1.800-.8-3-.8C7 7.500 5.600 8.400 4.800 9.700c-1.700 2.900-.4 7.200 1.200 9.500.8 1.100 1.800 2.400 3 2.400 1.200 0 1.700-.8 3.100-.8s1.900.8 3.100.8c1.300 0 2.100-1.200 2.900-2.300.9-1.300 1.300-2.600 1.300-2.700-.1 0-2.900-1.100-2.900-3.900zM14.200 5.700c.6-.8 1.100-1.900 1-3-1 0-2.200.7-2.800 1.500-.6.700-1.200 1.800-1 2.900 1 .1 2.100-.6 2.800-1.400z"/></svg><span data-t="soon">Binnenkort in de App Store</span></span></div>
   </div>
 </section>
@@ -58,24 +62,98 @@ if(p.has("capture"))document.documentElement.classList.add("capture")})();
       <use href="#glint" x="377" y="-30"/><use href="#glint" x="277" y="381"/><use href="#glint" x="1270" y="280"/><use href="#glint" x="1189" y="-50"/>
     </g>
   </svg>
-  <div class="wrap menu-layout">
+  <div class="wrap gallery menu-layout">
     <h2 id="menu-title" data-t="menuTitle">Wat spelen we eerst?</h2>
-    <p data-t="menuText">Een verhaal, een puzzel of een liedje? Je kind kiest zelf op het startscherm. Zie je de kleine raket al?</p>
-    <a class="btn red" id="menu-open" href="assets/shots/solar-nl.webp">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg>
-      <span data-t="menuOpen">Bekijk van dichtbij</span>
-    </a>
-    <img id="menu-shot" width="2360" height="1640" loading="lazy" decoding="async" alt="Het startscherm van Summi School met de vakken en spelletjes tussen de zon en de acht planeten."
-         src="assets/shots/solar-nl-small.webp" srcset="assets/shots/solar-nl-small.webp 1180w, assets/shots/solar-nl.webp 2360w"
-         sizes="(max-width: 860px) 96vw, (max-width: 1220px) 62vw, 760px">
+    <div class="tabs" role="tablist" aria-labelledby="menu-title"><button type="button" role="tab" id="play" aria-controls="panel-play" aria-selected="true" tabindex="0" data-t="screens.play.label">Speelmenu</button><button type="button" role="tab" id="schoolboard" aria-controls="panel-schoolboard" aria-selected="false" tabindex="-1" data-t="screens.schoolboard.label">Schoolbord</button></div>
+    <div class="screen-page active" id="panel-play" role="tabpanel" aria-labelledby="play">
+      <div class="caption">
+        <p data-t="screens.play.p">Een luisterverhaal, een puzzel of een liedje? In het Speelmenu kiest je kind zelf, de ene keer tussen de planeten en de andere keer diep in zee. Tik op het Schoolbord om per vak te oefenen.</p>
+      </div>
+      <a class="shot" href="assets/shots/solar-nl.webp" data-shot="solar">
+        <img src="assets/shots/solar-nl-small.webp" srcset="assets/shots/solar-nl-small.webp 1180w, assets/shots/solar-nl.webp 2360w" sizes="(max-width:860px) 96vw, (max-width:1240px) 60vw, 736px" width="2360" height="1640" alt="Het Speelmenu met leerreizen en spelletjes tussen de zon en acht planeten. Linksboven staat het Schoolbord." data-alt="screens.play.alt" loading="lazy" decoding="async">
+        <span class="closer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M16 16l5.5 5.5M7 10h6m-3-3v6"/></svg><span data-t="menuOpen">Bekijk van dichtbij</span></span>
+      </a>
+    </div>
+    <div class="screen-page" id="panel-schoolboard" role="tabpanel" aria-labelledby="schoolboard">
+      <div class="caption">
+        <p data-t="screens.schoolboard.p">Kies een vak en dan een onderwerp, zoals ‘Zwaar en licht’. Onder ‘Mijn lessen’ staan de oefeningen die je thuis of in de klas hebt klaargezet.</p>
+      </div>
+      <a class="shot" href="assets/shots/board-nl.webp" data-shot="board">
+        <img src="assets/shots/board-nl-small.webp" srcset="assets/shots/board-nl-small.webp 1180w, assets/shots/board-nl.webp 2360w" sizes="(max-width:860px) 96vw, (max-width:1240px) 60vw, 736px" width="2360" height="1640" alt="Schoolbord met krijttekeningen van de vakken, drie klaargezette lessen en het voorstel ‘Zwaar en licht’." data-alt="screens.schoolboard.alt" loading="lazy" decoding="async">
+        <span class="closer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M16 16l5.5 5.5M7 10h6m-3-3v6"/></svg><span data-t="menuOpen">Bekijk van dichtbij</span></span>
+      </a>
+    </div>
+    <a class="menu-next" href="#parents"><span data-t="menuNext">Bekijk het rapport en de lesplanner</span> <b aria-hidden="true">↓</b></a>
   </div>
-  <dialog id="menu-view" aria-labelledby="menu-title">
-    <form method="dialog">
-      <button type="button" id="menu-zoom" data-t="menuZoom">Inzoomen</button>
-      <button autofocus><span data-t="menuClose">Sluiten</span> <b aria-hidden="true">×</b></button>
-    </form>
-    <div class="menu-pan" tabindex="0"><img alt="" width="2360" height="1640"></div>
-  </dialog>
+</section>
+
+<section class="desk" id="parents" aria-labelledby="desk-title">
+  <svg class="edge" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="k101" width="9" height="20" patternUnits="userSpaceOnUse"><rect width="9" height="20" fill="#c99a62"/><rect x="4.500" width="3" height="20" fill="#a97a48"/></pattern></defs><path d="M0 34.0 C80.0 34.0 80.0 45.4 160.0 45.4 C240.0 45.4 240.0 46.6 320.0 46.6 C400.0 46.6 400.0 46.9 480.0 46.9 C560.0 46.9 560.0 66.4 640.0 66.4 C720.0 66.4 720.0 38.6 800.0 38.6 C880.0 38.6 880.0 64.1 960.0 64.1 C1040.0 64.1 1040.0 56.6 1120.0 56.6 C1200.0 56.6 1200.0 58.4 1280.0 58.4 C1360.0 58.4 1360.0 50.2 1440.0 50.2 V101 H0Z" transform="translate(0 -11)" fill="url(#k101)"/><path d="M0 34.0 C80.0 34.0 80.0 45.4 160.0 45.4 C240.0 45.4 240.0 46.6 320.0 46.6 C400.0 46.6 400.0 46.9 480.0 46.9 C560.0 46.9 560.0 66.4 640.0 66.4 C720.0 66.4 720.0 38.6 800.0 38.6 C880.0 38.6 880.0 64.1 960.0 64.1 C1040.0 64.1 1040.0 56.6 1120.0 56.6 C1200.0 56.6 1200.0 58.4 1280.0 58.4 C1360.0 58.4 1360.0 50.2 1440.0 50.2 V101 H0Z" fill="#fff6e6"/></svg>
+  <div class="wrap gallery">
+    <div class="desk-title">
+      <img src="assets/stickers/krijtje.webp" alt="" loading="lazy" width="95" height="110">
+      <h2 id="desk-title" data-t="deskTitle">Ouders &amp; leerkrachten</h2>
+      <img src="assets/stickers/potlood.webp" alt="" loading="lazy" width="95" height="110">
+    </div>
+    <p class="lead" data-t="deskIntro">Volg per kind wat al lukt en zet een volgende les klaar. Houd in de app het tandwiel twee seconden vast en typ het getal dat je in woorden ziet.</p>
+    <div class="tabs" role="tablist" aria-labelledby="desk-title"><button type="button" role="tab" id="overview" aria-controls="panel-overview" aria-selected="true" tabindex="0" data-t="screens.overview.label">Overzicht</button><button type="button" role="tab" id="report" aria-controls="panel-report" aria-selected="false" tabindex="-1" data-t="screens.report.label">Weekrapport</button><button type="button" role="tab" id="exercise" aria-controls="panel-exercise" aria-selected="false" tabindex="-1" data-t="screens.exercise.label">Per oefening</button><button type="button" role="tab" id="planner" aria-controls="panel-planner" aria-selected="false" tabindex="-1" data-t="screens.planner.label">Lesplanner</button><button type="button" role="tab" id="lessons" aria-controls="panel-lessons" aria-selected="false" tabindex="-1" data-t="screens.lessons.label">Mijn lessen</button></div>
+    <div class="screen-page active" id="panel-overview" role="tabpanel" aria-labelledby="overview">
+      <div class="caption">
+        <h3 data-t="screens.overview.h">Hoe ging het deze week?</h3>
+        <p data-t="screens.overview.p">Kies bovenaan een kind. Je ziet meteen de tijd, het aantal afgeronde oefeningen en welk vak de meeste tijd kreeg. Tik op ‘Bekijk rapport’ voor de details.</p>
+        <p class="tip" data-t="screens.overview.note">De speelwekker, taal, rustige modus en het geluid gelden voor iedereen die dit apparaat gebruikt.</p>
+      </div>
+      <a class="shot" href="assets/shots/overview-nl.webp" data-shot="overview">
+        <img src="assets/shots/overview-nl-small.webp" srcset="assets/shots/overview-nl-small.webp 1180w, assets/shots/overview-nl.webp 2360w" sizes="(max-width:860px) 96vw, (max-width:1240px) 60vw, 736px" width="2360" height="2140" alt="Overzicht van Ouders &amp; leerkrachten met snelle instellingen, Lesplanner, Beloningen en een samenvatting van de week voor één kind." data-alt="screens.overview.alt" loading="lazy" decoding="async">
+        <span class="closer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M16 16l5.5 5.5M7 10h6m-3-3v6"/></svg><span data-t="menuOpen">Bekijk van dichtbij</span></span>
+      </a>
+    </div>
+    <div class="screen-page" id="panel-report" role="tabpanel" aria-labelledby="report">
+      <div class="caption">
+        <h3 data-t="screens.report.h">Wat lukte in één keer?</h3>
+        <p data-t="screens.report.p">Je ziet voor elke dag hoe lang je kind oefende en hoe lang het vrij speelde. Per vak zie je de tijd, het aantal afgeronde oefeningen en hoe vaak het eerste antwoord zonder hulp goed was.</p>
+        <p class="tip" data-t="screens.report.note">In deze voorbeeldweek oefende een kind 89 minuten en speelde het 41 minuten vrij. Bij 76 van de 102 vragen lukte het in één keer.</p>
+      </div>
+      <a class="shot" href="assets/shots/week-nl.webp" data-shot="week">
+        <img src="assets/shots/week-nl-small.webp" srcset="assets/shots/week-nl-small.webp 1180w, assets/shots/week-nl.webp 2360w" sizes="(max-width:860px) 96vw, (max-width:1240px) 60vw, 736px" width="2360" height="2140" alt="Voorbeeldrapport met 89 minuten leren en 41 minuten spelen. Bij 76 van de 102 vragen was het eerste antwoord goed zonder hulp." data-alt="screens.report.alt" loading="lazy" decoding="async">
+        <span class="closer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M16 16l5.5 5.5M7 10h6m-3-3v6"/></svg><span data-t="menuOpen">Bekijk van dichtbij</span></span>
+      </a>
+    </div>
+    <div class="screen-page" id="panel-exercise" role="tabpanel" aria-labelledby="exercise">
+      <div class="caption">
+        <h3 data-t="screens.exercise.h">Kijk mee met Rekenen</h3>
+        <p data-t="screens.exercise.p">Tik op een vak en open een oefening. Bij ‘Groot en klein’ lukten hier drie van de vier vragen in één keer. Je ziet ook hoe vaak er hulp was en hoe het de vorige keer ging.</p>
+        <p class="tip" data-t="screens.exercise.note">Met ‘Meer hiervan in de lesplanner’ vind je meteen oefeningen voor hetzelfde leerdoel.</p>
+      </div>
+      <a class="shot" href="assets/shots/detail-nl.webp" data-shot="detail">
+        <img src="assets/shots/detail-nl-small.webp" srcset="assets/shots/detail-nl-small.webp 1180w, assets/shots/detail-nl.webp 2360w" sizes="(max-width:860px) 96vw, (max-width:1240px) 60vw, 736px" width="2360" height="2048" alt="Rekenrapport met de antwoorden per dag en de uitgeklapte oefening ‘Groot en klein’, met een link naar de lesplanner." data-alt="screens.exercise.alt" loading="lazy" decoding="async">
+        <span class="closer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M16 16l5.5 5.5M7 10h6m-3-3v6"/></svg><span data-t="menuOpen">Bekijk van dichtbij</span></span>
+      </a>
+    </div>
+    <div class="screen-page" id="panel-planner" role="tabpanel" aria-labelledby="planner">
+      <div class="caption">
+        <h3 data-t="screens.planner.h">Zet een les klaar</h3>
+        <p data-t="screens.planner.p">Zoek op leerdoel, vak of leeftijd. Typ bijvoorbeeld ‘wegen’. Twee lessen staan al klaar. Met ‘Les klaarzetten’ voeg je ook ‘Dieren op de wip’ toe.</p>
+        <p class="tip" data-t="screens.planner.note">Je kunt ook alleen een onderwerp voorstellen. Dan kiest Summi er een oefening bij.</p>
+      </div>
+      <a class="shot" href="assets/shots/planner-nl.webp" data-shot="planner">
+        <img src="assets/shots/planner-nl-small.webp" srcset="assets/shots/planner-nl-small.webp 1180w, assets/shots/planner-nl.webp 2360w" sizes="(max-width:860px) 96vw, (max-width:1240px) 60vw, 736px" width="2360" height="1640" alt="De Lesplanner toont drie oefeningen over zwaar en licht. ‘Speelgoed wegen’ en ‘Twee emmers’ staan al klaar." data-alt="screens.planner.alt" loading="lazy" decoding="async">
+        <span class="closer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M16 16l5.5 5.5M7 10h6m-3-3v6"/></svg><span data-t="menuOpen">Bekijk van dichtbij</span></span>
+      </a>
+    </div>
+    <div class="screen-page" id="panel-lessons" role="tabpanel" aria-labelledby="lessons">
+      <div class="caption">
+        <h3 data-t="screens.lessons.h">Dit ziet je kind</h3>
+        <p data-t="screens.lessons.p">Op het Schoolbord staan nu drie oefeningen bij ‘Mijn lessen’. De pijl wijst de eerste aan. Liever eerst de dieren op de wip? Dat kan ook.</p>
+        <p class="tip" data-t="screens.lessons.note">Wil je iets herhalen? Zet de les opnieuw klaar. Het eerdere resultaat blijft bewaard.</p>
+      </div>
+      <a class="shot" href="assets/shots/lessons-nl.webp" data-shot="lessons">
+        <img src="assets/shots/lessons-nl-small.webp" srcset="assets/shots/lessons-nl-small.webp 1180w, assets/shots/lessons-nl.webp 2360w" sizes="(max-width:860px) 96vw, (max-width:1240px) 60vw, 736px" width="2360" height="1640" alt="Mijn lessen op het Schoolbord met een speelgoedauto, twee emmers en dieren op een wip." data-alt="screens.lessons.alt" loading="lazy" decoding="async">
+        <span class="closer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M16 16l5.5 5.5M7 10h6m-3-3v6"/></svg><span data-t="menuOpen">Bekijk van dichtbij</span></span>
+      </a>
+    </div>
+    <a class="link" href="#family"><span data-t="familyNext">Bekijk de profielen en weekdoelen</span> <b aria-hidden="true">↓</b></a>
+  </div>
 </section>
 
 <section class="try" id="try">
@@ -113,25 +191,27 @@ if(p.has("capture"))document.documentElement.classList.add("capture")})();
   <svg class="edge" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="k37" width="9" height="20" patternUnits="userSpaceOnUse"><rect width="9" height="20" fill="#c99a62"/><rect x="4.500" width="3" height="20" fill="#a97a48"/></pattern></defs><path d="M0 34.0 C80.0 34.0 80.0 68.7 160.0 68.7 C240.0 68.7 240.0 72.3 320.0 72.3 C400.0 72.3 400.0 72.8 480.0 72.8 C560.0 72.8 560.0 62.5 640.0 62.5 C720.0 62.5 720.0 38.1 800.0 38.1 C880.0 38.1 880.0 63.6 960.0 63.6 C1040.0 63.6 1040.0 38.7 1120.0 38.7 C1200.0 38.7 1200.0 39.4 1280.0 39.4 C1360.0 39.4 1360.0 57.3 1440.0 57.3 V101 H0Z" transform="translate(0 -11)" fill="url(#k37)"/><path d="M0 34.0 C80.0 34.0 80.0 68.7 160.0 68.7 C240.0 68.7 240.0 72.3 320.0 72.3 C400.0 72.3 400.0 72.8 480.0 72.8 C560.0 72.8 560.0 62.5 640.0 62.5 C720.0 62.5 720.0 38.1 800.0 38.1 C880.0 38.1 880.0 63.6 960.0 63.6 C1040.0 63.6 1040.0 38.7 1120.0 38.7 C1200.0 38.7 1200.0 39.4 1280.0 39.4 C1360.0 39.4 1360.0 57.3 1440.0 57.3 V101 H0Z" fill="#ffd873"/></svg>
   <div class="wrap">
     <article class="panel read"><header><h2 data-t="readTitle">Lezen</h2><p data-t="readText">Van één klank naar een heel verhaaltje.</p></header><div class="trio"><figure><div class="card-film "><video data-loop="read1" muted loop playsinline preload="none"></video></div><figcaption data-t="read.0.1">De k van kat</figcaption></figure><figure><div class="card-film "><video data-loop="read2" muted loop playsinline preload="none"></video></div><figcaption data-t="read.1.1">kro + ko + dil</figcaption></figure><figure><div class="card-film "><video data-loop="read3" muted loop playsinline preload="none"></video></div><figcaption data-t="read.2.1">Een verhaaltje</figcaption></figure></div></article>
-    <article class="panel math"><header><h2 data-t="mathTitle">Rekenen</h2><p data-t="mathText">Eerst tellen met kuikens, dan sommen tot twintig.</p></header><div class="trio"><figure><div class="card-film "><video data-loop="math1" muted loop playsinline preload="none"></video></div><figcaption data-t="math.0.1">Tel tot drie</figcaption></figure><figure><div class="card-film "><video data-loop="math2" muted loop playsinline preload="none"></video></div><figcaption data-t="math.1.1">3 + 4</figcaption></figure><figure><div class="card-film "><video data-loop="math3" muted loop playsinline preload="none"></video></div><figcaption data-t="math.2.1">12 + 4</figcaption></figure></div></article>
+    <article class="panel math"><header><h2 data-t="mathTitle">Rekenen</h2><p data-t="mathText">Kuikens tellen, wegen en meten, en dan sommen tot twintig.</p></header><div class="trio"><figure><div class="card-film "><video data-loop="math1" muted loop playsinline preload="none"></video></div><figcaption data-t="math.0.1">Tel tot drie</figcaption></figure><figure><div class="card-film "><video data-loop="math2" muted loop playsinline preload="none"></video></div><figcaption data-t="math.1.1">3 + 4</figcaption></figure><figure><div class="card-film "><video data-loop="math3" muted loop playsinline preload="none"></video></div><figcaption data-t="math.2.1">12 + 4</figcaption></figure></div></article>
   </div>
 </section>
 
 <section class="more" id="more">
   <svg class="edge" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="k41" width="9" height="20" patternUnits="userSpaceOnUse"><rect width="9" height="20" fill="#c99a62"/><rect x="4.500" width="3" height="20" fill="#a97a48"/></pattern></defs><path d="M0 34.0 C80.0 34.0 80.0 49.7 160.0 49.7 C240.0 49.7 240.0 73.2 320.0 73.2 C400.0 73.2 400.0 66.2 480.0 66.2 C560.0 66.2 560.0 67.7 640.0 67.7 C720.0 67.7 720.0 73.1 800.0 73.1 C880.0 73.1 880.0 71.2 960.0 71.2 C1040.0 71.2 1040.0 67.3 1120.0 67.3 C1200.0 67.3 1200.0 68.0 1280.0 68.0 C1360.0 68.0 1360.0 46.9 1440.0 46.9 V101 H0Z" transform="translate(0 -11)" fill="url(#k41)"/><path d="M0 34.0 C80.0 34.0 80.0 49.7 160.0 49.7 C240.0 49.7 240.0 73.2 320.0 73.2 C400.0 73.2 400.0 66.2 480.0 66.2 C560.0 66.2 560.0 67.7 640.0 67.7 C720.0 67.7 720.0 73.1 800.0 73.1 C880.0 73.1 880.0 71.2 960.0 71.2 C1040.0 71.2 1040.0 67.3 1120.0 67.3 C1200.0 67.3 1200.0 68.0 1280.0 68.0 C1360.0 68.0 1360.0 46.9 1440.0 46.9 V101 H0Z" fill="#cfeaf7"/></svg>
   <div class="wrap">
-    <h2 data-t="moreTitle">Nog meer leerreizen</h2><p class="lead" data-t="moreText">Summi School heeft twaalf leerreizen met meer dan 1.500 levels. Je kind kiest zelf waar het vandaag heen gaat.</p>
-    <div class="grid"><article class="tile big"><div class="card-film "><video data-loop="discover" muted loop playsinline preload="none"></video></div><h3 data-t="discoverT">Ontdekken</h3><p data-t="discoverP">Met een luchtballon boven Canada, door Nederland, langs de planeten. En overal is iets te doen.</p></article>
+    <h2 data-t="moreTitle">Waar ga je vandaag naartoe?</h2><p class="lead" data-t="moreText">Schrijven, lezen en rekenen zijn nog maar het begin. Er zijn twaalf leerreizen met samen meer dan 1.500 levels.</p>
+    <div class="grid"><article class="tile big"><div class="card-film "><video data-loop="discover" muted loop playsinline preload="none"></video></div><h3 data-t="discoverT">Ontdekken</h3><p data-t="discoverP">Vlieg over Canada, kijk rond in Australië of doe proefjes met licht en water. In Verkeer leren oefen je in 42 lessen waar je stopt, kijkt en oversteekt.</p></article>
 <article class="tile "><div class="card-film "><video data-loop="piano" muted loop playsinline preload="none"></video></div><h3 data-t="pianoT">Muziek</h3><p data-t="pianoP">Ritme, instrumenten en een piano met echt opgenomen tonen.</p></article>
-<article class="tile "><div class="card-film "><video data-loop="puzzles" muted loop playsinline preload="none"></video></div><h3 data-t="puzzlesT">Breinbrekers</h3><p data-t="puzzlesP">Van twee dezelfde vinden tot slimme puzzels.</p></article>
-<article class="tile side"><div class="card-film "><video data-loop="detective" muted loop playsinline preload="none"></video></div><h3 data-t="detectiveT">Speurneuzen</h3><p data-t="detectiveP">Een detectivefilm in zwart-wit. Alleen de sporen hebben kleur.</p></article>
+<article class="tile "><div class="card-film "><video data-loop="puzzles" muted loop playsinline preload="none"></video></div><h3 data-t="puzzlesT">Breinbrekers</h3><p data-t="puzzlesP">Maak een patroon af, spiegel een figuur of pas alles in de rugzak.</p></article>
+<article class="tile side wide"><div class="card-film "><video data-loop="stories" muted loop playsinline preload="none"></video></div><h3 data-t="storiesT">Verhalen</h3><p data-t="storiesP">Naast welke boot kwam de walvis boven? Luister naar een van de tien verhalen en wijs het antwoord aan. Heb je iets gemist? Dan hoor je dat stukje opnieuw.</p></article>
+<article class="tile "><div class="card-film "><video data-loop="detective" muted loop playsinline preload="none"></video></div><h3 data-t="detectiveT">Speurneuzen</h3><p data-t="detectiveP">Volg de gekleurde sporen. Los samen met Boris acht zaken op en geef de stad haar kleur terug.</p></article>
 <article class="tile "><div class="card-film "><video data-loop="together" muted loop playsinline preload="none"></video></div><h3 data-t="togetherT">Samen</h3><p data-t="togetherP">De toren valt om. Wat voelt ze, en wat helpt?</p></article>
 <article class="tile "><div class="card-film "><video data-loop="body" muted loop playsinline preload="none"></video></div><h3 data-t="bodyT">Mijn Lijf</h3><p data-t="bodyP">Tanden poetsen, handen wassen, en kijken wat er in je buik gebeurt.</p></article>
-<article class="tile "><div class="card-film "><video data-loop="lamp" muted loop playsinline preload="none"></video></div><h3 data-t="lampT">Techniek en programmeren</h3><p data-t="lampP">Maak de draad vast, en de lamp gaat aan. Vanaf 5 jaar.</p></article>
-<article class="tile "><div class="card-film "><video data-loop="languages" muted loop playsinline preload="none"></video></div><h3 data-t="languagesT">Talen</h3><p data-t="languagesP">De eerste woordjes Engels, met luisteren en aanwijzen. Vanaf 4 jaar.</p></article></div>
-    <h3 class="sub" data-t="playTitle">En vaak wordt er gewoon gespeeld</h3><p class="lead" data-t="playText">Zonder klok, zonder punten. Fout doen kan niet.</p>
+<article class="tile "><div class="card-film "><video data-loop="lamp" muted loop playsinline preload="none"></video></div><h3 data-t="lampT">Techniek en programmeren</h3><p data-t="lampP">Programmeer een robot met plaatjes, maak een stroomkring en repareer machines. Vanaf 5 jaar.</p></article>
+<article class="tile side"><div class="card-film "><video data-loop="languages" muted loop playsinline preload="none"></video></div><h3 data-t="languagesT">Talen</h3><p data-t="languagesP">Engels leren in 250 korte lessen. Luister, wijs aan en praat terug. Met Kleine stapjes kan je kind al vanaf 3 jaar meedoen.</p></article>
+<article class="tile full"><div class="card-film "><video data-loop="vocabulary" muted loop playsinline preload="none"></video></div><h3 data-t="vocabularyT">Woordenschat</h3><p data-t="vocabularyP">Vier ballonreizen met 960 Nederlandse woorden. Zoek ze op de platen, verzamel ze in je woordenboek en oefen lastige woorden later nog eens. Vanaf 5 jaar.</p></article></div>
+    <h3 class="sub" data-t="playTitle">En vaak wordt er gewoon gespeeld</h3><p class="lead" data-t="playText">Graaf fossielen op, bezorg de Sterrenpost of speel op je eigen tempo in de bakkerij.</p>
   </div>
-  <div class="strip" tabindex="0"><figure><div class="card-film "><video data-loop="bakery" muted loop playsinline preload="none"></video></div><figcaption data-t="bakeryT">Bak een taart</figcaption></figure><figure><div class="card-film "><video data-loop="vet" muted loop playsinline preload="none"></video></div><figcaption data-t="vetT">Help de dierendokter</figcaption></figure><figure><div class="card-film "><video data-loop="cafe" muted loop playsinline preload="none"></video></div><figcaption data-t="cafeT">Maak een smoothie</figcaption></figure><figure><div class="card-film "><video data-loop="dentist" muted loop playsinline preload="none"></video></div><figcaption data-t="dentistT">Poets alle tanden</figcaption></figure><figure><div class="card-film "><video data-loop="color" muted loop playsinline preload="none"></video></div><figcaption data-t="colorT">Kleur een draak</figcaption></figure><figure><div class="card-film "><video data-loop="rainbow" muted loop playsinline preload="none"></video></div><figcaption data-t="rainbowT">Maak een regenboog</figcaption></figure></div>
+  <div class="strip" tabindex="0"><figure><div class="card-film "><video data-loop="fossil" muted loop playsinline preload="none"></video></div><figcaption data-t="fossilT">Graaf een fossiel op</figcaption></figure><figure><div class="card-film "><video data-loop="post" muted loop playsinline preload="none"></video></div><figcaption data-t="postT">Bezorg de Sterrenpost</figcaption></figure><figure><div class="card-film "><video data-loop="bakery" muted loop playsinline preload="none"></video></div><figcaption data-t="bakeryT">Bak een taart</figcaption></figure><figure><div class="card-film "><video data-loop="vet" muted loop playsinline preload="none"></video></div><figcaption data-t="vetT">Help de dierendokter</figcaption></figure><figure><div class="card-film "><video data-loop="cafe" muted loop playsinline preload="none"></video></div><figcaption data-t="cafeT">Maak een smoothie</figcaption></figure><figure><div class="card-film "><video data-loop="dentist" muted loop playsinline preload="none"></video></div><figcaption data-t="dentistT">Poets alle tanden</figcaption></figure><figure><div class="card-film "><video data-loop="color" muted loop playsinline preload="none"></video></div><figcaption data-t="colorT">Kleur een draak</figcaption></figure><figure><div class="card-film "><video data-loop="rainbow" muted loop playsinline preload="none"></video></div><figcaption data-t="rainbowT">Maak een regenboog</figcaption></figure></div>
 </section>
 
 <section class="calm-sec" id="calm">
@@ -153,14 +233,49 @@ if(p.has("capture"))document.documentElement.classList.add("capture")})();
 
 <section class="free">
   <svg class="edge" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="k71" width="9" height="20" patternUnits="userSpaceOnUse"><rect width="9" height="20" fill="#c99a62"/><rect x="4.500" width="3" height="20" fill="#a97a48"/></pattern></defs><path d="M0 34.0 C80.0 34.0 80.0 47.6 160.0 47.6 C240.0 47.6 240.0 59.9 320.0 59.9 C400.0 59.9 400.0 56.6 480.0 56.6 C560.0 56.6 560.0 67.1 640.0 67.1 C720.0 67.1 720.0 55.8 800.0 55.8 C880.0 55.8 880.0 47.6 960.0 47.6 C1040.0 47.6 1040.0 42.0 1120.0 42.0 C1200.0 42.0 1200.0 43.2 1280.0 43.2 C1360.0 43.2 1360.0 48.5 1440.0 48.5 V101 H0Z" transform="translate(0 -11)" fill="url(#k71)"/><path d="M0 34.0 C80.0 34.0 80.0 47.6 160.0 47.6 C240.0 47.6 240.0 59.9 320.0 59.9 C400.0 59.9 400.0 56.6 480.0 56.6 C560.0 56.6 560.0 67.1 640.0 67.1 C720.0 67.1 720.0 55.8 800.0 55.8 C880.0 55.8 880.0 47.6 960.0 47.6 C1040.0 47.6 1040.0 42.0 1120.0 42.0 C1200.0 42.0 1200.0 43.2 1280.0 43.2 C1360.0 43.2 1360.0 48.5 1440.0 48.5 V101 H0Z" fill="#e8443a"/></svg>
-  <div class="wrap"><h2 class="huge" data-t="freeTitle">Leren hoort gratis te zijn. Dus dat is het.</h2><p class="lead" data-t="freeText">Alle twaalf leerreizen en alle levels, voor ieder kind.</p><ul class="zeros"><li><b>0</b><span data-t="zeros.0">reclames</span></li><li><b>0</b><span data-t="zeros.1">aankopen</span></li><li><b>0</b><span data-t="zeros.2">accounts</span></li><li><b>0</b><span data-t="zeros.3">gegevens verzameld</span></li></ul></div>
+  <div class="wrap"><h2 class="huge" data-t="freeTitle">Leren hoort gratis te zijn. Dus dat is het.</h2><p class="lead" data-t="freeText">Alle twaalf leerreizen, de lesplanner en het rapport zijn gratis.</p><ul class="zeros"><li><b>0</b><span data-t="zeros.0">reclames</span></li><li><b>0</b><span data-t="zeros.1">aankopen</span></li><li><b>0</b><span data-t="zeros.2">accounts</span></li><li><b>0</b><span data-t="zeros.3">gegevens verzameld</span></li></ul></div>
 </section>
 
-<section class="parents" id="parents">
+<section class="parents" id="family" aria-labelledby="family-title">
   <svg class="edge" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="k83" width="9" height="20" patternUnits="userSpaceOnUse"><rect width="9" height="20" fill="#c99a62"/><rect x="4.500" width="3" height="20" fill="#a97a48"/></pattern></defs><path d="M0 34.0 C80.0 34.0 80.0 70.7 160.0 70.7 C240.0 70.7 240.0 62.6 320.0 62.6 C400.0 62.6 400.0 36.7 480.0 36.7 C560.0 36.7 560.0 42.8 640.0 42.8 C720.0 42.8 720.0 40.9 800.0 40.9 C880.0 40.9 880.0 70.2 960.0 70.2 C1040.0 70.2 1040.0 47.8 1120.0 47.8 C1200.0 47.8 1200.0 49.3 1280.0 49.3 C1360.0 49.3 1360.0 57.2 1440.0 57.2 V101 H0Z" transform="translate(0 -11)" fill="url(#k83)"/><path d="M0 34.0 C80.0 34.0 80.0 70.7 160.0 70.7 C240.0 70.7 240.0 62.6 320.0 62.6 C400.0 62.6 400.0 36.7 480.0 36.7 C560.0 36.7 560.0 42.8 640.0 42.8 C720.0 42.8 720.0 40.9 800.0 40.9 C880.0 40.9 880.0 70.2 960.0 70.2 C1040.0 70.2 1040.0 47.8 1120.0 47.8 C1200.0 47.8 1200.0 49.3 1280.0 49.3 C1360.0 49.3 1360.0 57.2 1440.0 57.2 V101 H0Z" fill="#e4f3d3"/></svg>
-  <div class="wrap"><h2 data-t="parentsTitle">Fijn voor kinderen. En voor jou.</h2><div class="cards4"><article class="note"><img src="assets/stickers/klok.webp" alt="" loading="lazy"><h3 data-t="parents.0.1">Een speelwekker</h3><p data-t="parents.0.2">Kies 15, 30 of 45 minuten. De stem waarschuwt op tijd, en je kind mag het level altijd afmaken.</p></article><article class="note"><img src="assets/stickers/vliegtuig.webp" alt="" loading="lazy"><h3 data-t="parents.1.1">Ook zonder wifi</h3><p data-t="parents.1.2">Eén keer downloaden, en alles staat op jullie apparaat. In het vliegtuig, op de camping, op de achterbank.</p></article><article class="note"><img src="assets/stickers/boek.webp" alt="" loading="lazy"><h3 data-t="parents.2.1">Drie talen</h3><p data-t="parents.2.2">Nederlands, Engels en Spaans. Je wisselt in het ouderpaneel, en de stem wisselt mee.</p></article><article class="note"><img src="assets/stickers/kist.webp" alt="" loading="lazy"><h3 data-t="parents.3.1">Alles blijft bij jullie</h3><p data-t="parents.3.2">Tekeningen, sterren en namen blijven op jullie eigen apparaat. Wij zien er niets van.</p></article></div>
+  <div class="wrap">
+    <div class="gallery family-layout">
+      <h2 id="family-title" data-t="familyTitle">Een eigen plek voor ieder kind</h2>
+      <div class="tabs" role="tablist" aria-labelledby="family-title"><button type="button" role="tab" id="children" aria-controls="panel-children" aria-selected="true" tabindex="0" data-t="screens.children.label">Wie speelt er?</button><button type="button" role="tab" id="profiles" aria-controls="panel-profiles" aria-selected="false" tabindex="-1" data-t="screens.profiles.label">Startmenu</button><button type="button" role="tab" id="goal" aria-controls="panel-goal" aria-selected="false" tabindex="-1" data-t="screens.goal.label">Weekdoel</button></div>
+    <div class="screen-page active" id="panel-children" role="tabpanel" aria-labelledby="children">
+      <div class="caption">
+        <h3 data-t="screens.children.h">Eén apparaat, tot vier kinderen</h3>
+        <p data-t="screens.children.p">Je kind tikt op een eigen plaatje en gaat verder met de eigen lessen, sterren en tekeningen. Ook het rapport en het weekdoel horen bij dat kind.</p>
+      </div>
+      <a class="shot" href="assets/shots/children-nl.webp" data-shot="children">
+        <img src="assets/shots/children-nl-small.webp" srcset="assets/shots/children-nl-small.webp 1180w, assets/shots/children-nl.webp 2360w" sizes="(max-width:860px) 96vw, (max-width:1240px) 60vw, 736px" width="2360" height="1640" alt="Vier dieren onder een regenboog. Ieder kind kiest het eigen plaatje. De gouden ring laat zien hoe ver het weekdoel is." data-alt="screens.children.alt" loading="lazy" decoding="async">
+        <span class="closer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M16 16l5.5 5.5M7 10h6m-3-3v6"/></svg><span data-t="menuOpen">Bekijk van dichtbij</span></span>
+      </a>
+    </div>
+    <div class="screen-page" id="panel-profiles" role="tabpanel" aria-labelledby="profiles">
+      <div class="caption">
+        <h3 data-t="screens.profiles.h">Ieder een eigen start</h3>
+        <p data-t="screens.profiles.p">Kies bij ‘Kinderen’ voor elk kind het Speelmenu of het Schoolbord als startscherm. Kies een van de 50 plaatjes of gebruik een eigen foto. Een naam is niet nodig.</p>
+      </div>
+      <a class="shot" href="assets/shots/profiles-nl.webp" data-shot="profiles">
+        <img src="assets/shots/profiles-nl-small.webp" srcset="assets/shots/profiles-nl-small.webp 1180w, assets/shots/profiles-nl.webp 2360w" sizes="(max-width:860px) 96vw, (max-width:1240px) 60vw, 736px" width="2360" height="1640" alt="Bij Kinderen kun je voor de vos en het konijn apart het startmenu kiezen en oefeningen zoeken." data-alt="screens.profiles.alt" loading="lazy" decoding="async">
+        <span class="closer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M16 16l5.5 5.5M7 10h6m-3-3v6"/></svg><span data-t="menuOpen">Bekijk van dichtbij</span></span>
+      </a>
+    </div>
+    <div class="screen-page" id="panel-goal" role="tabpanel" aria-labelledby="goal">
+      <div class="caption">
+        <h3 data-t="screens.goal.h">Wat spreken we af?</h3>
+        <p data-t="screens.goal.p">Kies een aantal oefeningen of minuten voor de week, bijvoorbeeld tien rekenoefeningen. De gouden ring rond het plaatje loopt vol. Als je wilt, bedenk je samen een beloning.</p>
+      </div>
+      <a class="shot" href="assets/shots/goal-nl.webp" data-shot="goal">
+        <img src="assets/shots/goal-nl-small.webp" srcset="assets/shots/goal-nl-small.webp 1180w, assets/shots/goal-nl.webp 2360w" sizes="(max-width:860px) 96vw, (max-width:1240px) 60vw, 736px" width="2360" height="1640" alt="Bij Beloningen kies je een weekdoel in oefeningen of minuten voor alle vakken samen of voor één tot drie vakken." data-alt="screens.goal.alt" loading="lazy" decoding="async">
+        <span class="closer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M16 16l5.5 5.5M7 10h6m-3-3v6"/></svg><span data-t="menuOpen">Bekijk van dichtbij</span></span>
+      </a>
+    </div>
+    </div>
+    <h3 class="sub" data-t="parentsTitle">Fijn voor thuis en in de klas</h3><div class="cards4"><article class="note"><img src="assets/stickers/klok.webp" alt="" loading="lazy"><h3 data-t="parents.0.1">Een speelwekker</h3><p data-t="parents.0.2">Kies 15, 30 of 45 minuten. De stem waarschuwt op tijd, en je kind mag het level altijd afmaken.</p></article><article class="note"><img src="assets/stickers/vliegtuig.webp" alt="" loading="lazy"><h3 data-t="parents.1.1">Ook zonder wifi</h3><p data-t="parents.1.2">Eén keer downloaden, en alles staat op jullie apparaat. In het vliegtuig, op de camping, op de achterbank.</p></article><article class="note"><img src="assets/stickers/boek.webp" alt="" loading="lazy"><h3 data-t="parents.2.1">Drie talen</h3><p data-t="parents.2.2">Kies Nederlands, Engels of Spaans bij Ouders &amp; leerkrachten. De stem wisselt mee.</p></article><article class="note"><img src="assets/stickers/kist.webp" alt="" loading="lazy"><h3 data-t="parents.3.1">Alles blijft bij jullie</h3><p data-t="parents.3.2">Sterren, tekeningen, klaargezette lessen en rapporten blijven op dit apparaat. Wij zien er niets van.</p></article></div>
     <a class="link" href="privacy.html" data-t="parentsLink">Lees het privacybeleid</a>
-    <h3 class="sub" data-t="faqTitle">Vragen van ouders</h3><div class="faq"><details open><summary data-t="faq.0.0">Voor welke leeftijd is Summi School?</summary><p data-t="faq.0.1">Voor kinderen van 3 tot 6 jaar. Een driejarige begint met lijntjes, tellen tot drie, de puzzels en het kleuren. Een zesjarige schrijft woorden, maakt sommen tot twintig en leest een eerste verhaaltje. Een stem legt alles uit, dus zelf lezen hoeft nog niet.</p></details><details><summary data-t="faq.1.0">Wat leert mijn kind ervan?</summary><p data-t="faq.1.1">Letters schrijven met de goede beweging, tellen en sommen tot twintig, en de eerste woordjes lezen, klank voor klank. En ook logisch denken, ritme en muziek, gevoelens herkennen, goed voor je lijf zorgen, techniek en de wereld om je heen. De lessen zijn nagekeken door mensen uit het onderwijs zelf.</p></details><details><summary data-t="faq.2.0">Wat kost het?</summary><p data-t="faq.2.1">Niets. We willen dat ieder kind ermee kan leren, dus Summi School is gratis: alle twaalf leerreizen en alle levels. Er is geen reclame, er valt niets te kopen en er is geen abonnement.</p></details><details><summary data-t="faq.3.0">Kan ik de speeltijd begrenzen?</summary><p data-t="faq.3.1">Ja. In het ouderpaneel zet je de speelwekker op 15, 30 of 45 minuten. Twee minuten voor het eind zegt de stem het alvast zachtjes, en de wekker breekt nooit middenin een les in. Papa of mama kan er altijd een kwartier bij doen.</p></details><details><summary data-t="faq.4.0">Werkt het zonder internet?</summary><p data-t="faq.4.1">Ja. Na het downloaden staat alles op het apparaat zelf, ook de filmpjes. Vliegtuig, camping, achterbank: het werkt overal.</p></details><details><summary data-t="faq.5.0">Op welke apparaten werkt het?</summary><p data-t="faq.5.1">Op de iPad en de iPhone, met iOS 17 of nieuwer. Op een iPad heeft je kind de meeste ruimte om te schrijven.</p></details></div></div>
+    <h3 class="sub" id="faq" data-t="faqTitle">Vragen van ouders en leerkrachten</h3><div class="faq"><details open><summary data-t="faq.0.0">Voor welke leeftijd is Summi School?</summary><p data-t="faq.0.1">Voor kinderen van 3 tot 6 jaar. Een driejarige begint met lijntjes, tellen tot drie, de puzzels en het kleuren. Een zesjarige schrijft woorden, maakt sommen tot twintig en leest een eerste verhaaltje. Een stem legt alles uit, dus zelf lezen hoeft nog niet.</p></details><details><summary data-t="faq.1.0">Wat leert mijn kind ervan?</summary><p data-t="faq.1.1">Letters schrijven met de goede beweging, tellen en sommen tot twintig, en de eerste woordjes lezen, klank voor klank. En ook logisch denken, ritme en muziek, gevoelens herkennen, goed voor je lijf zorgen, techniek en de wereld om je heen. De lessen zijn nagekeken door mensen uit het onderwijs zelf.</p></details><details><summary data-t="faq.2.0">Hoe zet ik een les klaar?</summary><p data-t="faq.2.1">Houd het tandwiel twee seconden vast en typ het getal dat je in woorden ziet. Kies in de Lesplanner voor welk kind je zoekt. Zoek bijvoorbeeld op ‘wegen’, kies een oefening en tik op ‘Les klaarzetten’. Het kind vindt die op het Schoolbord onder ‘Mijn lessen’.</p></details><details><summary data-t="faq.3.0">Wat betekent ‘In één keer goed’ op het rapport?</summary><p data-t="faq.3.1">Het eerste antwoord klopte zonder een hint die de richting wees. Bij een vak zie je ook hoe vaak er hulp was. Een percentage verschijnt pas vanaf vijf vragen. Vrij spelen, zoals kleuren, telt alleen mee in de speeltijd.</p></details><details><summary data-t="faq.4.0">Kan ik ook eerdere weken bekijken?</summary><p data-t="faq.4.1">Ja. Gebruik de pijlen bij de datum in het rapport. Open een vak om tot acht weken naast elkaar te zien. Bij Rekenen en Schrijven zie je ook wat al goed gaat en wat je kind nog kan oefenen. Daar telt alles mee wat je kind tot nu toe heeft gedaan.</p></details><details><summary data-t="faq.5.0">Kunnen kinderen een iPad delen?</summary><p data-t="faq.5.1">Ja, er is plek voor vier kinderen op één apparaat. Kies bij ‘Kinderen’ voor elk kind een plaatje of een eigen foto en stel het startmenu in. Een naam is niet nodig. Elk kind houdt eigen sterren, tekeningen, lessen en een eigen rapport.</p></details><details><summary data-t="faq.6.0">Kan ik een weekdoel instellen?</summary><p data-t="faq.6.1">Ja. Kies bij ‘Beloningen’ een aantal oefeningen of minuten voor alle vakken samen of voor één tot drie vakken. Je kunt zelf een beloning bedenken. Vrij spelen en filmpjes tellen niet mee.</p></details><details><summary data-t="faq.7.0">Wat kost het?</summary><p data-t="faq.7.1">Niets. Alle twaalf leerreizen en alle levels zijn gratis, ook in de klas. Er is geen reclame, er valt niets te kopen en er is geen abonnement.</p></details><details><summary data-t="faq.8.0">Kan ik de speeltijd begrenzen?</summary><p data-t="faq.8.1">Ja. Bij Ouders &amp; leerkrachten zet je de speelwekker op 15, 30 of 45 minuten. Twee minuten voor het eind waarschuwt de stem. Je kind kan de oefening afmaken. Je kunt er altijd een kwartier bij doen.</p></details><details><summary data-t="faq.9.0">Werkt het zonder internet?</summary><p data-t="faq.9.1">Ja. Na het downloaden staat alles op het apparaat zelf, ook de filmpjes. Vliegtuig, camping, achterbank: het werkt overal.</p></details><details><summary data-t="faq.10.0">Op welke apparaten werkt het?</summary><p data-t="faq.10.1">Op de iPad en de iPhone, met iOS 17 of nieuwer. Op een iPad heeft je kind de meeste ruimte om te schrijven.</p></details></div></div>
 </section>
 
 <section class="end">
@@ -169,8 +284,15 @@ if(p.has("capture"))document.documentElement.classList.add("capture")})();
 </section>
 </main>
 
+<dialog id="menu-view">
+  <form method="dialog">
+    <button type="button" id="menu-zoom" data-t="menuZoom">Inzoomen</button>
+    <button autofocus><span data-t="menuClose">Sluiten</span> <b aria-hidden="true">×</b></button>
+  </form>
+  <div class="menu-pan" tabindex="0"><img alt=""></div>
+</dialog>
 <footer class="foot"><img src="assets/logo.png" alt="" width="40" height="40" loading="lazy"><p data-t="footerLine">Gemaakt met liefde en heel veel gekleurd papier.</p><nav><a href="privacy.html" data-t="footerPrivacy">Privacybeleid</a><a href="mailto:strikewingsgames@gmail.com" data-t="footerContact">Contact</a></nav></footer>
 <button class="calm-pill" id="calm-pill" hidden><span data-t="calmPill">Rustige modus staat aan</span><b data-t="calmOff">Zet uit</b></button>
-<script src="assets/js/texts.js?v=c788834403"></script><script src="assets/js/letters.js?v=27096f2858"></script><script src="assets/js/site.js?v=80f7a88a88"></script>
+<script src="assets/js/texts.js?v=7141a71737"></script><script src="assets/js/letters.js?v=27096f2858"></script><script src="assets/js/site.js?v=8718beda0f"></script>
 </body>
 </html>

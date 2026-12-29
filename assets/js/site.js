@@ -5,8 +5,17 @@
   var lang = html.lang, still = matchMedia("(prefers-reduced-motion:reduce)").matches, capture = html.classList.contains("capture"), calm = false;
   var get = function (k) { return k.split(".").reduce(function (o, x) { return o[x]; }, T[lang]); };
 
+  /* ---- compact navigation ---- */
+  var navButton = $(".nav-toggle");
+  function navOpen() { return navButton.getAttribute("aria-expanded") === "true"; }
+  function closeNav() { navButton.setAttribute("aria-expanded", "false"); }
+  navButton.addEventListener("click", function () { navButton.setAttribute("aria-expanded", !navOpen()); });
+  document.addEventListener("click", function (e) { if (navOpen() && !navButton.contains(e.target)) closeNav(); });
+  document.addEventListener("focusin", function (e) { if (navOpen() && !e.target.closest(".nav-toggle,.nav")) closeNav(); });
+  document.addEventListener("keydown", function (e) { if (navOpen() && e.key === "Escape") { closeNav(); navButton.focus(); } });
+
   /* ---- films: loaded when they come near, playing only while they are in view ---- */
-  var SAME = { discover: 1, detective: 1, together: 1, body: 1, bakery: 1, vet: 1, cafe: 1, dentist: 1, rainbow: 1 };
+  var SAME = { discover: 1, detective: 1, together: 1, body: 1, vocabulary: 1, bakery: 1, vet: 1, cafe: 1, dentist: 1, rainbow: 1 };
   function file(v) { var n = v.dataset.grow ? T[lang].grow[+v.dataset.grow].loop : v.dataset.loop; return "assets/loops/" + n + "_" + (SAME[n] ? "all" : lang); }
   function load(v) { var f = file(v); if (v.dataset.f === f) return; v.dataset.f = f; v.poster = f + ".jpg"; if (!still && !capture) { v.src = f + ".mp4"; if (v.seen) play(v); } }
   function play(v) { if (calm || still || capture || !v.seen) return; var p = v.play(); if (p) p.catch(function () {}); }
@@ -14,19 +23,57 @@
   var seen = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.seen = e.isIntersecting; if (e.isIntersecting) play(e.target); else e.target.pause(); }); }, { threshold: .3 });
   $$("video").forEach(function (v) { v.muted = true; if (capture) { v.near = true; } else { near.observe(v); seen.observe(v); } });
 
-  /* ---- the home screen, in the same language as the page ---- */
-  var preview = $("#menu-shot"), link = $("#menu-open"), viewer = $("#menu-view");
+  /* ---- menus, reports and child profiles. Each tab also has a shareable URL. ---- */
+  function selectTab(tab) {
+    $$("[role=tab]", tab.parentNode).forEach(function (b) {
+      var selected = b === tab;
+      b.setAttribute("aria-selected", selected);
+      b.tabIndex = selected ? 0 : -1;
+      var panel = document.getElementById(b.getAttribute("aria-controls"));
+      panel.classList.toggle("active", selected);
+      // On a tap, don't wait for WebKit's next lazy-loading pass.
+      $("img", panel).loading = selected ? "eager" : "lazy";
+    });
+  }
+  function followTab() {
+    var target = document.getElementById(location.hash.slice(1));
+    if (target && target.matches("[role=tab]")) selectTab(target);
+  }
+  addEventListener("hashchange", followTab);
+  $$(".tabs").forEach(function (list) {
+    var tabs = $$("[role=tab]", list);
+    list.addEventListener("click", function (e) {
+      var tab = e.target.closest("[role=tab]");
+      if (!tab) return;
+      selectTab(tab);
+      history.replaceState(null, "", "#" + tab.id);
+    });
+    list.addEventListener("keydown", function (e) {
+      var i = tabs.indexOf(e.target), n = tabs.length;
+      if (e.key === "ArrowRight") i = (i + 1) % n;
+      else if (e.key === "ArrowLeft") i = (i + n - 1) % n;
+      else if (e.key === "Home") i = 0;
+      else if (e.key === "End") i = n - 1;
+      else return;
+      e.preventDefault();
+      tabs[i].focus();
+      tabs[i].click();
+    });
+  });
+
+  /* ---- one full-size viewer for all the screens ---- */
+  var shots = $$(".shot"), viewer = $("#menu-view");
   var pan = $(".menu-pan"), large = $("img", pan), zoom = $("#menu-zoom");
-  function localizeMenu() {
-    var base = "assets/shots/solar-" + lang;
+  function localizeShot(link) {
+    var preview = $("img", link), base = "assets/shots/" + link.dataset.shot + "-" + lang;
     link.href = base + ".webp";
-    preview.alt = get("menuAlt");
-    preview.srcset = base + "-small.webp 1180w, " + link.href + " 2360w";
+    preview.alt = get(preview.dataset.alt);
+    preview.srcset = base + "-small.webp 1180w, " + base + ".webp 2360w";
     preview.src = base + "-small.webp";
   }
   function magnify(on, e) {
-    // Keep the planet or rocket a child taps in view. The buttons use the centre.
-    var img = e.currentTarget, tapped = img === preview || img === large;
+    // Keep the part the visitor tapped in view. The buttons use the centre.
+    var img = e.target, tapped = img.tagName === "IMG";
     var x = tapped ? e.offsetX / img.clientWidth : .5;
     var y = tapped ? e.offsetY / img.clientHeight : .5;
     pan.classList.toggle("zoomed", on);
@@ -34,33 +81,44 @@
     pan.scrollLeft = x * pan.scrollWidth - pan.clientWidth / 2;
     pan.scrollTop = y * pan.scrollHeight - pan.clientHeight / 2;
   }
-  function showMenu(e) {
-    if (!viewer.showModal) { if (e.currentTarget === preview) link.click(); return; }
-    if (e.currentTarget === link && (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)) return;
+  function showShot(e) {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
+    var link = e.currentTarget, preview = $("img", link);
+    viewer.setAttribute("aria-labelledby", link.parentNode.getAttribute("aria-labelledby"));
+    large.width = preview.getAttribute("width");
+    large.height = preview.getAttribute("height");
     large.src = link.href;
     large.alt = preview.alt;
     viewer.showModal();
     magnify(pan.clientWidth < 700, e);
   }
   function toggleZoom(e) { magnify(!pan.classList.contains("zoomed"), e); }
-  if (viewer.showModal) link.setAttribute("aria-haspopup", "dialog");
-  link.addEventListener("click", showMenu);
-  preview.addEventListener("click", showMenu);
+  if (viewer.showModal) shots.forEach(function (link) {
+    link.setAttribute("aria-haspopup", "dialog");
+    link.addEventListener("click", showShot);
+  });
   large.addEventListener("click", toggleZoom);
   zoom.addEventListener("click", toggleZoom);
 
   /* ---- language ---- */
   function speak(l, save) {
     lang = html.lang = l; document.title = T[l].title;
-    localizeMenu();
+    shots.forEach(localizeShot);
+    $$('a[href^="privacy.html"]').forEach(function (a) { a.href = "privacy.html?lang=" + l; });
+    $$("[data-content]").forEach(function (e) { e.content = get(e.dataset.content); });
     $$("[data-t]").forEach(function (e) { if (e.tagName !== "TITLE") e.textContent = get(e.dataset.t); });
     $$("[data-h]").forEach(function (e) { var n = 0; e.innerHTML = get(e.dataset.h).replace(/(<[^>]+>)|([^\s<]+)/g, function (m, tag, w) { return tag || "<span class=\"w\" style=\"--i:" + n++ + "\">" + w + "</span>"; }); });
     $$(".langs button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.lang === l); });
     $$("video[data-loop],video[data-grow]").forEach(function (v) { if (v.near) load(v); });
     if (!$("#film-cover")) resetFilm();
     $("#film-play") && $("#film-play").setAttribute("aria-label", T[l].filmPlay);
-    if (save) { try { localStorage.setItem("summi-lang", l); } catch (e) {} }
+    if (save) {
+      try { localStorage.setItem("summi-lang", l); } catch (e) {}
+      var url = new URL(location.href);
+      url.searchParams.set("lang", l);
+      history.replaceState(null, "", url);
+    }
     word = 0; board(); road(); html.classList.remove("wait");
   }
   $$(".langs button").forEach(function (b) { b.addEventListener("click", function () { speak(b.dataset.lang, true); }); });
@@ -178,5 +236,5 @@
 
   var tick = false; addEventListener("scroll", function () { if (tick) return; tick = true; requestAnimationFrame(function () { tick = false; draw(); depth(); }); }, { passive: true });
   addEventListener("resize", road); if (document.fonts) document.fonts.ready.then(road);
-  speak(lang); depth(); window.SUMMI = { solve: function () { demo(true); }, state: function () { return { word: word, l: S.l, k: S.k, i: S.i, P: cur() && cur().P, done: !cur() }; }, calm: setCalm };
+  speak(lang); followTab(); depth(); window.SUMMI = { solve: function () { demo(true); }, state: function () { return { word: word, l: S.l, k: S.k, i: S.i, P: cur() && cur().P, done: !cur() }; }, calm: setCalm };
 })();

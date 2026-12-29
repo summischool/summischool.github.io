@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title data-t="title"></title>
-<meta name="description" content="Summi School is de gratis leerapp voor kinderen van 3 tot 6 jaar. Leren schrijven, lezen en rekenen, samen gemaakt met juffen en meesters. Geen reclame, geen aankopen, geen account.">
+<meta name="description" data-content="description" content="{{DESCRIPTION}}">
 <meta name="theme-color" content="#4aaee3">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="canonical" href="https://summischool.github.io/">
-<meta property="og:title" content="Summi School · van eerste letter tot eerste zin">
-<meta property="og:description" content="De gratis leerapp voor 3 tot 6 jaar, samen gemaakt met juffen en meesters. Schrijven, lezen, rekenen en nog negen leerreizen. Zonder reclame, account of aankopen.">
+<meta property="og:title" data-content="title" content="{{TITLE}}">
+<meta property="og:description" data-content="description" content="{{DESCRIPTION}}">
 <meta property="og:image" content="https://summischool.github.io/assets/og.jpg">
 <meta property="og:url" content="https://summischool.github.io/">
 <meta property="og:type" content="website">
@@ -30,7 +30,11 @@ if(p.has("capture"))document.documentElement.classList.add("capture")})();
 <body>
 <header class="top" id="top">
   <a class="brand" href="#top"><img src="assets/logo.png" alt="" width="46" height="46"><span>Summi School</span></a>
-  <nav class="nav"><a href="#menu" data-t="navMenu"></a><a href="#try" data-t="navTry"></a><a href="#film" data-t="navTrailer"></a><a href="#learn" data-t="navLearn"></a><a href="#parents" data-t="navParents"></a></nav>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="sections">
+    <span data-t="navTitle"></span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/><path d="M5 5l14 14M19 5L5 19"/></svg>
+  </button>
+  <nav class="nav" id="sections"><a href="#menu" data-t="navMenu"></a><a href="#parents" data-t="navParents"></a><a href="#family" data-t="navFamily"></a><a href="#try" data-t="navTry"></a><a href="#film" data-t="navTrailer"></a><a href="#learn" data-t="navLearn"></a><a href="#faq" data-t="navFaq"></a></nav>
   <div class="langs" role="group" aria-label="Taal · Language · Idioma"><button data-lang="nl" lang="nl" aria-label="Nederlands">NL</button><button data-lang="en" lang="en" aria-label="English">EN</button><button data-lang="es" lang="es" aria-label="Español">ES</button></div>
 </header>
 
@@ -54,24 +58,25 @@ if(p.has("capture"))document.documentElement.classList.add("capture")})();
       <use href="#glint" x="377" y="-30"/><use href="#glint" x="277" y="381"/><use href="#glint" x="1270" y="280"/><use href="#glint" x="1189" y="-50"/>
     </g>
   </svg>
-  <div class="wrap menu-layout">
+  <div class="wrap gallery menu-layout">
     <h2 id="menu-title" data-t="menuTitle"></h2>
-    <p data-t="menuText"></p>
-    <a class="btn red" id="menu-open" href="assets/shots/solar-nl.webp">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg>
-      <span data-t="menuOpen"></span>
-    </a>
-    <img id="menu-shot" width="2360" height="1640" loading="lazy" decoding="async" alt="{{MENU_ALT}}"
-         src="assets/shots/solar-nl-small.webp" srcset="assets/shots/solar-nl-small.webp 1180w, assets/shots/solar-nl.webp 2360w"
-         sizes="(max-width: 860px) 96vw, (max-width: 1220px) 62vw, 760px">
+    {{MENUS}}
+    <a class="menu-next" href="#parents"><span data-t="menuNext"></span> <b aria-hidden="true">↓</b></a>
   </div>
-  <dialog id="menu-view" aria-labelledby="menu-title">
-    <form method="dialog">
-      <button type="button" id="menu-zoom" data-t="menuZoom"></button>
-      <button autofocus><span data-t="menuClose"></span> <b aria-hidden="true">×</b></button>
-    </form>
-    <div class="menu-pan" tabindex="0"><img alt="" width="2360" height="1640"></div>
-  </dialog>
+</section>
+
+<section class="desk" id="parents" aria-labelledby="desk-title">
+  {{EDGE_DESK}}
+  <div class="wrap gallery">
+    <div class="desk-title">
+      <img src="assets/stickers/krijtje.webp" alt="" loading="lazy" width="95" height="110">
+      <h2 id="desk-title" data-t="deskTitle"></h2>
+      <img src="assets/stickers/potlood.webp" alt="" loading="lazy" width="95" height="110">
+    </div>
+    <p class="lead" data-t="deskIntro"></p>
+    {{DESK}}
+    <a class="link" href="#family"><span data-t="familyNext"></span> <b aria-hidden="true">↓</b></a>
+  </div>
 </section>
 
 <section class="try" id="try">
@@ -141,11 +146,16 @@ if(p.has("capture"))document.documentElement.classList.add("capture")})();
   <div class="wrap"><h2 class="huge" data-t="freeTitle"></h2><p class="lead" data-t="freeText"></p><ul class="zeros">{{ZEROS}}</ul></div>
 </section>
 
-<section class="parents" id="parents">
+<section class="parents" id="family" aria-labelledby="family-title">
   {{EDGE_PARENTS}}
-  <div class="wrap"><h2 data-t="parentsTitle"></h2><div class="cards4">{{PARENTS}}</div>
+  <div class="wrap">
+    <div class="gallery family-layout">
+      <h2 id="family-title" data-t="familyTitle"></h2>
+      {{FAMILY}}
+    </div>
+    <h3 class="sub" data-t="parentsTitle"></h3><div class="cards4">{{PARENTS}}</div>
     <a class="link" href="privacy.html" data-t="parentsLink"></a>
-    <h3 class="sub" data-t="faqTitle"></h3><div class="faq">{{FAQ}}</div></div>
+    <h3 class="sub" id="faq" data-t="faqTitle"></h3><div class="faq">{{FAQ}}</div></div>
 </section>
 
 <section class="end">
@@ -154,6 +164,13 @@ if(p.has("capture"))document.documentElement.classList.add("capture")})();
 </section>
 </main>
 
+<dialog id="menu-view">
+  <form method="dialog">
+    <button type="button" id="menu-zoom" data-t="menuZoom"></button>
+    <button autofocus><span data-t="menuClose"></span> <b aria-hidden="true">×</b></button>
+  </form>
+  <div class="menu-pan" tabindex="0"><img alt=""></div>
+</dialog>
 <footer class="foot"><img src="assets/logo.png" alt="" width="40" height="40" loading="lazy"><p data-t="footerLine"></p><nav><a href="privacy.html" data-t="footerPrivacy"></a><a href="mailto:strikewingsgames@gmail.com" data-t="footerContact"></a></nav></footer>
 <button class="calm-pill" id="calm-pill" hidden><span data-t="calmPill"></span><b data-t="calmOff"></b></button>
 <script src="assets/js/texts.js"></script><script src="assets/js/letters.js"></script><script src="assets/js/site.js"></script>
