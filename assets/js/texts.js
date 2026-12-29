@@ -82,7 +82,7 @@ window.SUMMI_TEXTS = {
     tryStar: "Ster: sleep hem over de letter, of druk op Enter",
 
     filmTitle: "Een cirkel. En ineens ben je in de ruimte.",
-    filmText: "De trailer duurt 76 seconden. Je kunt ondertiteling aanzetten.",
+    filmText: "De trailer duurt 71,5 seconden. Je kunt ondertiteling aanzetten.",
     filmPlay: "Speel de trailer af",
 
     growTitle: "Zo groeit een lijntje uit tot een zin",
@@ -245,7 +245,7 @@ window.SUMMI_TEXTS = {
     tryStar: "Star: drag it along the letter, or press Enter",
 
     filmTitle: "One circle. And somehow you're in space.",
-    filmText: "The trailer runs for 76 seconds. Subtitles are available.",
+    filmText: "The trailer runs for 71.5 seconds. Subtitles are available.",
     filmPlay: "Play the trailer",
 
     growTitle: "How a wobbly line grows into a sentence",
@@ -408,7 +408,7 @@ window.SUMMI_TEXTS = {
     tryStar: "Estrella: arrástrala por la letra o pulsa Intro",
 
     filmTitle: "Un círculo. Y de repente, el espacio.",
-    filmText: "El tráiler dura 76 segundos. Puedes activar los subtítulos.",
+    filmText: "El tráiler dura 71,5 segundos. Puedes activar los subtítulos.",
     filmPlay: "Reproducir el tráiler",
 
     growTitle: "Así una línea se convierte en palabra",
