@@ -30,7 +30,9 @@ section.try:not(.hero):not(.end){
   background-color:#ffdb67;box-shadow:1px 5px #dca22f,0 10px 16px #0f39344a;
   outline:3px solid #fff9d8;outline-offset:-3px
 }
-.subjects button:hover,.samples button:hover{transform:translateY(-3px)}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .subjects button:hover,.samples button:hover{transform:scale(1.035)}
+}
 .subjects button:active,.samples button:active{transform:translateY(3px)}
 .subjects button:focus-visible,.samples button:focus-visible{outline:3px solid white;outline-offset:6px}
 .subjects img,.samples img{object-fit:contain;filter:drop-shadow(0 3px 2px #17233838)}
@@ -74,14 +76,15 @@ section.try:not(.hero):not(.end){
 #slots svg,#tiles svg{width:94%;height:94%;max-height:100%}
 #count{flex-direction:row;align-items:center;gap:5%}
 #sum{font-size:clamp(32px,4.6vw,70px);font-weight:800;color:#195a9a;line-height:1;white-space:nowrap}
-#objects{display:grid;grid-template-columns:repeat(var(--columns),1fr);gap:clamp(5px,.8vw,12px);max-width:65%}
-#objects button{position:relative;max-width:78px;padding:5%;border-radius:24%;aspect-ratio:1;border:2px dashed #bdcfe1}
+/* Keep the tap targets in place even while their stickers are loading. */
+#objects{display:grid;grid-template-columns:repeat(var(--columns),minmax(0,1fr));gap:clamp(5px,.8vw,12px);max-width:65%}
+#objects button{position:relative;width:78px;max-width:100%;padding:5%;border-radius:24%;aspect-ratio:1;border:2px dashed #bdcfe1}
 #objects img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 3px 1.5px #16224925)}
 #objects [aria-pressed=true]{border:2px solid #388462;background:#e2f5c2;animation:seat .25s ease-out}
 #objects [aria-pressed=true]::after{content:"✓";position:absolute;bottom:-6%;right:-6%;display:grid;place-content:center;width:34%;aspect-ratio:1;border-radius:50%;background:#286947;color:white;font:800 clamp(12px,1.3vw,19px)/1 system-ui}
 #objects [aria-disabled]{cursor:default}
-@media (hover:hover){
-  #objects button:not([aria-disabled]):hover,#tiles button:not([aria-disabled]):hover{transform:translateY(-3px)}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  #objects button:not([aria-disabled]):hover,#tiles button:not([aria-disabled]):hover{transform:scale(1.05)}
 }
 @keyframes seat{0%{transform:scale(.88)}60%{transform:scale(1.08)}}
 @media(max-width:1120px){

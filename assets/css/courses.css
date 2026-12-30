@@ -53,7 +53,9 @@ section.learn{--c:#ffda80}
   font-size:clamp(14px,1.15vw,18px);font-weight:800;line-height:1.1;
   transition:transform .18s ease-out
 }
-.reel button:hover{transform:translateY(-3px)}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .reel button:hover{transform:scale(1.035)}
+}
 .reel button[aria-pressed=true]{border-color:var(--accent);background:var(--accent);color:white;box-shadow:0 3px 0 #22305c}
 .reel img{display:block;object-fit:cover;width:100%;height:auto;max-height:88px;aspect-ratio:16/9;border-radius:6px;background:var(--tint)}
 .reel span{display:block;margin-top:8px}

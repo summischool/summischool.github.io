@@ -17,8 +17,11 @@ async function tour(lang, width, height) {
   const click = selector => page.locator(selector).click();
   const active = async id => assert.equal(await page.locator('#' + id).getAttribute('aria-selected'), 'true', id);
   async function picture(panel, file) {
-    const img = page.locator('#panel-' + panel + ' .shot img');
+    const selector = '#panel-' + panel + ' .shot img';
+    const img = page.locator(selector);
     await img.scrollIntoViewIfNeeded();
+    // Let the browser start lazy loading before asking for a decoded frame.
+    await page.waitForFunction(s => document.querySelector(s).currentSrc, selector);
     const src = await img.evaluate(async el => { await el.decode(); return new URL(el.currentSrc).pathname; });
     assert(src.includes('/' + file + '-' + lang), src);
   }
@@ -38,8 +41,26 @@ async function tour(lang, width, height) {
     await page.locator('#tiles [data-letter="' + letter + '"]:not([aria-disabled])').first().click();
   }
   await page.locator('#try-next').waitFor();
+
+  // A slow sticker download must not shrink or move the counting buttons.
+  let release;
+  const pending = new Promise(resolve => { release = resolve; });
+  await page.route('**/assets/stickers/kuiken.webp', async route => {
+    await pending;
+    await route.continue();
+  }, {times: 1});
   await click('[data-activity=math]');
-  for (const item of [1, 3, 5]) await click('#objects button:nth-child(' + item + ')');
+  const size = () => page.locator('#objects button').first().evaluate(el => [el.offsetWidth, el.offsetHeight]);
+  const before = await size();
+  try {
+    assert(Math.min(...before) >= 44, 'counting button too small');
+    for (const item of [1, 3, 5]) await click('#objects button:nth-child(' + item + ')');
+    assert.equal(await page.locator('#objects [aria-pressed=true]').count(), 3);
+  } finally {
+    release();
+  }
+  await page.locator('#objects img').first().evaluate(el => el.decode());
+  assert.deepEqual(await size(), before);
   await click('#check');
   await page.locator('#try-next').waitFor();
 
